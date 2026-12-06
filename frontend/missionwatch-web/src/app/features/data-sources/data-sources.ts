@@ -50,14 +50,24 @@ export class DataSources {
         'Providers are recorded as launch agencies, which differ from Launch Library 2 names. Success means propulsive success into orbit.',
     },
     {
-      name: 'CesiumJS with Natural Earth II imagery',
+      name: 'CesiumJS',
       url: 'https://cesium.com/platform/cesiumjs/',
-      use: 'The 3D Mission Globe and its basemap',
-      refresh: 'Bundled with the site; no external map requests',
+      use: 'The 3D Mission Globe engine, with bundled Natural Earth II imagery as an offline fallback',
+      refresh: 'Bundled with the site',
       status: 'Live',
       license: 'CesiumJS: Apache 2.0. Natural Earth: public domain.',
+      limitations: 'Needs WebGL; without it the globe page falls back to the launch cards.',
+    },
+    {
+      name: 'Esri basemaps (Dark Gray Canvas, World Imagery)',
+      url: 'https://www.esri.com/en-us/arcgis/products/arcgis-living-atlas/overview',
+      use: 'Mission Globe map: dark basemap and labels for the world view, satellite imagery when zoomed in to a pad',
+      refresh: 'Tiles requested from Esri while the globe is shown; no account or key',
+      status: 'Live',
+      license:
+        'Esri terms of use, with attribution shown on the globe (Esri, HERE, Garmin, OpenStreetMap contributors; Maxar, Earthstar Geographics).',
       limitations:
-        'Low-resolution world imagery, suited to locating launch sites rather than detailed maps.',
+        'Imagery dates vary by location and may predate recent pad construction. If the tiles cannot be reached, the globe shows the low-resolution bundled imagery.',
     },
     {
       name: 'NASA Image and Video Library',

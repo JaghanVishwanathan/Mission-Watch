@@ -1,147 +1,250 @@
-<div class="page globe">
-  <mw-page-header
-    eyebrow="Geospatial exploration"
-    title="Mission Globe"
-    subtitle="Launch sites around the world. Select a site to see its launches, then open a mission."
-  >
-    <div class="seg" role="group" aria-label="Launches shown">
-      <button
-        type="button"
-        class="btn"
-        [attr.aria-pressed]="mode() === 'upcoming'"
-        (click)="setMode('upcoming')"
-      >
-        Upcoming
-      </button>
-      <button
-        type="button"
-        class="btn"
-        [attr.aria-pressed]="mode() === 'recent'"
-        (click)="setMode('recent')"
-      >
-        Recent
-      </button>
+<div class="globe-page">
+  <!-- 3D view. Everything here is also reachable from the cards and panel. -->
+  <section class="stage" aria-label="3D globe">
+    <div
+      #canvas
+      class="canvas"
+      role="img"
+      aria-label="3D globe of launch sites. Use the launch cards to browse by keyboard."
+    ></div>
+    @if (globeState() === 'loading') {
+      <div class="overlay" aria-hidden="true"><mw-skeleton height="100%" /></div>
+    }
+    @if (globeState() === 'unavailable') {
+      <div class="overlay notice" role="status">
+        <mw-icon name="globe" [size]="28" />
+        <p>The 3D globe can't be shown on this device (WebGL is unavailable).</p>
+        <p class="muted">Every launch is still listed below.</p>
+      </div>
+    }
+    <div class="vignette" aria-hidden="true"></div>
+  </section>
+
+  <!-- Title and filters -->
+  <header class="hud-top">
+    <div class="title">
+      <span class="eyebrow">Mission Globe</span>
+      <h1>{{ mode() === 'upcoming' ? 'Upcoming launches' : 'Recent launches' }}</h1>
+      @if (list.hasValue()) {
+        <mw-freshness [meta]="list.value().meta" />
+      }
     </div>
-  </mw-page-header>
+    <div class="controls">
+      <label class="search">
+        <mw-icon name="search" [size]="15" />
+        <span class="visually-hidden">Filter by mission, provider or rocket</span>
+        <input
+          type="search"
+          placeholder="Mission, provider, rocket"
+          [value]="text()"
+          (input)="setText($any($event.target).value)"
+        />
+      </label>
+      <div class="seg" role="group" aria-label="Launches shown">
+        <button
+          type="button"
+          [attr.aria-pressed]="mode() === 'upcoming'"
+          (click)="setMode('upcoming')"
+        >
+          Upcoming
+        </button>
+        <button type="button" [attr.aria-pressed]="mode() === 'recent'" (click)="setMode('recent')">
+          Recent
+        </button>
+      </div>
+    </div>
+  </header>
 
-  <div class="layout">
-    <!-- 3D view. Everything here is also reachable from the panel. -->
-    <section class="stage" aria-label="3D globe">
-      <div
-        #canvas
-        class="canvas"
-        role="img"
-        aria-label="3D globe of launch sites. Use the panel to browse sites and launches by keyboard."
-      ></div>
-      @if (globeState() === 'loading') {
-        <div class="overlay" aria-hidden="true"><mw-skeleton height="100%" /></div>
-      }
-      @if (globeState() === 'unavailable') {
-        <div class="overlay notice" role="status">
-          <mw-icon name="globe" [size]="28" />
-          <p>The 3D globe can't be shown on this device (WebGL is unavailable).</p>
-          <p class="muted">Every site and launch is still listed in the panel.</p>
+  <!-- Selected launch -->
+  @if (selectedLaunch(); as l) {
+    <aside class="panel" aria-labelledby="sel-title">
+      <div class="panel-head">
+        <div class="kicker">
+          @if (selectedIndex() >= 0) {
+            <span>Launch {{ selectedIndex() + 1 }} of {{ filtered().length }}</span>
+          }
+          <mw-status-badge [status]="l.status" />
         </div>
-      }
-    </section>
+        <button type="button" class="icon-btn" (click)="close()" aria-label="Close launch panel">
+          <mw-icon name="x" [size]="16" />
+        </button>
+      </div>
 
-    <!-- Panel -->
-    <aside class="panel side" aria-label="Sites and launches">
-      @if (selectedLaunch(); as l) {
-        <!-- Selected launch -->
-        <section class="card" aria-labelledby="sel-title">
-          <div class="card-head">
-            <button
-              type="button"
-              class="btn btn--icon"
-              (click)="clearSelection()"
-              aria-label="Back to all sites"
-            >
-              <mw-icon name="arrow-left" [size]="16" />
-            </button>
-            <mw-status-badge [status]="l.status" />
-          </div>
+      <div class="headline">
+        @if (l.site.countryCode) {
+          <span class="cc" [attr.title]="l.site.countryCode">{{ l.site.countryCode }}</span>
+        }
+        <div>
           <h2 id="sel-title">{{ l.missionName }}</h2>
-          <p class="muted">{{ l.rocket.name }} · {{ l.provider.name }}</p>
-          <p class="muted">{{ l.site.name }}, {{ l.site.location }}</p>
-          <p>
-            <time [attr.datetime]="l.scheduledTime">{{
-              formatLaunchTime(l.scheduledTime, l.timePrecision)
-            }}</time>
-          </p>
-          @if (mode() === 'upcoming' && !l.timePrecision) {
-            <mw-countdown [target]="l.scheduledTime" [compact]="true" />
-          }
-          <div class="actions">
-            <a class="btn btn--primary" [routerLink]="['/launches', l.id]">Mission details</a>
-          </div>
-        </section>
-      } @else {
-        <!-- Browse -->
-        <label class="search">
-          <span class="visually-hidden">Filter by mission, provider or rocket</span>
-          <input
-            class="input"
-            type="search"
-            placeholder="Filter by mission, provider or rocket"
-            [value]="text()"
-            (input)="setText($any($event.target).value)"
-          />
-        </label>
+          <p class="sub">{{ l.rocket.name }} · {{ l.provider.name }}</p>
+        </div>
+      </div>
 
-        @if (list.isLoading() && !list.hasValue()) {
-          <mw-skeleton height="56px" />
-          <mw-skeleton height="56px" />
-          <mw-skeleton height="56px" />
-        } @else if (listError(); as err) {
-          <mw-error-state [message]="err" (retry)="list.reload()" />
-        } @else if (!grouping().sites.length) {
-          <mw-empty-state
-            title="No launch sites to show"
-            [message]="text() ? 'No launches match this filter.' : 'No launches with known sites.'"
-          />
-        } @else {
-          @if (list.hasValue()) {
-            <mw-freshness [meta]="list.value().meta" />
+      @if (!past() && exactTime()) {
+        <div class="countdown"><mw-countdown [target]="l.scheduledTime" /></div>
+      }
+
+      <dl class="stats">
+        <div>
+          <dt><mw-icon name="calendar" [size]="14" />{{ past() ? 'Launched' : 'NET' }}</dt>
+          <dd>{{ exactTime() ? netDay() : formatLaunchTime(l.scheduledTime, l.timePrecision) }}</dd>
+        </div>
+        <div>
+          <dt><mw-icon name="pin" [size]="14" />Location</dt>
+          <dd>{{ l.site.location }}</dd>
+        </div>
+        <div>
+          <dt><mw-icon name="layers" [size]="14" />Pad</dt>
+          <dd>{{ l.site.name }}</dd>
+        </div>
+        <div>
+          <dt><mw-icon name="rocket" [size]="14" />Rocket</dt>
+          <dd>{{ l.rocket.name }}</dd>
+        </div>
+        @if (l.payload?.orbit; as orbit) {
+          <div>
+            <dt><mw-icon name="orbit" [size]="14" />Orbit</dt>
+            <dd>{{ orbit }}</dd>
+          </div>
+        }
+        @if (l.missionType; as type) {
+          <div>
+            <dt><mw-icon name="info" [size]="14" />Mission</dt>
+            <dd>{{ type }}</dd>
+          </div>
+        }
+      </dl>
+      @if (!hasCoordinates()) {
+        <p class="note">The source gives no coordinates for this pad, so it isn't on the globe.</p>
+      }
+
+      <section class="schedule" aria-labelledby="window-title">
+        <div class="schedule-head">
+          <h3 id="window-title">Launch window</h3>
+          @if (exactTime() && padZone()) {
+            <div class="tabs" role="tablist" aria-label="Time zone">
+              <button
+                type="button"
+                role="tab"
+                [attr.aria-selected]="clock() === 'yours'"
+                [attr.aria-label]="'Use your time, ' + offsets().yours"
+                (click)="clock.set('yours')"
+              >
+                Your time
+              </button>
+              <button
+                type="button"
+                role="tab"
+                [attr.aria-selected]="clock() === 'pad'"
+                [attr.aria-label]="'Use pad time, ' + offsets().pad"
+                (click)="clock.set('pad')"
+              >
+                Pad time
+              </button>
+            </div>
           }
-          @if (grouping().withoutCoordinates; as missing) {
-            <p class="note">
-              {{ missing }} launch{{ missing === 1 ? ' is' : 'es are' }} not shown: the source gives
-              no coordinates for {{ missing === 1 ? 'its' : 'their' }} site.
-            </p>
-          }
-          <ul class="sites">
-            @for (s of grouping().sites; track s.id) {
-              <li>
-                <button
-                  type="button"
-                  class="site"
-                  [attr.aria-expanded]="s.id === selectedSiteId()"
-                  (click)="selectSite(s.id)"
-                >
-                  <span class="site-name">{{ s.name }}</span>
-                  <span class="muted small">{{ s.location }}</span>
-                  <span class="count">{{ s.launches.length }}</span>
-                </button>
-                @if (s.id === selectedSiteId()) {
-                  <ul class="launches">
-                    @for (l of s.launches; track l.id) {
-                      <li>
-                        <button type="button" class="launch" (click)="selectLaunch(l.id)">
-                          <span>{{ l.missionName }}</span>
-                          <span class="muted small">{{
-                            formatLaunchTime(l.scheduledTime, l.timePrecision)
-                          }}</span>
-                        </button>
-                      </li>
-                    }
-                  </ul>
-                }
+        </div>
+        @if (exactTime()) {
+          <ul class="rows">
+            @for (r of windowRows(); track r.label) {
+              <li [class.target]="r.target">
+                <span class="r-label">{{ r.label }}</span>
+                <span class="r-day">{{ r.day }}</span>
+                <time class="r-time" [attr.datetime]="r.iso">{{ r.time }}</time>
               </li>
             }
           </ul>
+          <p class="zone">
+            {{ clock() === 'pad' ? 'Pad time, ' + offsets().pad : 'Your time, ' + offsets().yours }}
+          </p>
+        } @else {
+          <p class="tbd">
+            {{ formatLaunchTime(l.scheduledTime, l.timePrecision) }}. The exact time isn't known
+            yet.
+          </p>
         }
-      }
+      </section>
+
+      <a class="cta" [routerLink]="['/launches', l.id]">
+        Mission details <mw-icon name="arrow-right" [size]="15" />
+      </a>
     </aside>
-  </div>
+  }
+
+  <!-- Launch rail -->
+  <nav class="rail" aria-label="Launches">
+    <div class="rail-nav">
+      <button
+        type="button"
+        class="icon-btn round"
+        aria-label="Previous launch"
+        [disabled]="selectedIndex() <= 0"
+        (click)="step(-1)"
+      >
+        <mw-icon name="arrow-left" [size]="16" />
+      </button>
+      <button
+        type="button"
+        class="icon-btn round"
+        aria-label="Next launch"
+        [disabled]="selectedIndex() >= filtered().length - 1"
+        (click)="step(1)"
+      >
+        <mw-icon name="arrow-right" [size]="16" />
+      </button>
+    </div>
+
+    @if (list.isLoading() && !list.hasValue()) {
+      <div class="cards">
+        @for (i of [1, 2, 3]; track i) {
+          <mw-skeleton class="card-skeleton" height="112px" />
+        }
+      </div>
+    } @else if (listError(); as err) {
+      <div class="rail-msg"><mw-error-state [message]="err" (retry)="list.reload()" /></div>
+    } @else if (!filtered().length) {
+      <p class="rail-msg empty">
+        {{ text() ? 'No launches match this filter.' : 'No launches to show.' }}
+      </p>
+    } @else {
+      <ul class="cards">
+        @for (l of filtered(); track l.id; let i = $index) {
+          <li>
+            <button
+              type="button"
+              class="card"
+              [attr.data-launch-id]="l.id"
+              [attr.aria-current]="l.id === selectedId() ? 'true' : null"
+              [attr.aria-label]="
+                l.missionName +
+                ', ' +
+                l.rocket.name +
+                ', ' +
+                formatLaunchTime(l.scheduledTime, l.timePrecision)
+              "
+              (click)="selectLaunch(l.id)"
+            >
+              @if (l.thumbnailUrl) {
+                <img class="thumb" [src]="l.thumbnailUrl" alt="" loading="lazy" decoding="async" />
+              }
+              <span class="card-top">
+                <span class="idx">{{ i + 1 }}</span>
+                <mw-status-badge [status]="l.status" />
+              </span>
+              <span class="card-name">
+                @if (l.site.countryCode) {
+                  <span class="cc">{{ l.site.countryCode }}</span>
+                }
+                {{ l.missionName }}
+              </span>
+              <span class="card-sub">{{ l.rocket.name }}</span>
+              <span class="card-date">{{
+                formatLaunchTime(l.scheduledTime, l.timePrecision)
+              }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </nav>
 </div>

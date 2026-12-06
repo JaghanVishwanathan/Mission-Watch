@@ -14,6 +14,7 @@ class FakeRenderer implements GlobeRenderer {
   markers: GlobeMarker[] = [];
   focuses: { target: GlobeTarget; animate: boolean }[] = [];
   select?: (id: string) => void;
+  spinning = false;
   destroyed = false;
   constructor(private readonly fail = false) {}
   init(): Promise<void> {
@@ -24,6 +25,9 @@ class FakeRenderer implements GlobeRenderer {
   }
   focus(target: GlobeTarget, animate: boolean): void {
     this.focuses.push({ target, animate });
+  }
+  setIdleSpin(on: boolean): void {
+    this.spinning = on;
   }
   onSelect(handler: (id: string) => void): void {
     this.select = handler;
@@ -44,6 +48,7 @@ const vandenberg = {
   id: 'vsfb',
   name: 'SLC-4E',
   location: 'Vandenberg',
+  timeZone: 'America/Los_Angeles',
   latitude: 34.63,
   longitude: -120.61,
 };
@@ -99,45 +104,76 @@ const buttons = (el: HTMLElement, selector: string) => [
   ...el.querySelectorAll<HTMLButtonElement>(selector),
 ];
 
+const cardNames = (el: HTMLElement) =>
+  buttons(el, 'button.card').map((b) => b.querySelector('.card-name')?.textContent?.trim());
+
+async function settle(harness: RouterTestingHarness) {
+  await harness.fixture.whenStable();
+  harness.detectChanges();
+}
+
 describe('Globe', () => {
-  it('lists launch sites and sends them to the globe as markers', async () => {
+  it('lists launches as cards and sends their sites to the globe as markers', async () => {
     const { el, renderer } = await setup('/globe');
-    expect(
-      buttons(el, 'button.site').map((b) => b.querySelector('.site-name')?.textContent),
-    ).toEqual(['SLC-40', 'SLC-4E']);
+    expect(cardNames(el)).toEqual(['Starlink Group 1', 'GPS III', 'Sentinel']);
     expect(renderer.markers.map((m) => [m.id, m.count])).toEqual([
       ['cape', 2],
       ['vsfb', 1],
     ]);
-    // Starts with the whole world in view.
-    expect(renderer.focuses.at(-1)?.target.heightKm).toBeGreaterThan(10_000);
   });
 
-  it('selecting a site from the globe or the list shows its launches and focuses it', async () => {
-    const { el, renderer, harness } = await setup('/globe');
-    renderer.select!('cape');
-    await harness.fixture.whenStable();
-    harness.detectChanges();
-
-    expect(buttons(el, 'button.launch').map((b) => b.textContent)).toEqual([
-      expect.stringContaining('Starlink Group 1'),
-      expect.stringContaining('GPS III'),
-    ]);
+  it('opens the next launch by default and flies to its pad', async () => {
+    const { el, renderer } = await setup('/globe');
+    expect(el.querySelector('#sel-title')?.textContent).toContain('Starlink Group 1');
+    expect(el.querySelector('.kicker')?.textContent).toContain('Launch 1 of 3');
     expect(renderer.markers.find((m) => m.id === 'cape')?.selected).toBe(true);
-    expect(renderer.focuses.at(-1)?.target).toMatchObject({ latitude: 28.56, longitude: -80.58 });
+    expect(renderer.focuses.at(-1)?.target).toMatchObject({
+      latitude: 28.56,
+      longitude: -80.58,
+      tilt: true,
+    });
+    expect(renderer.spinning).toBe(false);
   });
 
-  it('selecting a launch puts it in the URL and shows its card with a mission link', async () => {
-    const { el, harness, router } = await setup('/globe');
-    buttons(el, 'button.site')[1].click();
-    harness.detectChanges();
-    buttons(el, 'button.launch')[0].click();
-    await harness.fixture.whenStable();
-    harness.detectChanges();
-
+  it('clicking a marker opens that site’s next launch', async () => {
+    const { el, renderer, harness, router } = await setup('/globe');
+    renderer.select!('vsfb');
+    await settle(harness);
     expect(router.url).toBe('/globe?launch=sentinel');
     expect(el.querySelector('#sel-title')?.textContent).toContain('Sentinel');
-    expect(el.querySelector('.card a')?.getAttribute('href')).toBe('/launches/sentinel');
+    expect(renderer.focuses.at(-1)?.target).toMatchObject({ latitude: 34.63 });
+  });
+
+  it('selecting a card puts it in the URL and shows the mission link', async () => {
+    const { el, harness, router } = await setup('/globe');
+    buttons(el, 'button.card')[1].click();
+    await settle(harness);
+    expect(router.url).toBe('/globe?launch=gps');
+    expect(el.querySelector('button.card[aria-current="true"]')?.textContent).toContain('GPS III');
+    expect(el.querySelector('.panel a.cta')?.getAttribute('href')).toBe('/launches/gps');
+  });
+
+  it('steps through launches with next and previous', async () => {
+    const { el, harness, router } = await setup('/globe');
+    const prev = el.querySelector<HTMLButtonElement>('[aria-label="Previous launch"]')!;
+    const next = el.querySelector<HTMLButtonElement>('[aria-label="Next launch"]')!;
+    expect(prev.disabled).toBe(true);
+    next.click();
+    await settle(harness);
+    expect(router.url).toBe('/globe?launch=gps');
+    next.click();
+    await settle(harness);
+    expect(router.url).toBe('/globe?launch=sentinel');
+    expect(next.disabled).toBe(true);
+  });
+
+  it('closing the panel returns to the spinning world view', async () => {
+    const { el, harness, renderer } = await setup('/globe?launch=gps');
+    el.querySelector<HTMLButtonElement>('[aria-label="Close launch panel"]')!.click();
+    await settle(harness);
+    expect(el.querySelector('.panel')).toBeNull();
+    expect(renderer.focuses.at(-1)?.target.heightKm).toBeGreaterThan(10_000);
+    expect(renderer.spinning).toBe(true);
   });
 
   it('opens a launch linked from a mission page and focuses its pad', async () => {
@@ -146,16 +182,25 @@ describe('Globe', () => {
     expect(renderer.focuses.at(-1)?.target).toMatchObject({ latitude: 28.56, longitude: -80.58 });
   });
 
-  it('keeps the list usable when the 3D globe cannot start', async () => {
-    const { el } = await setup('/globe', new FakeRenderer(true));
-    expect(el.textContent).toContain('WebGL is unavailable');
-    expect(buttons(el, 'button.site').length).toBe(2);
+  it('switches the launch window between your time and pad time', async () => {
+    const { el, harness } = await setup('/globe?launch=sentinel');
+    const tabs = buttons(el, '.tabs button');
+    expect(tabs.map((t) => t.textContent?.trim())).toEqual(['Your time', 'Pad time']);
+    tabs[1].click();
+    harness.detectChanges();
+    // 10:00Z is 02:00 in Los Angeles (UTC-8 in December).
+    expect(el.querySelector('.rows li.target .r-time')?.textContent).toBe('02:00');
+    expect(el.querySelector('.zone')?.textContent).toContain('UTC-8');
   });
 
-  it('filters sites by text', async () => {
+  it('keeps the cards usable when the 3D globe cannot start', async () => {
+    const { el } = await setup('/globe', new FakeRenderer(true));
+    expect(el.textContent).toContain('WebGL is unavailable');
+    expect(buttons(el, 'button.card').length).toBe(3);
+  });
+
+  it('filters launches by text', async () => {
     const { el } = await setup('/globe?q=sentinel');
-    expect(
-      buttons(el, 'button.site').map((b) => b.querySelector('.site-name')?.textContent),
-    ).toEqual(['SLC-4E']);
+    expect(cardNames(el)).toEqual(['Sentinel']);
   });
 });

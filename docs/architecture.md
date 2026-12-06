@@ -80,7 +80,7 @@ frontend/missionwatch-web/
 | `DataResponse<T>` wraps every payload with `DataMeta` (source, refresh time, stale flag, warnings) | Freshness and provenance are visible wherever data is shown (SRS §5.7, §8.2). |
 | Every feature route is lazy-loaded, and ECharts loads only in the analytics chunk | NFR-01 performance. |
 | CesiumJS sits behind a `GlobeRenderer` interface (`features/globe/globe-renderer.ts`); only `cesium-globe-renderer.ts` imports it, through a dynamic import | Cesium (~0.9 MB gzipped) loads only when the globe is shown. The page and its tests work against the interface, using a fake renderer in jsdom. If WebGL is unavailable, the site list still works. |
-| The globe uses Cesium's bundled Natural Earth II imagery, with no Cesium ion | No account, token or third-party map requests, and nothing secret in the frontend. |
+| The globe uses Esri's keyless Dark Gray Canvas and World Imagery tiles (satellite fades in near the ground), over Cesium's bundled Natural Earth II as an offline fallback; no Cesium ion | A legible dark map and pad-level detail with no account, token or anything secret in the frontend. Attribution is shown on the globe and on the data sources page. |
 | Mission Story Mode (FR-05) and flight paths are not shown | An earlier version drew illustrative ascent paths from the orbit label; they were misleading (e.g. Vandenberg launches drawn heading north-east over land), so Story Mode was removed. Paths return only if a source publishes real trajectories. |
 
 ### Known limits of the browser-only mode

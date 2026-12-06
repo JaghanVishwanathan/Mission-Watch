@@ -1,0 +1,40 @@
+// Dark colour roles. Also used by views that are always dark (the Mission Globe map).
+@mixin dark-theme {
+  // Surfaces
+  --bg: #000000;
+  --bg-elevated: #0a0a0b;
+  --surface: #0c0d0f;
+  --surface-2: #141518;
+  --surface-hover: #181a1e;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  // Ink
+  --text: #ffffff;
+  --text-secondary: #c4c4c4;
+  --text-muted: #8c8c8c;
+
+  // Monochrome accent: primary actions are white on black
+  --accent: #ffffff;
+  --accent-strong: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.08);
+  --on-accent: #000000;
+  --link: #ffffff;
+  // A single cold signal colour for live elements (countdowns, "next" markers)
+  --signal: #7cc4ff;
+
+  // Status (reserved — always paired with icon + label)
+  --status-good: #3ddc84;
+  --status-warning: #f5b83d;
+  --status-serious: #ff8a5c;
+  --status-critical: #ff5c5c;
+  --status-info: #7cc4ff;
+  --status-neutral: #9aa0aa;
+
+  // Charts
+  --chart-series-1: #3987e5;
+  --chart-grid: #1c1e22;
+  --chart-axis: #34373d;
+
+  --focus-ring: #7cc4ff;
+}

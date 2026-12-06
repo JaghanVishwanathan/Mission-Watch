@@ -18,8 +18,10 @@ export interface GlobeMarker {
 export interface GlobeTarget {
   latitude: number;
   longitude: number;
-  /** Camera height above the surface in kilometres. */
+  /** Camera distance from the target in kilometres. */
   heightKm: number;
+  /** Look at the target at an angle (a close-up of a pad) instead of straight down. */
+  tilt?: boolean;
 }
 
 export interface GlobeRenderer {
@@ -27,6 +29,8 @@ export interface GlobeRenderer {
   init(container: HTMLElement): Promise<void>;
   setMarkers(markers: GlobeMarker[]): void;
   focus(target: GlobeTarget, animate: boolean): void;
+  /** Slowly turns the globe while nothing is selected. Stops on any user interaction. */
+  setIdleSpin(on: boolean): void;
   /** Called with a marker id when the viewer clicks a site marker. */
   onSelect(handler: (markerId: string) => void): void;
   destroy(): void;

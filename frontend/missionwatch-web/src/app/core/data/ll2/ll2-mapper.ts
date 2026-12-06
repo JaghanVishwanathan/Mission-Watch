@@ -233,6 +233,7 @@ export function mapLaunch(raw: Ll2Launch, detailLevel: 'summary' | 'full'): Laun
       id: String(pad.id),
       name: pad.name,
       location: str(pad.location?.name) ?? 'Unknown location',
+      timeZone: str(pad.location?.timezone_name),
       countryCode,
       latitude: num(pad.latitude),
       longitude: num(pad.longitude),

@@ -54,3 +54,73 @@ export function groupBySite(launches: readonly Launch[]): SiteGrouping {
   sites.sort((a, b) => time(a.launches[0]) - time(b.launches[0]));
   return { sites, withoutCoordinates };
 }
+
+/** Picks the launch a site marker opens: the next one when browsing upcoming, else the latest. */
+export function launchForSite(site: LaunchSiteGroup, mode: 'upcoming' | 'recent'): Launch {
+  return mode === 'upcoming' ? site.launches[0] : site.launches.at(-1)!;
+}
+
+export interface WindowRow {
+  label: string;
+  iso: string;
+  /** The target liftoff time (NET), highlighted like the race row in a weekend schedule. */
+  target: boolean;
+}
+
+/**
+ * The launch window as schedule rows: window open, target liftoff, window close. Rows that would
+ * repeat the target time are dropped, so an instantaneous window is a single row.
+ */
+export function launchWindowRows(launch: Launch, past: boolean): WindowRow[] {
+  const net = launch.scheduledTime;
+  const same = (iso: string | undefined) => !iso || Date.parse(iso) === Date.parse(net);
+  const rows: WindowRow[] = [];
+  if (!same(launch.windowStart))
+    rows.push({ label: 'Window opens', iso: launch.windowStart!, target: false });
+  rows.push({ label: past ? 'Liftoff' : 'Target liftoff', iso: net, target: true });
+  if (!same(launch.windowEnd))
+    rows.push({ label: 'Window closes', iso: launch.windowEnd!, target: false });
+  return rows.sort((a, b) => Date.parse(a.iso) - Date.parse(b.iso));
+}
+
+/** Day and clock time of an instant in a time zone (the viewer's when omitted). */
+export function dayAndTime(iso: string, timeZone?: string): { day: string; time: string } {
+  const date = new Date(iso);
+  const day = new Intl.DateTimeFormat(undefined, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    timeZone,
+  }).format(date);
+  const time = new Intl.DateTimeFormat(undefined, {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+    timeZone,
+  }).format(date);
+  return { day, time };
+}
+
+/** "UTC+5:30" style offset of a time zone at an instant (the viewer's zone when omitted). */
+export function utcOffsetLabel(iso: string, timeZone?: string): string {
+  try {
+    const name =
+      new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'shortOffset' })
+        .formatToParts(new Date(iso))
+        .find((p) => p.type === 'timeZoneName')?.value ?? 'GMT';
+    return name.replace(/^GMT(?:[+-]0)?$/, 'UTC').replace('GMT', 'UTC');
+  } catch {
+    return 'UTC';
+  }
+}
+
+/** True when the zone is a valid IANA name this browser knows. */
+export function isKnownTimeZone(timeZone: string | undefined): timeZone is string {
+  if (!timeZone) return false;
+  try {
+    new Intl.DateTimeFormat(undefined, { timeZone });
+    return true;
+  } catch {
+    return false;
+  }
+}
