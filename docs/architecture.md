@@ -62,7 +62,7 @@ frontend/missionwatch-web/
     ├── layout/                App shell
     └── features/              One lazy-loaded route per primary page (SRS §10.2)
         └── globe/             Mission Globe: page, site grouping (globe-util),
-                               renderer interface, and the only CesiumJS import
+                               renderer interface, and the only MapLibre GL import
 ```
 
 ### Key decisions
@@ -79,8 +79,8 @@ frontend/missionwatch-web/
 | Date precision is preserved, and countdowns show only for exact times | LL2 often knows only the day or month. Inventing an hour and minute would misinform. |
 | `DataResponse<T>` wraps every payload with `DataMeta` (source, refresh time, stale flag, warnings) | Freshness and provenance are visible wherever data is shown (SRS §5.7, §8.2). |
 | Every feature route is lazy-loaded, and ECharts loads only in the analytics chunk | NFR-01 performance. |
-| CesiumJS sits behind a `GlobeRenderer` interface (`features/globe/globe-renderer.ts`); only `cesium-globe-renderer.ts` imports it, through a dynamic import | Cesium (~0.9 MB gzipped) loads only when the globe is shown. The page and its tests work against the interface, using a fake renderer in jsdom. If WebGL is unavailable, the site list still works. |
-| The globe uses Cesium's bundled Natural Earth II imagery, with no Cesium ion | No account, token or third-party map requests, and nothing secret in the frontend. |
+| MapLibre GL JS sits behind a `GlobeRenderer` interface (`features/globe/globe-renderer.ts`); only `maplibre-globe-renderer.ts` imports it, through a dynamic import | MapLibre (~240 kB gzipped) loads only when the globe is shown; its worker and CSS are copied/emitted by `angular.json` and loaded at runtime. The page and its tests work against the interface, using a fake renderer in jsdom. If WebGL is unavailable, the launch cards still work. |
+| The globe uses OpenFreeMap's `dark` vector style, recoloured at load (`transformStyle`) to a night palette with 3D buildings | Clean, Mapbox-quality vector maps with no account, token or usage limits, and nothing secret in the frontend. Replaced CesiumJS + raster tiles (Dec 2026), which looked dated and cost a 4 MB chunk. OpenStreetMap/OpenMapTiles attribution is shown on the map and on the data sources page. |
 | Mission Story Mode (FR-05) and flight paths are not shown | An earlier version drew illustrative ascent paths from the orbit label; they were misleading (e.g. Vandenberg launches drawn heading north-east over land), so Story Mode was removed. Paths return only if a source publishes real trajectories. |
 
 ### Known limits of the browser-only mode
@@ -136,7 +136,7 @@ com.jaghan.missionwatch
 |---|---|---|
 | 1 | Frontend foundation | Done |
 | 2 | Real data integration (Launch Library 2, NASA media, GCAT history) | Done |
-| 3 | Interactive globe (CesiumJS) | Done (Story Mode removed) |
+| 3 | Interactive globe (MapLibre GL; was CesiumJS) | Done (Story Mode removed) |
 | 4 | Spring Boot backend, MySQL, Flyway | Done (hosting in Phase 8) |
 | 5 | Historical data pipeline, schedule snapshots | Planned |
 | 6 | Data science and ML (gated on data sufficiency) | Planned |

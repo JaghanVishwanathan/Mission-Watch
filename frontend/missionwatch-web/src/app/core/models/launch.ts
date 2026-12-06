@@ -63,6 +63,8 @@ export interface LaunchSite {
   countryCode?: string;
   latitude?: number;
   longitude?: number;
+  /** IANA time zone of the pad (e.g. "America/New_York"), when the source gives one. */
+  timeZone?: string;
 }
 
 export interface Payload {

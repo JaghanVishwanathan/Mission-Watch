@@ -1,12 +1,17 @@
 /**
  * Formats a NET (no earlier than) time at the precision the source actually knows,
  * so "Month"-precision launches never show an invented hour and minute.
- * Times are shown in the viewer's local timezone (SRS §5.7).
+ * Times are shown in the viewer's local timezone (SRS §5.7) unless a timeZone is given.
  */
-export function formatLaunchTime(iso: string, precision?: string, locale?: string): string {
+export function formatLaunchTime(
+  iso: string,
+  precision?: string,
+  locale?: string,
+  timeZone?: string,
+): string {
   const date = new Date(iso);
   const fmt = (options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(locale, options).format(date);
+    new Intl.DateTimeFormat(locale, { ...options, timeZone }).format(date);
   const day = () => fmt({ weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
   const p = precision?.toLowerCase() ?? '';
 

@@ -56,7 +56,7 @@ export interface Ll2Pad {
   latitude?: number | string | null;
   longitude?: number | string | null;
   country?: Ll2Country | null;
-  location?: { name?: string; country?: Ll2Country | null } | null;
+  location?: { name?: string; country?: Ll2Country | null; timezone_name?: string | null } | null;
 }
 
 export interface Ll2Link {

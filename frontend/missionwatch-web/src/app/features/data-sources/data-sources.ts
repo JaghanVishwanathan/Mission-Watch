@@ -50,14 +50,24 @@ export class DataSources {
         'Providers are recorded as launch agencies, which differ from Launch Library 2 names. Success means propulsive success into orbit.',
     },
     {
-      name: 'CesiumJS with Natural Earth II imagery',
-      url: 'https://cesium.com/platform/cesiumjs/',
-      use: 'The 3D Mission Globe and its basemap',
-      refresh: 'Bundled with the site; no external map requests',
+      name: 'MapLibre GL JS',
+      url: 'https://maplibre.org/',
+      use: 'The Mission Globe map engine (vector globe, camera flights, markers)',
+      refresh: 'Bundled with the site; loaded only on the globe page',
       status: 'Live',
-      license: 'CesiumJS: Apache 2.0. Natural Earth: public domain.',
+      license: 'BSD 3-Clause',
+      limitations: 'Needs WebGL; without it the globe page falls back to the launch cards.',
+    },
+    {
+      name: 'OpenFreeMap',
+      url: 'https://openfreemap.org/',
+      use: 'Mission Globe map tiles, labels and fonts (dark style, recoloured for the site)',
+      refresh: 'Tiles requested while the globe is shown; free, no account or key',
+      status: 'Live',
+      license:
+        'Map data © OpenStreetMap contributors (ODbL), schema © OpenMapTiles; attribution shown on the map.',
       limitations:
-        'Low-resolution world imagery, suited to locating launch sites rather than detailed maps.',
+        'A free community service with no uptime guarantee. If it is unreachable, the launch cards and panel still work.',
     },
     {
       name: 'NASA Image and Video Library',

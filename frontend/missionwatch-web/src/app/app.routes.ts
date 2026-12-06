@@ -49,7 +49,7 @@ export const routes: Routes = [
       {
         path: 'globe',
         title: 'Mission Globe',
-        // CesiumJS loads only from inside this chunk, when the globe is first shown.
+        // MapLibre GL loads only from inside this chunk, when the globe is first shown.
         loadComponent: () => import('./features/globe/globe').then((m) => m.Globe),
       },
       {
