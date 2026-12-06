@@ -62,33 +62,30 @@
   background: var(--surface);
 }
 
-// Cesium credits, restyled small in the bottom-right corner (they must stay visible).
+// Map attribution (OpenFreeMap, OpenMapTiles, OpenStreetMap): kept visible, styled dark and small
+// in the bottom-right corner, under the card rail.
 .canvas ::ng-deep {
-  .mw-globe-credits {
-    position: absolute;
-    right: 8px;
-    bottom: 4px;
-    z-index: 1;
-    max-width: 60%;
+  .maplibregl-ctrl-attrib {
     font-size: 10px;
-    line-height: 1.3;
-    color: rgba(255, 255, 255, 0.55);
-    text-align: right;
-    pointer-events: auto;
+    color: rgba(255, 255, 255, 0.6);
+    background: rgba(10, 12, 16, 0.75);
 
     a {
       color: inherit;
     }
-    // Cesium positions this absolutely by default; keep it in our corner box instead.
-    .cesium-widget-credits {
-      position: static;
-      padding: 0;
+    &.maplibregl-compact {
+      min-height: 22px;
     }
-    img {
-      height: 14px;
-      vertical-align: middle;
+    &.maplibregl-compact-show {
+      padding-right: 26px;
+    }
+    .maplibregl-ctrl-attrib-button {
+      filter: invert(1);
       opacity: 0.6;
     }
+  }
+  .maplibregl-ctrl-bottom-right {
+    z-index: 1;
   }
 }
 

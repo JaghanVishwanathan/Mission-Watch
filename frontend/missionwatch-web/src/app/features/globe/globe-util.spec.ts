@@ -5,6 +5,7 @@ import {
   isKnownTimeZone,
   launchWindowRows,
   utcOffsetLabel,
+  zoomForHeightKm,
 } from './globe-util';
 
 describe('groupBySite', () => {
@@ -77,5 +78,19 @@ describe('time zone helpers', () => {
     expect(isKnownTimeZone('America/Los_Angeles')).toBe(true);
     expect(isKnownTimeZone('Mars/Jezero')).toBe(false);
     expect(isKnownTimeZone(undefined)).toBe(false);
+  });
+});
+
+describe('zoomForHeightKm', () => {
+  it('maps the world view and a pad close-up to sensible zooms', () => {
+    expect(zoomForHeightKm(20_000)).toBeCloseTo(2.17, 1);
+    expect(zoomForHeightKm(2)).toBeGreaterThan(15);
+    expect(zoomForHeightKm(2)).toBeLessThan(16);
+  });
+
+  it('zooms in as the distance shrinks, within map limits', () => {
+    expect(zoomForHeightKm(100)).toBeGreaterThan(zoomForHeightKm(1000));
+    expect(zoomForHeightKm(1e9)).toBe(0);
+    expect(zoomForHeightKm(0)).toBe(18);
   });
 });

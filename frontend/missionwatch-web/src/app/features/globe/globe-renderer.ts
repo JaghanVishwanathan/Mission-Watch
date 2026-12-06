@@ -1,8 +1,8 @@
 import { InjectionToken } from '@angular/core';
 
 /**
- * The boundary between the globe page and the 3D engine. Only cesium-globe-renderer.ts imports
- * CesiumJS; the page talks to this interface, and tests provide a fake (jsdom has no WebGL).
+ * The boundary between the globe page and the map engine. Only maplibre-globe-renderer.ts imports
+ * MapLibre GL; the page talks to this interface, and tests provide a fake (jsdom has no WebGL).
  */
 
 export interface GlobeMarker {
@@ -36,10 +36,11 @@ export interface GlobeRenderer {
   destroy(): void;
 }
 
-/** Creates the renderer on demand, so CesiumJS loads only when the globe is shown. */
+/** Creates the renderer on demand, so MapLibre GL loads only when the globe is shown. */
 export type GlobeRendererFactory = () => Promise<GlobeRenderer>;
 
 export const GLOBE_RENDERER = new InjectionToken<GlobeRendererFactory>('GLOBE_RENDERER', {
   providedIn: 'root',
-  factory: () => () => import('./cesium-globe-renderer').then((m) => new m.CesiumGlobeRenderer()),
+  factory: () => () =>
+    import('./maplibre-globe-renderer').then((m) => new m.MapLibreGlobeRenderer()),
 });

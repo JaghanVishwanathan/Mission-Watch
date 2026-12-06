@@ -1,7 +1,7 @@
 import { Launch } from '../../core/models';
 
 /**
- * Pure grouping for the Mission Globe (FR-04). Nothing here touches Cesium, so it is unit-tested
+ * Pure grouping for the Mission Globe (FR-04). Nothing here touches the map engine, so it is unit-tested
  * directly.
  */
 
@@ -123,4 +123,13 @@ export function isKnownTimeZone(timeZone: string | undefined): timeZone is strin
   } catch {
     return false;
   }
+}
+
+/**
+ * Map zoom for a camera distance, so the page can keep thinking in kilometres. Anchored so the
+ * world view (20,000 km) is zoom ~2.2; each halving of the distance is one zoom level.
+ */
+export function zoomForHeightKm(heightKm: number): number {
+  const zoom = Math.log2(90_000 / Math.max(heightKm, 0.01));
+  return Math.min(18, Math.max(0, zoom));
 }

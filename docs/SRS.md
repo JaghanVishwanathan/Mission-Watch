@@ -155,7 +155,7 @@ MissionWatch shall use a modular architecture consisting of a web frontend, a Ja
 | RxJS | Asynchronous data streams and API operations |
 | Angular Router | Navigation and lazy-loaded feature routes |
 | SCSS | Styling and design system |
-| CesiumJS | Interactive 3D globe and geospatial visualization |
+| MapLibre GL JS (originally CesiumJS) | Interactive 3D globe and geospatial visualization |
 | Apache ECharts | Analytics, time series and statistical charts |
 | Angular CDK | Accessible UI behaviours and overlays where required |
 | Vitest or the selected Angular test runner | Unit testing |

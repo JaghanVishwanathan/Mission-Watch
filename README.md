@@ -9,7 +9,7 @@
 - **Dashboard:** the next launch with a live countdown, upcoming and recent launches, featured missions, and real launch statistics for this year and all time.
 - **Launch Explorer:** search, status, provider and date filters, sorting, and grid or list views. Filter state lives in the URL, so views are shareable.
 - **Mission detail:** the published mission timeline, sourced launch updates, vehicle specifications, webcasts, credited launch imagery and related NASA photos. Dates are shown only to the precision the source knows, and missing data is labelled *Unavailable*, never invented.
-- **Mission Globe (`/globe`):** a full-screen CesiumJS globe laid out like a race calendar: a rail of launch cards, a panel for the selected launch (status, countdown, pad, rocket, orbit, and the launch window in your time or the pad's local time), and a camera that flies down to the pad in satellite imagery. Mission pages link to their pad. Loaded only on this page, with no map tokens.
+- **Mission Globe (`/globe`):** a full-screen MapLibre GL vector globe (OpenFreeMap tiles, recoloured to a night palette) laid out like a race calendar: a rail of launch cards, a panel for the selected launch (status, countdown, pad, rocket, orbit, and the launch window in your time or the pad's local time), and a camera that flies down to a tilted close-up of the pad with 3D buildings. Mission pages link to their pad. Loaded only on this page, with no map tokens.
 - **Live Mission Control (`/live`):** Spaceflight Now, NASASpaceflight and SpaceX broadcasts side by side, an audio selector, YouTube Live Chat and the SpaceX discussion on X in a large 2×2 grid, plus a mission countdown and timeline from Launch Library 2. Third-party players load only after the viewer allows them, and a stream is marked *Live* only when the platform reports it.
 - **Analytics:** every orbital launch attempt since 1957: launches per year and month, provider volume and outcome distribution in Apache ECharts. Every chart has a table view, and success rates are withheld for small samples.
 - **Rate-limit aware:** Launch Library 2 allows about 15 requests per hour per visitor, so responses are cached in the browser. When a refresh fails, the page shows the saved copy and labels it.
@@ -20,7 +20,7 @@
 
 | Area | Stack |
 |---|---|
-| Frontend | Angular 22 (standalone, zoneless, signals, `rxResource`), TypeScript, RxJS, SCSS design tokens, Apache ECharts, CesiumJS, Vitest |
+| Frontend | Angular 22 (standalone, zoneless, signals, `rxResource`), TypeScript, RxJS, SCSS design tokens, Apache ECharts, MapLibre GL JS, Vitest |
 | Data sources | Launch Library 2 (live), NASA Image and Video Library (live), GCAT (build-time snapshot) |
 | Backend | Java 25, Spring Boot 4.1 (Web MVC, Data JPA, Security, Validation, Actuator), Flyway, MySQL 9.7 (LTS), Caffeine, OpenAPI, Testcontainers, ArchUnit |
 | Data science (Phases 5–6) | Python, pandas, scikit-learn, XGBoost, SHAP, FastAPI |
@@ -85,7 +85,7 @@ Push to `main` and the Pages workflow redeploys. Full guide: [docs/live-streams.
 |---|---|---|
 | 1 | Frontend foundation | ✅ |
 | 2 | Launch Library 2, NASA media and GCAT history | ✅ |
-| 3 | Interactive CesiumJS globe (Story Mode removed; see architecture notes) | ✅ |
+| 3 | Interactive globe, now MapLibre GL (Story Mode removed; see architecture notes) | ✅ |
 | 4 | Spring Boot backend, MySQL | ✅ (hosting in Phase 8) |
 | 5 | Historical data pipeline, schedule snapshots | ⏳ |
 | 6 | Data science and ML (gated on data sufficiency) | ⏳ |

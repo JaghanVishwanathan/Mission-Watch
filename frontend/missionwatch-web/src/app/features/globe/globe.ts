@@ -39,7 +39,7 @@ type Clock = 'yours' | 'pad';
 
 const WORLD_VIEW_KM = 20_000;
 /** Close-up of the pad, seen at an angle. */
-const PAD_VIEW_KM = 3.2;
+const PAD_VIEW_KM = 2;
 const LIST_LIMIT = 50;
 
 /**
