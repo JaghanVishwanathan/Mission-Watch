@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "7149bbf6-bf27-4115-bb19-8c7c7b93fad9",
+  "name": "KAIROS | JSDF SDA Demonstration satellite",
+  "provider": "Space One",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-01-22T06:00:00Z",
+      "status": {
+        "id": 1,
+        "abbrev": "Go"
+      },
+      "precision": "Minute",
+      "sourceUpdatedAt": "2026-11-24T11:40:25Z"
+    }
+  ]
+}

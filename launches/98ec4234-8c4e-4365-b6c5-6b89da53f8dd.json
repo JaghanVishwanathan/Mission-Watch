@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "98ec4234-8c4e-4365-b6c5-6b89da53f8dd",
+  "name": "New Glenn | Blue Moon Pathfinder",
+  "provider": "Blue Origin",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-03-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Quarter 1",
+      "sourceUpdatedAt": "2026-06-19T05:50:07Z"
+    }
+  ]
+}

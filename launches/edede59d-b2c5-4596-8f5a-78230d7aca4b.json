@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
+  "name": "Starship | Starlink Group 30-1 (Starship Flight 17)",
+  "provider": "SpaceX",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-01-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Month",
+      "sourceUpdatedAt": "2026-12-11T18:31:06Z"
+    }
+  ]
+}

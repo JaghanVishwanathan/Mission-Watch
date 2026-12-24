@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "e61d353c-db55-4a57-8184-0fab187231e6",
+  "name": "Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)",
+  "provider": "SpaceX",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-03-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Quarter 1",
+      "sourceUpdatedAt": "2026-12-18T14:17:48Z"
+    }
+  ]
+}

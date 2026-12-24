@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "a2234679-5efe-4a00-9aff-cf82dbac22b0",
+  "name": "H3-24 | HTV-X2",
+  "provider": "Mitsubishi Heavy Industries",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-06-30T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Quarter 2",
+      "sourceUpdatedAt": "2026-12-07T17:39:25Z"
+    }
+  ]
+}

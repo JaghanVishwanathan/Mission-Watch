@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "50a054f3-4e03-4158-af80-18f0b25ad644",
+  "name": "Falcon 9 Block 5 | COSI (Compton Spectrometer and Imager)",
+  "provider": "SpaceX",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-08-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Month",
+      "sourceUpdatedAt": "2024-07-02T20:27:11Z"
+    }
+  ]
+}

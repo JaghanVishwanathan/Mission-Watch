@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "2cbdca30-7ede-47c3-bc09-61edc815dfb8",
+  "name": "H3-22 | JSDF SDA satellite",
+  "provider": "Mitsubishi Heavy Industries",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-02-27T06:50:00Z",
+      "status": {
+        "id": 1,
+        "abbrev": "Go"
+      },
+      "precision": "Minute",
+      "sourceUpdatedAt": "2026-12-22T02:04:28Z"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "3ac1bd74-bf9a-4afe-ae00-3e1d180142dd",
+  "name": "Astra Rocket 4 | Maiden Flight",
+  "provider": "Astra Space",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-01-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Quarter 1",
+      "sourceUpdatedAt": "2026-09-16T12:51:16Z"
+    }
+  ]
+}

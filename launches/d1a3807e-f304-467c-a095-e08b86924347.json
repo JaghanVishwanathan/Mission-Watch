@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "d1a3807e-f304-467c-a095-e08b86924347",
+  "name": "Firefly Alpha Block 2 | QuickSounder",
+  "provider": "Firefly Aerospace",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-02-15T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Day",
+      "sourceUpdatedAt": "2026-09-11T21:29:13Z"
+    }
+  ]
+}

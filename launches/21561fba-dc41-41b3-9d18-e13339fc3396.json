@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "21561fba-dc41-41b3-9d18-e13339fc3396",
+  "name": "H3-30 | IGS Optical Time Diversification 1",
+  "provider": "Mitsubishi Heavy Industries",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-01-10T23:00:00Z",
+      "status": {
+        "id": 1,
+        "abbrev": "Go"
+      },
+      "precision": "Minute",
+      "sourceUpdatedAt": "2026-12-07T16:58:06Z"
+    }
+  ]
+}

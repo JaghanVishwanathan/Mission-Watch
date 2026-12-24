@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+  "name": "Falcon 9 Block 5 | USSF-494",
+  "provider": "SpaceX",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2026-12-30T01:20:00Z",
+      "status": {
+        "id": 1,
+        "abbrev": "Go"
+      },
+      "precision": "Minute",
+      "sourceUpdatedAt": "2026-12-24T18:00:10Z"
+    }
+  ]
+}

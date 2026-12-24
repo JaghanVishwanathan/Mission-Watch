@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "d89815f1-7cc8-4dad-b3c4-5db80a9f4c01",
+  "name": "Falcon 9 Block 5 | Bandwagon 6 (Dedicated Mid-Inclination Rideshare)",
+  "provider": "SpaceX",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-04-30T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Month",
+      "sourceUpdatedAt": "2026-09-30T06:31:06Z"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "c73425e7-d668-4b80-b123-39cff09b31d7",
+  "name": "Ariane 62 | Galileo L16 (FOC FM29 & FM30)",
+  "provider": "Arianespace",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-03-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Quarter 1",
+      "sourceUpdatedAt": "2025-12-10T18:29:21Z"
+    }
+  ]
+}

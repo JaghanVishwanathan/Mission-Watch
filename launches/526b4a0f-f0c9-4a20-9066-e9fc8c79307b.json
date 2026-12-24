@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "526b4a0f-f0c9-4a20-9066-e9fc8c79307b",
+  "name": "Ariane 62 Block 2 | PLATO",
+  "provider": "Arianespace",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-03-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Month",
+      "sourceUpdatedAt": "2026-07-05T00:16:08Z"
+    }
+  ]
+}

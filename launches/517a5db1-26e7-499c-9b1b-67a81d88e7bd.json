@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
+  "name": "Long March 4B | Unknown Payload",
+  "provider": "China Aerospace Science and Technology Corporation",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2026-12-26T11:40:00Z",
+      "status": {
+        "id": 1,
+        "abbrev": "Go"
+      },
+      "precision": "Hour",
+      "sourceUpdatedAt": "2026-12-19T10:26:05Z"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "113d7d42-1e9d-4431-87a7-ccdf61580f4e",
+  "name": "Long March 2C | Yaogan 51-01 to 03",
+  "provider": "China Aerospace Science and Technology Corporation",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2026-12-24T14:27:00Z",
+      "status": {
+        "id": 3,
+        "abbrev": "Success"
+      },
+      "precision": "Minute",
+      "sourceUpdatedAt": "2026-12-24T15:15:11Z"
+    }
+  ]
+}

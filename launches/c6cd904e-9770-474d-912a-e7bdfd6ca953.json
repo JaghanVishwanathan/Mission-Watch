@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "c6cd904e-9770-474d-912a-e7bdfd6ca953",
+  "name": "Vulcan VC4S | NROL-88",
+  "provider": "United Launch Alliance",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-06-30T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Fiscal Year",
+      "sourceUpdatedAt": "2025-10-04T20:34:49Z"
+    }
+  ]
+}

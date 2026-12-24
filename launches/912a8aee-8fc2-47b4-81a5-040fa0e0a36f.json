@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
+  "name": "Vega-C | IRIDE 1",
+  "provider": "Avio S.p.A",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2026-12-28T09:44:25Z",
+      "status": {
+        "id": 1,
+        "abbrev": "Go"
+      },
+      "precision": "Second",
+      "sourceUpdatedAt": "2026-12-23T15:41:27Z"
+    }
+  ]
+}

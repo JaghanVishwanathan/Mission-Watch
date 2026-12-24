@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
+  "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
+  "provider": "SpaceX",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-01-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Month",
+      "sourceUpdatedAt": "2026-12-19T16:58:31Z"
+    }
+  ]
+}

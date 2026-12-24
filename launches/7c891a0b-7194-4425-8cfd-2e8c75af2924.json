@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "7c891a0b-7194-4425-8cfd-2e8c75af2924",
+  "name": "HANBIT-Nano | InnoSat-0",
+  "provider": "Innospace",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-06-30T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Year Half 1",
+      "sourceUpdatedAt": "2026-10-02T03:02:56Z"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "13db71e3-2f7e-4a95-8d51-b096bac36e74",
+  "name": "PSLV-CA | ISSA-J1",
+  "provider": "Indian Space Research Organization",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-06-30T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Quarter 2",
+      "sourceUpdatedAt": "2025-09-12T14:44:44Z"
+    }
+  ]
+}

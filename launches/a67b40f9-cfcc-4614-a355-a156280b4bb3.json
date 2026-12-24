@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "a67b40f9-cfcc-4614-a355-a156280b4bb3",
+  "name": "Vulcan VC4L | Dream Chaser CRS 2 Flight 1",
+  "provider": "United Launch Alliance",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-06-30T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Quarter 2",
+      "sourceUpdatedAt": "2026-11-09T21:03:41Z"
+    }
+  ]
+}

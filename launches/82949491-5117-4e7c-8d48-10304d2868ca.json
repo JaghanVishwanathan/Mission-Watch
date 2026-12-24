@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "82949491-5117-4e7c-8d48-10304d2868ca",
+  "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
+  "provider": "Russian Space Forces",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2026-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Month",
+      "sourceUpdatedAt": "2026-12-23T14:23:28Z"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "e30e5e42-5612-4352-a99c-3168b75160e0",
+  "name": "Falcon 9 Block 5 | Dragon CRS-2 SpX-36",
+  "provider": "SpaceX",
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-24T19:34:55Z",
+      "scheduledTime": "2027-06-30T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Year Half 1",
+      "sourceUpdatedAt": "2026-10-08T17:47:17Z"
+    }
+  ]
+}
