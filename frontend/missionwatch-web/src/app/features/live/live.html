@@ -50,7 +50,7 @@
             <span>(time not yet exact)</span>
           }
           @if (override()?.t0) {
-            <span>(corrected by MissionWatch)</span>
+            &ngsp;<span>(corrected by MissionWatch)</span>
           }
           @if (t0FromFallback()) {
             <span class="warn">(configured fallback; live data unavailable)</span>

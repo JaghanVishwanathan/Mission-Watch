@@ -1,7 +1,7 @@
 {
   "$schema": "./live-missions.schema.json",
   "_help": [
-    "LIVE MISSION CONTROL: edit this file before each launch. Full guide: docs/live-streams.md",
+    "LIVE MISSION CONTROL: used until settings are published from the admin dashboard, or when GitHub is unreachable. Guide: docs/live-streams.md",
     "1. youtube streams: paste the YouTube URL, the 11-character video ID, or YouTube's whole <iframe> embed code into 'video'.",
     "2. x stream: paste the x.com/i/broadcasts/... link (or X's <blockquote> embed code) into 'broadcastUrl'. Without a broadcast, 'postUrl' embeds a post instead.",
     "3. Optional: set launch.ll2LaunchId to pin a launch; otherwise the page follows the next launch from launch.nextFromProvider.",

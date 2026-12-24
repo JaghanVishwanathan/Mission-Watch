@@ -83,7 +83,7 @@ const STATE_ICON: Record<string, string> = {
     }
     .card {
       display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
+      grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
       height: 100%;
       border: 1px solid var(--border);
       border-radius: var(--radius);

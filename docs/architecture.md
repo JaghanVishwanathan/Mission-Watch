@@ -21,7 +21,7 @@ This document tracks how MissionWatch is built. The requirements live in [SRS.md
 
 Principles (SRS §3.2): separate the presentation, business-logic and data-processing layers. Keep credentials on the server. Normalise third-party data into internal models, and cache it. Keep model outputs traceable to a model version. Keep the core experience working when optional integrations fail.
 
-## Current state: Phase 5 (schedule history)
+## Current state: Phase 5, and the browser part of Phase 7
 
 The Angular frontend and the Spring Boot API both exist. Every launch source sits behind the `LAUNCH_DATA` injection token, and a build-time environment picks one:
 
@@ -100,6 +100,24 @@ collect-schedule.yml (hourly) ──► collect-schedule.mjs ──► Launch Li
 - GitHub may delay or skip scheduled runs, and pauses them after 60 days without repository activity. Re-enable them on the workflow's page.
 - **To do before hosting the backend:** `launch_snapshot` does not store date precision. Add it in a new migration and compare it in `SnapshotService`.
 
+### Live settings and the admin dashboard
+
+```text
+/<hidden address> (features/admin) ──► GitHub API ──► live-data branch: live.json
+/live ◄── GitHub API (else raw file, else shipped live-missions.json), every 90 s while visible
+```
+
+- The GitHub token is the only protection. It is kept in `sessionStorage` because `/live` runs YouTube and X scripts on the same origin; `EmbedScripts` deletes it from a tab before loading them.
+- A publish names the file version it replaces, so a concurrent change causes a conflict instead of being overwritten.
+- Timeline corrections (`TimelineOverride`, rules in `features/live/live-util.ts`) belong to one launch and expire after 12 hours. The page states that MissionWatch set them.
+- Guide: [live-streams.md](live-streams.md).
+
+### Watchlist and notifications without accounts
+
+- `WatchlistService` keeps up to 50 launches in `localStorage`, with a small copy of each. Nothing leaves the browser, so lists are not shared between devices.
+- `AlertsService` compares the recorded schedule history with the time a launch was followed. Each observation has one stable alert ID, so alerts are not repeated. It never calls Launch Library 2.
+- Reminders appear during the last 24 hours before an exact time. Everything appears only while the site is open.
+
 ### Known limits of the browser-only mode
 
 - Schedule history starts when the collector was first merged and covers the nearest 100 upcoming launches.
@@ -157,7 +175,7 @@ com.jaghan.missionwatch
 | 4 | Spring Boot backend, MySQL, Flyway | Done (hosting in Phase 8) |
 | 5 | Schedule-change history via GitHub Actions | Done (Python analysis moved to Phase 6; analytics API waits for hosting) |
 | 6 | Data science and ML (gated on data sufficiency) | Planned |
-| 7 | Launch Intelligence, watchlists, notifications | Planned |
+| 7 | Launch Intelligence, watchlists, notifications | Watchlist and notifications done in the browser; accounts, email and Launch Intelligence planned |
 | 8 | Deployment and portfolio polish | Planned |
 
 ## Deployment
