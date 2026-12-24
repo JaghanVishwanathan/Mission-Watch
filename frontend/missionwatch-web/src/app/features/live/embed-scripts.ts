@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
+import { ADMIN_TOKEN_KEY } from '../../core/config';
 
 // Minimal typings for the parts of the official YouTube IFrame Player API and X widgets.js used here.
 
@@ -94,6 +95,12 @@ export class EmbedScripts {
   }
 
   private inject(src: string, reject: (e: Error) => void, onload?: () => void): void {
+    // Third-party scripts can read this tab's storage, so an admin sign-in never coexists with them.
+    try {
+      this.win.sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+    } catch {
+      // Storage unavailable: there is nothing to protect.
+    }
     const script = this.document.createElement('script');
     script.src = src;
     script.async = true;

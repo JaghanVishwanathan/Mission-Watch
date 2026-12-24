@@ -1,6 +1,6 @@
 /**
  * Types for Live Mission Control (MW-FEAT-LIVE-001). The values themselves live in
- * `public/config/live-missions.json`, the single file to edit before each launch
+ * the settings published from the admin dashboard, or `public/config/live-missions.json`
  * (validated by `live-config.ts`, described by `live-missions.schema.json`).
  */
 
@@ -51,6 +51,22 @@ export interface ConfiguredEvent {
   status?: 'delayed' | 'cancelled';
 }
 
+/** A manual correction of the timeline, set from the admin dashboard during a launch. */
+export interface TimelineOverride {
+  /** When it was set. It expires on its own after OVERRIDE_TTL_MS. */
+  setAt: string;
+  /** The launch it was set for. It is ignored for any other launch. */
+  launchId?: string;
+  /** The event happening now. The title finds it again if the source renumbers its events. */
+  currentId?: string;
+  currentTitle?: string;
+  /** Corrected T-0. When set, the countdown and later events follow it. */
+  t0?: string;
+  hold?: boolean;
+  /** Clock reading when the hold began, in seconds relative to liftoff. */
+  holdOffsetSeconds?: number;
+}
+
 export interface LiveMissionConfig {
   /** Used in the `?mission=` query parameter. */
   id: string;
@@ -72,6 +88,7 @@ export interface LiveMissionConfig {
   events?: ConfiguredEvent[];
   /** Post whose replies form the X discussion. Defaults to the X stream's post. */
   xDiscussionUrl?: string;
+  timeline?: TimelineOverride;
 }
 
 export type StreamState = 'LOADING' | 'LIVE' | 'SCHEDULED' | 'OFFLINE' | 'UNAVAILABLE' | 'UNKNOWN';
@@ -83,7 +100,7 @@ export interface StreamStatus {
 }
 
 export type TimelineEventStatus =
-  'planned' | 'imminent' | 'completed' | 'delayed' | 'cancelled' | 'unknown';
+  'planned' | 'imminent' | 'active' | 'completed' | 'delayed' | 'cancelled' | 'unknown';
 
 /** SRS §4.2 event data model. */
 export interface TimelineEvent {

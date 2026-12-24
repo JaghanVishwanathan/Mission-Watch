@@ -1,16 +1,14 @@
 import { HttpClient } from '@angular/common/http';
-import { inject } from '@angular/core';
-import { ResolveFn } from '@angular/router';
 import { catchError, map, Observable, of } from 'rxjs';
-import { ConfiguredEvent, LiveMissionConfig, StreamConfig } from './live.models';
+import { ConfiguredEvent, LiveMissionConfig, StreamConfig, TimelineOverride } from './live.models';
 import { parseXBroadcastId, parseXPostId, parseYoutubeId, safeHttpsUrl } from './live-util';
 
 /**
  * Loads and validates the Live Mission Control configuration.
  *
- * The stream links live in `public/config/live-missions.json` (see docs/live-streams.md), so
- * updating them before a launch means editing JSON, not code. The file is fetched at runtime and
- * checked here. A bad entry is reported and skipped instead of breaking the page.
+ * The settings are published from the admin dashboard (see live-source.ts), with
+ * `public/config/live-missions.json` as the fallback shipped with the site. Both have the same
+ * shape and are checked here. A bad entry is reported and skipped instead of breaking the page.
  */
 
 /** Relative to the base href, like the GCAT snapshot. */
@@ -100,6 +98,27 @@ function parseEvent(raw: unknown, where: string, problems: string[]): Configured
   return event;
 }
 
+/** An unreadable override is dropped: the timeline then runs on launch data as usual. */
+function parseOverride(raw: unknown): TimelineOverride | undefined {
+  if (!isObj(raw)) return undefined;
+  const time = (key: string) => {
+    const value = optStr(raw, key);
+    return value && !Number.isNaN(Date.parse(value)) ? value : undefined;
+  };
+  const setAt = time('setAt');
+  if (!setAt) return undefined;
+  const offset = raw['holdOffsetSeconds'];
+  return {
+    setAt,
+    launchId: optStr(raw, 'launchId'),
+    currentId: optStr(raw, 'currentId'),
+    currentTitle: optStr(raw, 'currentTitle'),
+    t0: time('t0'),
+    hold: raw['hold'] === true || undefined,
+    holdOffsetSeconds: typeof offset === 'number' ? offset : undefined,
+  };
+}
+
 function parseMission(
   raw: unknown,
   where: string,
@@ -142,6 +161,7 @@ function parseMission(
     streams,
     events,
     xDiscussionUrl: optStr(raw, 'xDiscussionUrl'),
+    timeline: parseOverride(raw['timeline']),
   };
 }
 
@@ -183,6 +203,3 @@ export function loadLiveConfig(http: HttpClient, now = Date.now()): Observable<L
     ),
   );
 }
-
-/** Route resolver: the /live page opens with its configuration already loaded. */
-export const liveConfigResolver: ResolveFn<LiveConfig> = () => loadLiveConfig(inject(HttpClient));

@@ -9,6 +9,17 @@ export const HISTORY_SNAPSHOT_URL = 'data/launch-history.json';
 export const SCHEDULE_HISTORY_URL =
   'https://raw.githubusercontent.com/JaghanVishwanathan/Mission-Watch/schedule-data';
 
+/** Settings published by the admin dashboard for /live, on their own branch. */
+export const LIVE_DATA = {
+  owner: 'JaghanVishwanathan',
+  repo: 'Mission-Watch',
+  branch: 'live-data',
+  path: 'live.json',
+} as const;
+
+/** sessionStorage key of the admin sign-in: this tab only (see features/admin). */
+export const ADMIN_TOKEN_KEY = 'mw-admin-token';
+
 /** How many launches each list request fetches. Search and filters run over these locally. */
 export const LL2_LIST_LIMIT = 40;
 

@@ -1,0 +1,485 @@
+<div class="admin">
+  <header class="top">
+    <p class="brand"><mw-icon name="orbit" [size]="20" /> MissionWatch <span>Admin</span></p>
+    @if (auth() === 'signed-in') {
+      <div class="who">
+        <span>&#64;{{ login() }}</span>
+        <a href="/live" target="_blank" rel="noopener noreferrer"
+          >Open Live page <mw-icon name="external" [size]="13"
+        /></a>
+        <button type="button" class="text-btn" (click)="signOut()">Sign out</button>
+      </div>
+    }
+  </header>
+
+  <main>
+    @switch (auth()) {
+      @case ('checking') {
+        <p role="status">Checking your sign-in…</p>
+      }
+      @case ('signed-out') {
+        <form class="panel sign-in" (submit)="signIn($event, token.value)">
+          <h1>Sign in</h1>
+          <p class="hint">
+            Paste your GitHub access token. It is kept only in this tab, so you sign in again next
+            time. Your password manager can fill it in.
+          </p>
+          <input
+            class="visually-hidden"
+            type="text"
+            name="username"
+            value="missionwatch-admin"
+            autocomplete="username"
+            tabindex="-1"
+            aria-hidden="true"
+            readonly
+          />
+          <label class="field">
+            <span>GitHub token</span>
+            <input
+              #token
+              class="input"
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              spellcheck="false"
+              required
+            />
+          </label>
+          @if (authError()) {
+            <p class="err" role="alert">{{ authError() }}</p>
+          }
+          <button type="submit" class="btn btn--primary">Sign in</button>
+          <details>
+            <summary>How do I get a token?</summary>
+            <ol>
+              <li>
+                On GitHub: Settings → Developer settings → Personal access tokens → Fine-grained
+                tokens → Generate new token.
+              </li>
+              <li>Repository access: Only select repositories → Mission-Watch.</li>
+              <li>Permissions → Repository permissions → Contents: Read and write.</li>
+              <li>Pick an expiry, generate it, copy it and paste it above.</li>
+            </ol>
+          </details>
+        </form>
+      }
+      @case ('signed-in') {
+        @if (loadError()) {
+          <p class="err" role="alert">
+            {{ loadError() }}
+            <button type="button" class="text-btn" (click)="reload()">Try again</button>
+          </p>
+        }
+        @if (mission(); as m) {
+          @if (missions().length > 1) {
+            <label class="field">
+              <span>Mission</span>
+              <select class="select" (change)="select(value($event))">
+                @for (x of missions(); track x.id) {
+                  <option [value]="x.id" [selected]="x.id === m.id">{{ x.name || x.id }}</option>
+                }
+              </select>
+            </label>
+          }
+
+          <!-- Timeline: instant controls -->
+          <section class="panel" aria-labelledby="timeline-title">
+            <div class="panel-head">
+              <h2 id="timeline-title">Mission timeline</h2>
+              <span class="state" [class.on]="override()">{{
+                override()?.hold ? 'On hold' : override() ? 'Set manually' : 'Automatic'
+              }}</span>
+            </div>
+            @if (l(); as launch) {
+              <p class="launch">
+                <strong>{{ launch.missionName }}</strong> · {{ launch.rocket.name }} ·
+                {{ formatLaunchTime(launch.scheduledTime, launch.timePrecision) }}
+              </p>
+            } @else if (launch.isLoading()) {
+              <p class="hint">Loading the launch…</p>
+            } @else if (launch.error()) {
+              <p class="err">{{ describeError(launch.error()) }}</p>
+            }
+            <p class="hint">
+              Click the event that is happening right now on the broadcast. Earlier ones are marked
+              done. This is published at once, and ends by itself after 12 hours.
+            </p>
+            <div class="row">
+              @if (override()?.hold) {
+                <span class="clock"
+                  >Hold
+                  {{
+                    override()?.holdOffsetSeconds === undefined
+                      ? ''
+                      : formatOffset(override()!.holdOffsetSeconds!)
+                  }}</span
+                >
+              } @else if (t0(); as target) {
+                <mw-countdown class="clock" [target]="target" />
+              }
+              <button type="button" class="btn" [disabled]="busy()" (click)="toggleHold()">
+                {{ override()?.hold ? 'Resume count' : 'Hold count' }}
+              </button>
+              <button
+                type="button"
+                class="btn"
+                [disabled]="busy() || !override()"
+                (click)="clearOverride()"
+              >
+                Back to automatic
+              </button>
+              <label class="check">
+                <input
+                  type="checkbox"
+                  [checked]="syncClock()"
+                  (change)="syncClock.set(!syncClock())"
+                />
+                Also move the countdown to match
+              </label>
+            </div>
+            <ol class="events">
+              @for (e of events(); track e.id) {
+                <li>
+                  <button
+                    type="button"
+                    class="event"
+                    [class.current]="e.id === currentId()"
+                    [class.done]="override() && e.status === 'completed'"
+                    [attr.aria-pressed]="e.id === currentId()"
+                    [disabled]="busy()"
+                    (click)="setNow(e)"
+                  >
+                    <span class="mono">{{
+                      e.offsetSeconds === undefined ? '' : formatOffset(e.offsetSeconds)
+                    }}</span>
+                    <span class="event-title">{{ e.title }}</span>
+                    <span class="event-state">{{
+                      override() && e.status === 'completed' ? 'Done' : statusLabel[e.status]
+                    }}</span>
+                  </button>
+                </li>
+              }
+            </ol>
+          </section>
+
+          <!-- Streams: draft -->
+          <section class="panel" aria-labelledby="streams-title">
+            <div class="panel-head">
+              <h2 id="streams-title">Streams</h2>
+              <label class="inline">
+                Number of streams
+                <select class="select" (change)="setCount(+value($event))">
+                  @if (!m.streams.length) {
+                    <option value="0" selected>0</option>
+                  }
+                  @for (n of counts; track n) {
+                    <option [value]="n" [selected]="n === m.streams.length">{{ n }}</option>
+                  }
+                </select>
+              </label>
+            </div>
+            <p class="hint">
+              The first one is the main video. Leave a link empty if the stream is not announced
+              yet.
+            </p>
+            <datalist id="channels-youtube">
+              @for (c of channels.youtube; track c) {
+                <option [value]="c"></option>
+              }
+            </datalist>
+            <datalist id="channels-x">
+              @for (c of channels.x; track c) {
+                <option [value]="c"></option>
+              }
+            </datalist>
+            <ol class="streams">
+              @for (s of m.streams; track s.id; let i = $index) {
+                @let p = problems()[s.id] ?? {};
+                @let label = s.broadcaster || 'stream ' + (i + 1);
+                <li class="stream">
+                  <div class="stream-head">
+                    <h3>{{ i + 1 }}{{ i === 0 ? ' · Main video' : '' }}</h3>
+                    <button
+                      type="button"
+                      class="btn btn--icon"
+                      [disabled]="i === 0"
+                      (click)="moveStream(i, -1)"
+                      [attr.aria-label]="'Move ' + label + ' up'"
+                    >
+                      <mw-icon name="arrow-up" [size]="16" />
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn--icon"
+                      [disabled]="i === m.streams.length - 1"
+                      (click)="moveStream(i, 1)"
+                      [attr.aria-label]="'Move ' + label + ' down'"
+                    >
+                      <mw-icon name="arrow-down" [size]="16" />
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn--icon"
+                      (click)="removeStream(s.id)"
+                      [attr.aria-label]="'Remove ' + label"
+                    >
+                      <mw-icon name="x" [size]="16" />
+                    </button>
+                  </div>
+                  <div class="fields">
+                    <label class="field">
+                      <span>Platform</span>
+                      <select class="select" (change)="setPlatform(s, value($event))">
+                        <option value="youtube" [selected]="s.platform === 'youtube'">
+                          YouTube
+                        </option>
+                        <option value="x" [selected]="s.platform === 'x'">X</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>Channel name</span>
+                      <input
+                        class="input"
+                        [value]="s.broadcaster"
+                        (input)="rename(s, value($event))"
+                        [attr.list]="'channels-' + s.platform"
+                        [attr.aria-invalid]="!!p.name"
+                        autocomplete="off"
+                      />
+                      @if (p.name) {
+                        <small class="err">{{ p.name }}</small>
+                      }
+                    </label>
+                    @if (s.platform === 'youtube') {
+                      <label class="field wide">
+                        <span>Video link</span>
+                        <input
+                          class="input"
+                          [value]="s.video"
+                          (input)="patchStream(s, { video: value($event) })"
+                          [attr.aria-invalid]="!!p.video"
+                          placeholder="https://www.youtube.com/watch?v=…"
+                          autocomplete="off"
+                          spellcheck="false"
+                        />
+                        @if (p.video) {
+                          <small class="err">{{ p.video }}</small>
+                        }
+                      </label>
+                      <label class="field wide">
+                        <span>Channel page</span>
+                        <input
+                          class="input"
+                          [value]="s.channelUrl"
+                          (input)="patchStream(s, { channelUrl: value($event) })"
+                          [attr.aria-invalid]="!!p.page"
+                          placeholder="https://www.youtube.com/@channel/live"
+                          autocomplete="off"
+                          spellcheck="false"
+                        />
+                        @if (p.page) {
+                          <small class="err">{{ p.page }}</small>
+                        }
+                      </label>
+                    } @else {
+                      <label class="field wide">
+                        <span>Broadcast link</span>
+                        <input
+                          class="input"
+                          [value]="s.broadcastUrl ?? ''"
+                          (input)="patchStream(s, { broadcastUrl: value($event) })"
+                          [attr.aria-invalid]="!!p.broadcast"
+                          placeholder="https://x.com/i/broadcasts/…"
+                          autocomplete="off"
+                          spellcheck="false"
+                        />
+                        @if (p.broadcast) {
+                          <small class="err">{{ p.broadcast }}</small>
+                        }
+                      </label>
+                      <label class="field wide">
+                        <span>Post link (optional, its replies are the discussion)</span>
+                        <input
+                          class="input"
+                          [value]="s.postUrl"
+                          (input)="patchStream(s, { postUrl: value($event) })"
+                          [attr.aria-invalid]="!!p.post"
+                          placeholder="https://x.com/SpaceX/status/…"
+                          autocomplete="off"
+                          spellcheck="false"
+                        />
+                        @if (p.post) {
+                          <small class="err">{{ p.post }}</small>
+                        }
+                      </label>
+                      <label class="field wide">
+                        <span>Profile page</span>
+                        <input
+                          class="input"
+                          [value]="s.profileUrl"
+                          (input)="patchStream(s, { profileUrl: value($event) })"
+                          [attr.aria-invalid]="!!p.page"
+                          placeholder="https://x.com/SpaceX"
+                          autocomplete="off"
+                          spellcheck="false"
+                        />
+                        @if (p.page) {
+                          <small class="err">{{ p.page }}</small>
+                        }
+                      </label>
+                    }
+                  </div>
+                </li>
+              }
+            </ol>
+            @if (m.streams.length < maxStreams) {
+              <button type="button" class="btn" (click)="setCount(m.streams.length + 1)">
+                Add stream
+              </button>
+            }
+          </section>
+
+          <!-- Mission: draft -->
+          <section class="panel" aria-labelledby="mission-title">
+            <h2 id="mission-title">Mission</h2>
+            <div class="fields">
+              <label class="field wide">
+                <span>Launch</span>
+                <select
+                  class="select"
+                  (change)="setLaunch({ ll2LaunchId: value($event) || undefined })"
+                >
+                  <option value="" [selected]="!m.launch.ll2LaunchId">
+                    Next launch of the provider below
+                  </option>
+                  @if (upcoming.hasValue()) {
+                    @for (x of upcoming.value().data; track x.id) {
+                      <option [value]="x.id" [selected]="x.id === m.launch.ll2LaunchId">
+                        {{ x.scheduledTime | date: 'd MMM' }} · {{ x.missionName }} ·
+                        {{ x.provider.name }}
+                      </option>
+                    }
+                  }
+                </select>
+              </label>
+              @if (!m.launch.ll2LaunchId) {
+                <label class="field">
+                  <span>Provider</span>
+                  <input
+                    class="input"
+                    [value]="m.launch.nextFromProvider ?? ''"
+                    (change)="setLaunch({ nextFromProvider: value($event).trim() || undefined })"
+                  />
+                </label>
+              }
+              <label class="field">
+                <span>Mission name (empty: from launch data)</span>
+                <input
+                  class="input"
+                  [value]="m.name ?? ''"
+                  (input)="patchMission({ name: value($event) || undefined })"
+                />
+              </label>
+              <label class="field">
+                <span>Vehicle (empty: from launch data)</span>
+                <input
+                  class="input"
+                  [value]="m.vehicle ?? ''"
+                  (input)="patchMission({ vehicle: value($event) || undefined })"
+                />
+              </label>
+            </div>
+          </section>
+
+          <!-- Event editor: draft -->
+          <section class="panel" aria-labelledby="events-title">
+            <h2 id="events-title">Timeline events</h2>
+            @if (m.events?.length) {
+              <p class="hint">
+                Your own events replace the launch data's. Times are relative to liftoff, such as
+                T-35:00 or T+08:30. Remove them when the mission is over.
+              </p>
+              <ol class="edit-events">
+                @for (e of m.events; track e.id; let i = $index) {
+                  <li>
+                    <input
+                      class="input mono"
+                      [value]="e.offsetSeconds === undefined ? '' : formatOffset(e.offsetSeconds)"
+                      (change)="setEventTime(e.id, value($event))"
+                      [attr.aria-label]="'Time of event ' + (i + 1)"
+                      [attr.aria-invalid]="badTimes().has(e.id)"
+                    />
+                    <input
+                      class="input"
+                      [value]="e.title"
+                      (input)="patchEvent(e.id, { title: value($event) })"
+                      [attr.aria-label]="'Title of event ' + (i + 1)"
+                      [attr.aria-invalid]="!e.title.trim()"
+                    />
+                    <button
+                      type="button"
+                      class="btn btn--icon"
+                      (click)="removeEvent(e.id)"
+                      [attr.aria-label]="'Remove ' + (e.title || 'event ' + (i + 1))"
+                    >
+                      <mw-icon name="x" [size]="16" />
+                    </button>
+                  </li>
+                }
+              </ol>
+              @if (badTimes().size) {
+                <p class="err">Write times like T-35:00 or T+1:08:30.</p>
+              }
+              <div class="row">
+                <button type="button" class="btn" (click)="addEvent()">Add event</button>
+                <button type="button" class="btn" (click)="useSourceEvents()">
+                  Use launch data instead
+                </button>
+              </div>
+            } @else {
+              <p class="hint">Events come from the launch data. Edit them if any are wrong.</p>
+              <button type="button" class="btn" (click)="customiseEvents()">Edit events</button>
+            }
+          </section>
+        }
+      }
+    }
+  </main>
+
+  @if (auth() === 'signed-in' && loaded()) {
+    <footer class="publish">
+      <p role="status">
+        @if (error()) {
+          <span class="err">{{ error() }}</span>
+          @if (conflict()) {
+            <button type="button" class="text-btn" (click)="reload()">Reload settings</button>
+          }
+        } @else if (busy()) {
+          Working…
+        } @else if (invalid()) {
+          <span class="err">Fix the marked fields to publish.</span>
+        } @else if (dirty()) {
+          You have unpublished changes.
+        } @else if (notice()) {
+          {{ notice() }}
+        } @else if (neverPublished()) {
+          Showing the settings shipped with the site. Nothing has been published from here yet.
+        } @else {
+          Everything is published.
+        }
+      </p>
+      <button type="button" class="btn" [disabled]="!dirty() || busy()" (click)="discard()">
+        Discard changes
+      </button>
+      <button
+        type="button"
+        class="btn btn--primary"
+        [disabled]="!dirty() || invalid() || busy()"
+        (click)="publish()"
+      >
+        Publish
+      </button>
+    </footer>
+  }
+</div>
