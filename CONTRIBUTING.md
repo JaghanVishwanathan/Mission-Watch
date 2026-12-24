@@ -15,6 +15,7 @@ How the codebase is organised, the conventions it follows, and the checks a chan
 |---|---|---|
 | Frontend | `npm run format:check` | Prettier formatting (`npm run format` fixes it) |
 | | `npm test -- --watch=false` | Unit tests, including validation of `public/config/live-missions.json` |
+| | `npm run test:scripts` | The schedule collector (`scripts/collect-schedule.mjs`) |
 | | `npm run build` | Production build and size budgets |
 | Backend | `./mvnw verify` | Spotless formatting (`./mvnw spotless:apply` fixes it), unit tests, MySQL integration tests (need Docker), ArchUnit architecture rules |
 
@@ -30,6 +31,7 @@ CI runs the same commands: `.github/workflows/frontend-ci.yml` and `backend-ci.y
 - Editor settings come from `.editorconfig`, and line endings from `.gitattributes` (LF, except Windows `.cmd` scripts).
 
 **Frontend** (`frontend/missionwatch-web`)
+- Do not spend Launch Library 2 requests while developing (about 15 per hour): run the collector with `--from-file`, and use fixtures or `dataSource: 'mock'`.
 - Angular 22 defaults: standalone components, signals, `rxResource`, zoneless change detection, `OnPush`.
 - Features depend on the `LAUNCH_DATA` interface, never on a concrete source. Adapters live in `core/data/<source>/`.
 - One lazy-loaded route per page under `features/`; reusable presentational pieces go in `shared/ui/`.

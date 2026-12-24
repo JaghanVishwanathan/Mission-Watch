@@ -1,4 +1,4 @@
-import { formatShift, scheduleChanges } from './schedule';
+import { describeShift, formatShift, scheduleChanges } from './schedule';
 import { countdownParts, formatOffset, relativeTime } from './time';
 
 describe('scheduleChanges', () => {
@@ -37,6 +37,41 @@ describe('formatShift', () => {
     expect(formatShift(26 * 3_600_000)).toBe('+1d 2h');
     expect(formatShift(-6 * 3_600_000)).toBe('−6h');
     expect(formatShift(60_000)).toBe('+<1h');
+  });
+});
+
+describe('describeShift', () => {
+  const at = (scheduledTime: string, timePrecision?: string) => ({
+    observedAt: '2026-01-01T00:00:00Z',
+    scheduledTime,
+    timePrecision,
+    status: 'go' as const,
+    source: 's',
+  });
+
+  it('gives hours only when both times are exact', () => {
+    expect(describeShift(undefined, at('2027-03-14T10:00:00Z'))).toBe('First observation');
+    expect(
+      describeShift(at('2027-03-14T10:00:00Z', 'Hour'), at('2027-03-15T12:00:00Z', 'Minute')),
+    ).toBe('+1d 2h');
+  });
+
+  it('gives whole days when a date is known only to the day', () => {
+    expect(
+      describeShift(at('2027-03-14T00:00:00Z', 'Day'), at('2027-03-16T10:00:00Z', 'Minute')),
+    ).toBe('+2d');
+    expect(
+      describeShift(at('2027-03-14T00:00:00Z', 'Day'), at('2027-03-14T10:00:00Z', 'Minute')),
+    ).toBe('Precision changed');
+  });
+
+  it('never turns a more precise date into a delay', () => {
+    expect(describeShift(at('2027-03-01T00:00:00Z', 'Month'), at('2027-03-14T10:00:00Z'))).toBe(
+      'Precision changed',
+    );
+    expect(
+      describeShift(at('2027-03-01T00:00:00Z', 'Month'), at('2027-04-01T00:00:00Z', 'Month')),
+    ).toBe('Date changed');
   });
 });
 

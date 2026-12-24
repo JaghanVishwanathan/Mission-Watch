@@ -91,6 +91,8 @@ export interface MissionMilestone {
 export interface LaunchSnapshot {
   observedAt: string;
   scheduledTime: string;
+  /** How exactly the source knew the time ("Day", "Month"…); absent means exact. */
+  timePrecision?: string;
   status: LaunchStatus;
   source: string;
   /** Only set when a reliable source states a reason; never inferred. */

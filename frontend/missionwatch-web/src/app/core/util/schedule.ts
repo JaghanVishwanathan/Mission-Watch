@@ -3,6 +3,8 @@ import { LaunchSnapshot } from '../models';
 export interface ScheduleChange extends LaunchSnapshot {
   /** Shift relative to the previous observation in ms; null for the first observation. */
   deltaMs: number | null;
+  /** The shift in words, no more exact than the two dates allow. */
+  shift: string;
   statusChanged: boolean;
   isOriginal: boolean;
   isLatest: boolean;
@@ -23,11 +25,37 @@ export function scheduleChanges(
     return {
       ...snap,
       deltaMs: prev ? Date.parse(snap.scheduledTime) - Date.parse(prev.scheduledTime) : null,
+      shift: describeShift(prev, snap),
       statusChanged: prev ? prev.status !== snap.status : false,
       isOriginal: i === 0,
       isLatest: i === ordered.length - 1,
     };
   });
+}
+
+const DAY_MS = 86_400_000;
+const EXACT = new Set(['', 'second', 'minute', 'hour']);
+const WITHIN_A_DAY = new Set([...EXACT, 'day', 'morning', 'afternoon']);
+
+/**
+ * Compares two observations without claiming more than the source knew. "March" becoming
+ * "14 March, 10:00" is a more precise date, not a two-week delay.
+ */
+export function describeShift(prev: LaunchSnapshot | undefined, next: LaunchSnapshot): string {
+  if (!prev) return formatShift(null);
+  const a = prev.timePrecision?.toLowerCase() ?? '';
+  const b = next.timePrecision?.toLowerCase() ?? '';
+  const from = Date.parse(prev.scheduledTime);
+  const to = Date.parse(next.scheduledTime);
+
+  if (EXACT.has(a) && EXACT.has(b)) return formatShift(to - from);
+  if (WITHIN_A_DAY.has(a) && WITHIN_A_DAY.has(b)) {
+    const days = Math.floor(to / DAY_MS) - Math.floor(from / DAY_MS);
+    if (days || a === b) return formatShift(days * DAY_MS);
+    return 'Precision changed';
+  }
+  if (a !== b) return 'Precision changed';
+  return to === from ? 'No change' : 'Date changed';
 }
 
 /** "+2d 4h", "-6h", "No change". */

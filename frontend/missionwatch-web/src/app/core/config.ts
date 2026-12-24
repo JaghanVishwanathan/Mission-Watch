@@ -5,6 +5,10 @@ export const NASA_IMAGES_URL = 'https://images-api.nasa.gov';
 /** Build-time GCAT snapshot, relative to the base href so it works under a GitHub Pages subpath. */
 export const HISTORY_SNAPSHOT_URL = 'data/launch-history.json';
 
+/** Schedule changes recorded by .github/workflows/collect-schedule.yml on their own branch. */
+export const SCHEDULE_HISTORY_URL =
+  'https://raw.githubusercontent.com/JaghanVishwanathan/Mission-Watch/schedule-data';
+
 /** How many launches each list request fetches. Search and filters run over these locally. */
 export const LL2_LIST_LIMIT = 40;
 
@@ -14,5 +18,6 @@ const MINUTE = 60_000;
 export const CACHE_POLICY = {
   lists: { ttlMs: 15 * MINUTE, maxStaleMs: 7 * 24 * 60 * MINUTE },
   detail: { ttlMs: 30 * MINUTE, maxStaleMs: 7 * 24 * 60 * MINUTE },
+  schedule: { ttlMs: 15 * MINUTE, maxStaleMs: 7 * 24 * 60 * MINUTE },
   media: { ttlMs: 24 * 60 * MINUTE, maxStaleMs: 30 * 24 * 60 * MINUTE },
 } as const;

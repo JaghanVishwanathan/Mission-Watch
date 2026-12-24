@@ -37,7 +37,17 @@ export class DataSources {
       license:
         'Free tier; attribution to The Space Devs. Images carry their own credit and licence.',
       limitations:
-        'About 15 anonymous requests per hour per visitor. The current schedule overwrites older values, so it cannot provide schedule history.',
+        'About 15 anonymous requests per hour per visitor. The current schedule overwrites older values, so MissionWatch records changes itself (next row).',
+    },
+    {
+      name: 'MissionWatch schedule history',
+      url: 'https://github.com/JaghanVishwanathan/Mission-Watch/tree/schedule-data',
+      use: 'Schedule history on mission pages: observed changes of date, status and date precision',
+      refresh: 'Launch Library 2 is checked about once an hour',
+      status: 'Live',
+      license: 'Derived from Launch Library 2 (The Space Devs)',
+      limitations:
+        'Covers the nearest 100 upcoming launches, from the day recording started. Checks can be late or missed, so short-lived changes may be absent.',
     },
     {
       name: 'GCAT, General Catalog of Artificial Space Objects (J. C. McDowell)',

@@ -205,8 +205,9 @@
             <h2 id="history-title">Schedule history</h2>
             @if (changes().length) {
               <p class="note">
-                Observed schedule snapshots, oldest first. A change of date is not attributed to any
-                cause unless a reliable source states one.
+                What MissionWatch saw each time the schedule changed, oldest first. Earlier changes
+                may be missing. A change of date is not attributed to any cause unless a reliable
+                source states one.
               </p>
               <div class="table-wrap">
                 <table class="data-table">
@@ -224,15 +225,15 @@
                         <td>
                           {{ c.observedAt | date: 'd MMM y' }}
                           @if (c.isOriginal) {
-                            <span class="tag">Original</span>
+                            <span class="tag">First observed</span>
                           }
                           @if (c.isLatest) {
                             <span class="tag tag--accent">Latest</span>
                           }
                         </td>
-                        <td>{{ c.scheduledTime | date: 'd MMM y, HH:mm' }}</td>
+                        <td>{{ formatLaunchTime(c.scheduledTime, c.timePrecision) }}</td>
                         <td><mw-status-badge [status]="c.status" /></td>
-                        <td class="num mono">{{ formatShift(c.deltaMs) }}</td>
+                        <td class="num mono">{{ c.shift }}</td>
                       </tr>
                       @if (c.sourcedReason) {
                         <tr class="reason">
@@ -246,11 +247,14 @@
                   </tbody>
                 </table>
               </div>
+            } @else if (recorded.isLoading()) {
+              <mw-skeleton height="80px" />
+            } @else if (recorded.error()) {
+              <p class="unavailable">The schedule history could not be loaded right now.</p>
             } @else {
               <p class="unavailable">
-                No schedule snapshots are available yet. MissionWatch will start recording how this
-                launch's date changes once its data pipeline is running (Phase 5). Until then, the
-                launch updates above are the best record.
+                No schedule history has been recorded for this launch. MissionWatch records the
+                nearest 100 upcoming launches. The launch updates above may mention earlier changes.
               </p>
             }
           </section>

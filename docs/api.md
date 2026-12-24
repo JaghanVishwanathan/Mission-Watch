@@ -1,6 +1,6 @@
 # API
 
-> **Status:** Phase 4. The endpoints marked *Live* are implemented in `backend/missionwatch-api` (interactive docs at `/swagger-ui.html` when it runs). The rest arrive with the phase shown. The frontend reaches the API through `BackendLaunchDataService`, which implements the same `LaunchDataSource` contract as the browser-only adapter.
+> **Status:** Phase 5. The endpoints marked *Live* are implemented in `backend/missionwatch-api` (interactive docs at `/swagger-ui.html` when it runs). The rest arrive with the phase shown. The frontend reaches the API through `BackendLaunchDataService`, which implements the same `LaunchDataSource` contract as the browser-only adapter.
 
 ## Endpoints (SRS §8.1)
 
@@ -12,9 +12,9 @@
 | GET | `/api/launches/search` | Search launches | — | Live |
 | GET | `/api/launches/{id}/history` | Schedule snapshots | — | Live |
 | GET | `/api/providers` | Launch providers (feeds the Explorer filter) | — | Live |
-| GET | `/api/analytics/summary` | Summary statistics | — | Phase 5 (GCAT snapshot in the browser until then) |
-| GET | `/api/analytics/launches` | Filtered launch analytics | — | Phase 5 (GCAT snapshot in the browser until then) |
-| GET | `/api/analytics/providers` | Provider comparison | — | Phase 5 (GCAT snapshot in the browser until then) |
+| GET | `/api/analytics/summary` | Summary statistics | — | With backend hosting (GCAT snapshot in the browser until then) |
+| GET | `/api/analytics/launches` | Filtered launch analytics | — | With backend hosting (GCAT snapshot in the browser until then) |
+| GET | `/api/analytics/providers` | Provider comparison | — | With backend hosting (GCAT snapshot in the browser until then) |
 | GET | `/api/missions/{id}/milestones` | Mission milestones | — | Phase 3 |
 | GET | `/api/missions/{id}/related` | Related missions | — | Phase 3 |
 | GET | `/api/launches/{id}/risk` | Validated prediction, if available | — | Phase 6 |

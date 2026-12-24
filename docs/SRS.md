@@ -922,6 +922,8 @@ Deliverables:
 
 **Estimated duration:** 1 week.
 
+> **Implementation note:** delivered without paid hosting. A GitHub Actions job records schedule snapshots on the `schedule-data` branch, whose commits version the dataset and whose README is the data quality report. Historical launches still come from the GCAT snapshot script. Python processing and analysis exports move to Phase 6. See [architecture.md](architecture.md#schedule-history-without-a-server-phase-5).
+
 Deliverables:
 
 - Historical data ingestion.
