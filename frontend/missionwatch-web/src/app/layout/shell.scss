@@ -117,7 +117,8 @@
   cursor: pointer;
   opacity: 0.85;
 
-  &:hover {
+  &:hover,
+  &.active {
     opacity: 1;
   }
 }
@@ -240,6 +241,26 @@ main {
 @media (max-width: 900px) {
   .primary {
     display: none;
+  }
+}
+
+// Four buttons share the bar with the name on phones.
+@media (max-width: 520px) {
+  .topbar {
+    gap: var(--space-2);
+  }
+
+  .actions {
+    gap: 0;
+  }
+
+  .icon-btn {
+    width: 40px;
+  }
+
+  .wordmark {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
   }
 }
 

@@ -8,12 +8,11 @@ import { Icon } from '../shared/ui/icon';
 interface NavItem {
   label: string;
   path: string;
-  exact?: boolean;
   /** Shown in blinking red with a dot, for the live coverage page. */
   live?: boolean;
 }
 
-/** Shown inline in the top bar on wide screens. */
+/** The site's main pages: inline in the top bar on wide screens, and in the menu panel. */
 export const PRIMARY_NAV: NavItem[] = [
   { label: 'Live', path: '/live', live: true },
   { label: 'Launches', path: '/launches' },
@@ -21,15 +20,6 @@ export const PRIMARY_NAV: NavItem[] = [
   { label: 'Analytics', path: '/analytics' },
   // Hidden until this feature ships; the route still exists.
   // { label: 'Intelligence', path: '/intelligence' },
-];
-
-/** Everything, shown in the menu panel. */
-export const MENU_NAV: NavItem[] = [
-  { label: 'Dashboard', path: '/', exact: true },
-  ...PRIMARY_NAV,
-  { label: 'Watchlist', path: '/watchlist' },
-  { label: 'Notifications', path: '/notifications' },
-  { label: 'Data sources', path: '/about/data-sources' },
 ];
 
 @Component({
@@ -46,8 +36,7 @@ export const MENU_NAV: NavItem[] = [
 export class Shell {
   private readonly document = inject(DOCUMENT);
   protected readonly theme = inject(ThemeService);
-  protected readonly primaryNav = PRIMARY_NAV;
-  protected readonly menuNav = MENU_NAV;
+  protected readonly nav = PRIMARY_NAV;
   protected readonly menuOpen = signal(false);
   /** The top bar is transparent over the dashboard hero until the page scrolls. */
   protected readonly scrolled = signal(false);

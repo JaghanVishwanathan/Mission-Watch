@@ -43,9 +43,9 @@
       <div class="segmented" role="group" aria-label="Launch timeframe">
         @for (
           option of [
-            { v: 'all', l: 'All' },
             { v: 'upcoming', l: 'Upcoming' },
             { v: 'past', l: 'Past' },
+            { v: 'all', l: 'All' },
           ];
           track option.v
         ) {
@@ -171,6 +171,11 @@
             title="No launches match these filters"
             message="Try a broader search or clear some filters."
           >
+            @if (f.when !== 'all') {
+              <button type="button" class="btn btn--primary" (click)="setWhen('all')">
+                Search all launches
+              </button>
+            }
             <button type="button" class="btn" (click)="reset()">Clear filters</button>
           </mw-empty-state>
         }
