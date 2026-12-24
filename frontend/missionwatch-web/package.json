@@ -10,7 +10,8 @@
     "test": "ng test",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\" \"public/config/*.json\"",
     "format:check": "prettier --check \"src/**/*.{ts,html,scss}\" \"public/config/*.json\"",
-    "data:history": "node scripts/build-history.mjs"
+    "data:history": "node scripts/build-history.mjs",
+    "test:scripts": "node --test \"scripts/*.test.mjs\""
   },
   "private": true,
   "packageManager": "npm@11.19.0",

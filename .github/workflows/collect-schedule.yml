@@ -1,0 +1,53 @@
+name: Collect launch schedules
+
+# Records launch date and status changes (SRS FR-07) on the `schedule-data` branch, using one
+# Launch Library 2 request per run. Scheduled runs happen only from the default branch.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-schedule
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # The data lives on its own branch, so main's history stays clean and the site is not
+      # redeployed for every change. The first run creates the branch.
+      - name: Open the schedule-data branch
+        run: |
+          if git ls-remote --exit-code --heads origin schedule-data; then
+            git fetch --depth 1 origin schedule-data
+            git worktree add -B schedule-data ../schedule-data FETCH_HEAD
+          else
+            git worktree add --orphan -b schedule-data ../schedule-data
+          fi
+
+      - name: Collect
+        run: node frontend/missionwatch-web/scripts/collect-schedule.mjs --out ../schedule-data
+
+      - name: Commit changes
+        working-directory: ../schedule-data
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No schedule changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Schedule changes observed $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin HEAD:schedule-data

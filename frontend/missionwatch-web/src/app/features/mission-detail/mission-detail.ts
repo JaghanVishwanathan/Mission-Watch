@@ -4,9 +4,10 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { describeError, LAUNCH_DATA } from '../../core/data';
 import { NasaMediaService } from '../../core/data/media/nasa-media.service';
+import { ScheduleHistoryService } from '../../core/data/schedule/schedule-history.service';
 import { Launch, UPCOMING_STATUSES } from '../../core/models';
 import { formatLaunchTime, precisionLabel } from '../../core/util/launch-time';
-import { formatShift, scheduleChanges } from '../../core/util/schedule';
+import { scheduleChanges } from '../../core/util/schedule';
 import { formatOffset } from '../../core/util/time';
 import { Countdown } from '../../shared/ui/countdown';
 import { EmptyState } from '../../shared/ui/empty-state';
@@ -49,6 +50,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 export class MissionDetail {
   private readonly data = inject(LAUNCH_DATA);
   private readonly media = inject(NasaMediaService);
+  private readonly schedule = inject(ScheduleHistoryService);
 
   /** Bound from the `:id` route parameter. */
   readonly id = input.required<string>();
@@ -74,6 +76,15 @@ export class MissionDetail {
     stream: ({ params }) => this.media.related(params),
   });
 
+  /** Recorded schedule changes, unless the launch already carries its own history. */
+  protected readonly recorded = rxResource({
+    params: () => {
+      const l = this.l();
+      return l && !l.scheduleHistory?.length ? l.id : undefined;
+    },
+    stream: ({ params }) => this.schedule.history(params),
+  });
+
   protected readonly heroImageFailed = signal(false);
   protected readonly isUpcoming = computed(() => {
     const l = this.l();
@@ -84,7 +95,11 @@ export class MissionDetail {
     return l ? formatLaunchTime(l.scheduledTime, l.timePrecision) : '';
   });
   protected readonly precision = computed(() => precisionLabel(this.l()?.timePrecision));
-  protected readonly changes = computed(() => scheduleChanges(this.l()?.scheduleHistory));
+  protected readonly changes = computed(() => {
+    const own = this.l()?.scheduleHistory;
+    if (own?.length) return scheduleChanges(own);
+    return scheduleChanges(this.recorded.hasValue() ? this.recorded.value() : undefined);
+  });
   protected readonly anyEstimated = computed(
     () => this.l()?.milestones?.some((m) => m.estimated) ?? false,
   );
@@ -116,7 +131,7 @@ export class MissionDetail {
   );
 
   protected readonly formatOffset = formatOffset;
-  protected readonly formatShift = formatShift;
+  protected readonly formatLaunchTime = formatLaunchTime;
   protected readonly describeError = describeError;
 
   /** Drops a gallery tile whose image fails to load instead of leaving an empty box. */

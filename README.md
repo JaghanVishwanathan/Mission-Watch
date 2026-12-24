@@ -2,7 +2,7 @@
 
 **Space mission intelligence platform.** Explore upcoming and historical rocket launches, follow how launch schedules change over time and investigate evidence-based launch analytics.
 
-> **Status: Phase 4 (backend).** Launches come live from [Launch Library 2](https://thespacedevs.com/llapi), mission imagery from the [NASA Image and Video Library](https://images.nasa.gov), and historical statistics from Jonathan McDowell's [GCAT](https://planet4589.org/space/gcat) (CC BY 4.0). The Spring Boot API stores launches and their schedule history in MySQL. The public site reads LL2 directly until the API is hosted in Phase 8.
+> **Status: Phase 5 (schedule history).** Launches come live from [Launch Library 2](https://thespacedevs.com/llapi), mission imagery from the [NASA Image and Video Library](https://images.nasa.gov), and historical statistics from Jonathan McDowell's [GCAT](https://planet4589.org/space/gcat) (CC BY 4.0). The Spring Boot API stores launches and their schedule history in MySQL. A free GitHub Actions job records schedule changes for the public site. The public site reads LL2 directly until the API is hosted in Phase 8.
 
 ## Highlights
 
@@ -11,6 +11,7 @@
 - **Mission detail:** the published mission timeline, sourced launch updates, vehicle specifications, webcasts, credited launch imagery and related NASA photos. Dates are shown only to the precision the source knows, and missing data is labelled *Unavailable*, never invented.
 - **Mission Globe (`/globe`):** a full-screen MapLibre GL vector globe (OpenFreeMap tiles, recoloured to a night palette) laid out like a race calendar: a rail of launch cards, a panel for the selected launch (status, countdown, pad, rocket, orbit, and the launch window in your time or the pad's local time), and a camera that flies down to a tilted close-up of the pad with 3D buildings. Mission pages link to their pad. Loaded only on this page, with no map tokens.
 - **Live Mission Control (`/live`):** Spaceflight Now, NASASpaceflight and SpaceX broadcasts side by side, an audio selector, YouTube Live Chat and the SpaceX discussion on X in a large 2×2 grid, plus a mission countdown and timeline from Launch Library 2. Third-party players load only after the viewer allows them, and a stream is marked *Live* only when the platform reports it.
+- **Schedule history:** mission pages list how a launch's date and status changed. An hourly GitHub Actions job records the changes on the [`schedule-data`](https://github.com/JaghanVishwanathan/Mission-Watch/tree/schedule-data) branch, with no server. A date that only becomes more precise is never reported as a delay.
 - **Analytics:** every orbital launch attempt since 1957: launches per year and month, provider volume and outcome distribution in Apache ECharts. Every chart has a table view, and success rates are withheld for small samples.
 - **Rate-limit aware:** Launch Library 2 allows about 15 requests per hour per visitor, so responses are cached in the browser. When a refresh fails, the page shows the saved copy and labels it.
 - **Transparency:** source and freshness on every block of data, licence credits, a data sources page that documents how source data is interpreted, and a clear split between measured, derived and estimated values.
@@ -23,8 +24,8 @@
 | Frontend | Angular 22 (standalone, zoneless, signals, `rxResource`), TypeScript, RxJS, SCSS design tokens, Apache ECharts, MapLibre GL JS, Vitest |
 | Data sources | Launch Library 2 (live), NASA Image and Video Library (live), GCAT (build-time snapshot) |
 | Backend | Java 25, Spring Boot 4.1 (Web MVC, Data JPA, Security, Validation, Actuator), Flyway, MySQL 9.7 (LTS), Caffeine, OpenAPI, Testcontainers, ArchUnit |
-| Data science (Phases 5–6) | Python, pandas, scikit-learn, XGBoost, SHAP, FastAPI |
-| CI/CD | GitHub Actions (frontend CI, backend CI, Pages deploy), Docker |
+| Data science (Phase 6) | Python, pandas, scikit-learn, XGBoost, SHAP, FastAPI |
+| CI/CD | GitHub Actions (frontend CI, backend CI, Pages deploy, hourly schedule collection), Docker |
 
 ## Repository layout
 
@@ -34,7 +35,7 @@ backend/missionwatch-api/    Spring Boot API
 data-science/                Pipeline, notebooks and models (planned)
 docs/                        SRS, architecture, API, guides
 deployment/docker/           Docker Compose for MySQL and the API
-.github/workflows/           CI and Pages deployment
+.github/workflows/           CI, Pages deployment and schedule collection
 ```
 
 ## Getting started
@@ -87,7 +88,7 @@ Push to `main` and the Pages workflow redeploys. Full guide: [docs/live-streams.
 | 2 | Launch Library 2, NASA media and GCAT history | ✅ |
 | 3 | Interactive globe, now MapLibre GL (Story Mode removed; see architecture notes) | ✅ |
 | 4 | Spring Boot backend, MySQL | ✅ (hosting in Phase 8) |
-| 5 | Historical data pipeline, schedule snapshots | ⏳ |
+| 5 | Schedule-change history, collected by GitHub Actions | ✅ (Python analysis moved to Phase 6) |
 | 6 | Data science and ML (gated on data sufficiency) | ⏳ |
 | 7 | Launch Intelligence, watchlists, notifications | ⏳ |
 | 8 | Deployment and portfolio polish | ⏳ |

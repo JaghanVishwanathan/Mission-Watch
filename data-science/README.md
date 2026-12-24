@@ -1,6 +1,8 @@
 # data-science
 
-Historical data pipeline and machine-learning work — **planned for Phases 5–6** (see [SRS §7](../docs/SRS.md)).
+Analysis and machine-learning work, **planned for Phase 6** (see [SRS §7](../docs/SRS.md)).
+
+The input data is already being collected: schedule changes on the [`schedule-data`](https://github.com/JaghanVishwanathan/Mission-Watch/tree/schedule-data) branch, by `.github/workflows/collect-schedule.yml`.
 
 | Folder | Contents |
 |---|---|

@@ -21,7 +21,7 @@ This document tracks how MissionWatch is built. The requirements live in [SRS.md
 
 Principles (SRS §3.2): separate the presentation, business-logic and data-processing layers. Keep credentials on the server. Normalise third-party data into internal models, and cache it. Keep model outputs traceable to a model version. Keep the core experience working when optional integrations fail.
 
-## Current state: Phase 4 (backend)
+## Current state: Phase 5 (schedule history)
 
 The Angular frontend and the Spring Boot API both exist. Every launch source sits behind the `LAUNCH_DATA` injection token, and a build-time environment picks one:
 
@@ -39,12 +39,14 @@ Browser
 ├── Launch Library 2 ──► RequestCache (localStorage + memory) ──► LL2 mapper ──► Launch models
 │     upcoming / previous lists (mode=normal), mission detail (mode=detailed)
 ├── NASA Image and Video Library ──► RequestCache ──► keyword-matched imagery
+├── raw.githubusercontent.com, schedule-data branch ──► RequestCache ──► schedule history
 └── data/launch-history.json (GCAT snapshot, built at deploy time) ──► analytics records
 ```
 
 ```text
 frontend/missionwatch-web/
 ├── scripts/build-history.mjs   Downloads GCAT and writes public/data/launch-history.json
+├── scripts/collect-schedule.mjs   Records schedule changes (run hourly by GitHub Actions)
 └── src/app/
     ├── core/
     │   ├── models/            Normalised domain models (mirror SRS §9 entities)
@@ -53,6 +55,7 @@ frontend/missionwatch-web/
     │   │   ├── ll2/           LL2 types, validating mapper, LiveLaunchDataService
     │   │   ├── history/       GCAT snapshot decoder and repository
     │   │   ├── media/         NASA imagery search
+    │   │   ├── schedule/      Recorded schedule changes (schedule-data branch)
     │   │   ├── cache/         RequestCache: TTL, stale fallback, in-flight sharing
     │   │   ├── mock/          Demo dataset (tests and offline work)
     │   │   └── errors.ts      DataSourceError and user-facing messages
@@ -83,9 +86,23 @@ frontend/missionwatch-web/
 | The globe uses OpenFreeMap's `dark` vector style, recoloured at load (`transformStyle`) to a night palette with 3D buildings | Clean, Mapbox-quality vector maps with no account, token or usage limits, and nothing secret in the frontend. Replaced CesiumJS + raster tiles (Dec 2026), which looked dated and cost a 4 MB chunk. OpenStreetMap/OpenMapTiles attribution is shown on the map and on the data sources page. |
 | Mission Story Mode (FR-05) and flight paths are not shown | An earlier version drew illustrative ascent paths from the orbit label; they were misleading (e.g. Vandenberg launches drawn heading north-east over land), so Story Mode was removed. Paths return only if a source publishes real trajectories. |
 
+### Schedule history without a server (Phase 5)
+
+```text
+collect-schedule.yml (hourly) ──► collect-schedule.mjs ──► Launch Library 2 (one request, nearest 100 launches)
+        └── commits only changes ──► schedule-data branch: launches/<id>.json, README.md (data quality report)
+```
+
+- An observation is added only when the time, status or **date precision** changed. Existing observations are never edited, and the branch's commits are the dataset's versions.
+- Precision matters: "March" becoming "14 March, 10:00" is not a delay. `describeShift` (`core/util/schedule.ts`) shows a shift only when both dates are known at least to the day.
+- A rate limit or outage records nothing and the next run tries again. An unexpected response fails the run, so it is noticed.
+- Only the `ll2` build reads the branch (`ScheduleHistoryService`). The backend serves its own `launch_snapshot` history.
+- GitHub may delay or skip scheduled runs, and pauses them after 60 days without repository activity. Re-enable them on the workflow's page.
+- **To do before hosting the backend:** `launch_snapshot` does not store date precision. Add it in a new migration and compare it in `SnapshotService`.
+
 ### Known limits of the browser-only mode
 
-- No schedule-change history: that needs snapshots recorded over time, which only the backend does. Mission pages show the sourced LL2 updates instead.
+- Schedule history starts when the collector was first merged and covers the nearest 100 upcoming launches.
 - Explorer search covers the next 40 and the last 40 launches.
 - GCAT and LL2 name providers differently, so the two datasets are not joined record by record.
 
@@ -138,7 +155,7 @@ com.jaghan.missionwatch
 | 2 | Real data integration (Launch Library 2, NASA media, GCAT history) | Done |
 | 3 | Interactive globe (MapLibre GL; was CesiumJS) | Done (Story Mode removed) |
 | 4 | Spring Boot backend, MySQL, Flyway | Done (hosting in Phase 8) |
-| 5 | Historical data pipeline, schedule snapshots | Planned |
+| 5 | Schedule-change history via GitHub Actions | Done (Python analysis moved to Phase 6; analytics API waits for hosting) |
 | 6 | Data science and ML (gated on data sufficiency) | Planned |
 | 7 | Launch Intelligence, watchlists, notifications | Planned |
 | 8 | Deployment and portfolio polish | Planned |
