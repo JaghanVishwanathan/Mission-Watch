@@ -30,9 +30,12 @@
       class="icon-btn"
       routerLink="/notifications"
       routerLinkActive="active"
-      aria-label="Notifications"
+      [attr.aria-label]="unread() ? 'Notifications, ' + unread() + ' unread' : 'Notifications'"
     >
       <mw-icon name="bell" [size]="18" />
+      @if (unread()) {
+        <span class="count" aria-hidden="true">{{ unread() > 9 ? '9+' : unread() }}</span>
+      }
     </a>
     <button
       type="button"

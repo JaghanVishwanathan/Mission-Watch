@@ -106,7 +106,23 @@
   gap: var(--space-2);
 }
 
+.count {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: #c62828;
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
 .icon-btn {
+  position: relative;
   display: grid;
   place-items: center;
   width: 44px;

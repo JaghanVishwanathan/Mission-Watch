@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
+import { AlertsService } from '../core/state/alerts.service';
 import { ThemeService } from '../core/state/theme.service';
 import { Icon } from '../shared/ui/icon';
 
@@ -36,6 +37,7 @@ export const PRIMARY_NAV: NavItem[] = [
 export class Shell {
   private readonly document = inject(DOCUMENT);
   protected readonly theme = inject(ThemeService);
+  protected readonly unread = inject(AlertsService).unread;
   protected readonly nav = PRIMARY_NAV;
   protected readonly menuOpen = signal(false);
   /** The top bar is transparent over the dashboard hero until the page scrolls. */

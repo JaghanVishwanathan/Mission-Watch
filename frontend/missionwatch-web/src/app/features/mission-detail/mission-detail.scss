@@ -109,6 +109,12 @@
   color: rgba(255, 255, 255, 0.78);
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
@@ -408,7 +414,7 @@
 
 @media (max-width: 600px) {
   .hero {
-    padding: var(--space-5);
+    padding: calc(var(--topbar-h) + var(--space-5)) var(--gutter) var(--space-5);
   }
 
   .timeline li {

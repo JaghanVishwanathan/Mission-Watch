@@ -72,14 +72,13 @@ export const routes: Routes = [
       {
         path: 'watchlist',
         title: 'Watchlist',
-        loadComponent: placeholder,
-        data: { feature: PLANNED.watchlist },
+        loadComponent: () => import('./features/watchlist/watchlist').then((m) => m.Watchlist),
       },
       {
         path: 'notifications',
         title: 'Notifications',
-        loadComponent: placeholder,
-        data: { feature: PLANNED.notifications },
+        loadComponent: () =>
+          import('./features/notifications/notifications').then((m) => m.Notifications),
       },
       {
         path: 'about/data-sources',
