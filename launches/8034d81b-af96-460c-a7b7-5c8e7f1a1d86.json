@@ -3,6 +3,12 @@
   "id": "8034d81b-af96-460c-a7b7-5c8e7f1a1d86",
   "name": "SLS Block 1 | Artemis III",
   "provider": "National Aeronautics and Space Administration",
+  "details": {
+    "vehicle": "Space Launch System (SLS)",
+    "site": "Kennedy Space Center, FL, USA",
+    "missionType": "Human Exploration",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

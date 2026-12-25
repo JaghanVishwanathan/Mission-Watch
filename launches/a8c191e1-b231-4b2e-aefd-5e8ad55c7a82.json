@@ -3,6 +3,12 @@
   "id": "a8c191e1-b231-4b2e-aefd-5e8ad55c7a82",
   "name": "Miura 5 | Maiden Flight",
   "provider": "Payload Aerospace S.L.",
+  "details": {
+    "vehicle": "Miura 5",
+    "site": "Guiana Space Centre, French Guiana",
+    "missionType": "Test Flight",
+    "orbit": "SSO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

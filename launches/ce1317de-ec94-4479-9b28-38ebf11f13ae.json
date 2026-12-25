@@ -3,6 +3,12 @@
   "id": "ce1317de-ec94-4479-9b28-38ebf11f13ae",
   "name": "Falcon 9 Block 5 | Telesat Lightspeed 1",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Communications",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

@@ -3,6 +3,12 @@
   "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
   "name": "Falcon Heavy | Griffin Mission One",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon Heavy",
+    "site": "Kennedy Space Center, FL, USA",
+    "missionType": "Lunar Exploration",
+    "orbit": "LO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

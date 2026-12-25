@@ -3,6 +3,12 @@
   "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Vandenberg SFB, CA, USA",
+    "missionType": "Communications",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

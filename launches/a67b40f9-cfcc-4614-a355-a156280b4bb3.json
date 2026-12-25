@@ -3,6 +3,12 @@
   "id": "a67b40f9-cfcc-4614-a355-a156280b4bb3",
   "name": "Vulcan VC4L | Dream Chaser CRS 2 Flight 1",
   "provider": "United Launch Alliance",
+  "details": {
+    "vehicle": "Vulcan VC4L",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Test Flight",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

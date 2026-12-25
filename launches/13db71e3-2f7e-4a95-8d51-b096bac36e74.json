@@ -3,6 +3,12 @@
   "id": "13db71e3-2f7e-4a95-8d51-b096bac36e74",
   "name": "PSLV-CA | ISSA-J1",
   "provider": "Indian Space Research Organization",
+  "details": {
+    "vehicle": "PSLV",
+    "site": "Satish Dhawan Space Centre, India",
+    "missionType": "Technology",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

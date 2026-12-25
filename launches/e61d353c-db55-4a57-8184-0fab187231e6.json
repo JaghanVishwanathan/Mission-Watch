@@ -3,6 +3,12 @@
   "id": "e61d353c-db55-4a57-8184-0fab187231e6",
   "name": "Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Communications",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

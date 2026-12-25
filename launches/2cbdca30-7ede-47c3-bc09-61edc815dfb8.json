@@ -3,6 +3,12 @@
   "id": "2cbdca30-7ede-47c3-bc09-61edc815dfb8",
   "name": "H3-22 | JSDF SDA satellite",
   "provider": "Mitsubishi Heavy Industries",
+  "details": {
+    "vehicle": "H3-22",
+    "site": "Tanegashima Space Center, Japan",
+    "missionType": "Government/Top Secret",
+    "orbit": "GTO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

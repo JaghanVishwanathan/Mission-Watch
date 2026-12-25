@@ -3,6 +3,12 @@
   "id": "0b85fcca-5252-48d7-9ccb-c10b1da9d183",
   "name": "Ariane 62 | Galileo L15 (FOC FM28 & FM31)",
   "provider": "Arianespace",
+  "details": {
+    "vehicle": "Ariane 62",
+    "site": "Guiana Space Centre, French Guiana",
+    "missionType": "Navigation",
+    "orbit": "MEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

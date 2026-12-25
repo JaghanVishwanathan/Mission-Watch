@@ -3,6 +3,12 @@
   "id": "2827cda3-4066-4607-a3f5-2baac564cafd",
   "name": "Long March 12 | SatNet LEO Group TBD?",
   "provider": "China Aerospace Science and Technology Corporation",
+  "details": {
+    "vehicle": "Long March 12",
+    "site": "Wenchang Space Launch Site, People's Republic of China",
+    "missionType": "Communications",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

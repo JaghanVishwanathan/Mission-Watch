@@ -3,6 +3,12 @@
   "id": "02e34864-4363-4056-b884-9d4a7a9cd5e8",
   "name": "Falcon 9 Block 5 | Trinity",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Technology",
+    "orbit": "GTO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

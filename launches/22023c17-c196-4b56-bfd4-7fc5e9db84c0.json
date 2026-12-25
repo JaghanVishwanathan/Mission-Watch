@@ -3,6 +3,12 @@
   "id": "22023c17-c196-4b56-bfd4-7fc5e9db84c0",
   "name": "Falcon 9 Block 5 | Transporter 19 (Dedicated SSO Rideshare)",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Vandenberg SFB, CA, USA",
+    "missionType": "Dedicated Rideshare",
+    "orbit": "SSO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

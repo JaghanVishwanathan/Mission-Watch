@@ -3,6 +3,12 @@
   "id": "b5a9bccb-30d7-4af6-8ad1-fabb563be53c",
   "name": "PSLV-XL | TDS-01",
   "provider": "Indian Space Research Organization",
+  "details": {
+    "vehicle": "PSLV-XL",
+    "site": "Satish Dhawan Space Centre, India",
+    "missionType": "Technology",
+    "orbit": "GTO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

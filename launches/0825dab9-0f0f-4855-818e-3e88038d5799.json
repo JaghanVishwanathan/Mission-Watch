@@ -3,6 +3,12 @@
   "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
   "name": "Falcon 9 Block 5 | USSF-494",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Vandenberg SFB, CA, USA",
+    "missionType": "Government/Top Secret",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

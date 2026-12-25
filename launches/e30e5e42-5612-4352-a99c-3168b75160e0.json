@@ -3,6 +3,12 @@
   "id": "e30e5e42-5612-4352-a99c-3168b75160e0",
   "name": "Falcon 9 Block 5 | Dragon CRS-2 SpX-36",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Resupply",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

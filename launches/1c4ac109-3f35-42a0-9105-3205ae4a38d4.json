@@ -3,6 +3,12 @@
   "id": "1c4ac109-3f35-42a0-9105-3205ae4a38d4",
   "name": "Falcon Heavy | USSF-155",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon Heavy",
+    "site": "Kennedy Space Center, FL, USA",
+    "missionType": "Government/Top Secret",
+    "orbit": "N/A"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

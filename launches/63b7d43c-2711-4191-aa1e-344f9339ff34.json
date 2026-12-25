@@ -3,6 +3,12 @@
   "id": "63b7d43c-2711-4191-aa1e-344f9339ff34",
   "name": "Minotaur IV | EWS OD-1",
   "provider": "Northrop Grumman Space Systems",
+  "details": {
+    "vehicle": "Minotaur IV",
+    "site": "Vandenberg SFB, CA, USA",
+    "missionType": "Earth Science",
+    "orbit": "SSO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

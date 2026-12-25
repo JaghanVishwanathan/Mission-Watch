@@ -3,6 +3,12 @@
   "id": "260a062e-ddff-410f-a17a-cc3241a5df47",
   "name": "Nova | AstroForge Autonomy-1 (Demo Flight)",
   "provider": "Stoke Space",
+  "details": {
+    "vehicle": "Nova",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Test Flight",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

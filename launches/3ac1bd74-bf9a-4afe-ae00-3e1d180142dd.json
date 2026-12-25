@@ -3,6 +3,12 @@
   "id": "3ac1bd74-bf9a-4afe-ae00-3e1d180142dd",
   "name": "Astra Rocket 4 | Maiden Flight",
   "provider": "Astra Space",
+  "details": {
+    "vehicle": "Astra Rocket 4",
+    "site": "Wallops Flight Facility, Virginia, USA",
+    "missionType": "Test Flight",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

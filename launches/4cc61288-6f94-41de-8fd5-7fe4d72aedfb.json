@@ -3,6 +3,12 @@
   "id": "4cc61288-6f94-41de-8fd5-7fe4d72aedfb",
   "name": "Falcon 9 Block 5 | Haven-1",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Human Exploration",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

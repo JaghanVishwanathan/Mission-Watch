@@ -3,6 +3,12 @@
   "id": "11b218b1-5e40-4b9d-854e-50320299239d",
   "name": "Falcon 9 Block 5 | BlueBird 14-16 (Block 2 #9-11)",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Communications",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

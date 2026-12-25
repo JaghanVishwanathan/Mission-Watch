@@ -3,6 +3,12 @@
   "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
   "name": "Falcon 9 Block 5 | NROL-195",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Vandenberg SFB, CA, USA",
+    "missionType": "Government/Top Secret",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

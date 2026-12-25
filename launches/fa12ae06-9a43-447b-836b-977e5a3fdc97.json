@@ -3,6 +3,12 @@
   "id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
   "name": "Smart Dragon 3 | Geely Constellation Group 07?",
   "provider": "China Rocket Co. Ltd.",
+  "details": {
+    "vehicle": "Smart Dragon 3",
+    "site": "Haiyang Oriental Spaceport",
+    "missionType": "Communications",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

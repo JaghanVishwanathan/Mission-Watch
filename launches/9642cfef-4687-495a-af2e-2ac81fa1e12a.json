@@ -3,6 +3,12 @@
   "id": "9642cfef-4687-495a-af2e-2ac81fa1e12a",
   "name": "Falcon 9 Block 5 | KOMPSAT-7A",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Earth Science",
+    "orbit": "SSO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

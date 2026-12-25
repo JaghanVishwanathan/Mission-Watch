@@ -3,6 +3,12 @@
   "id": "7c891a0b-7194-4425-8cfd-2e8c75af2924",
   "name": "HANBIT-Nano | InnoSat-0",
   "provider": "Innospace",
+  "details": {
+    "vehicle": "HANBIT-Nano",
+    "site": "Alcântara Space Center, Federative Republic of Brazil",
+    "missionType": "Technology",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

@@ -3,6 +3,12 @@
   "id": "7149bbf6-bf27-4115-bb19-8c7c7b93fad9",
   "name": "KAIROS | JSDF SDA Demonstration satellite",
   "provider": "Space One",
+  "details": {
+    "vehicle": "KAIROS",
+    "site": "Spaceport Kii, Japan",
+    "missionType": "Space Situational Awareness",
+    "orbit": "SSO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

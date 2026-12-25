@@ -3,6 +3,12 @@
   "id": "50a054f3-4e03-4158-af80-18f0b25ad644",
   "name": "Falcon 9 Block 5 | COSI (Compton Spectrometer and Imager)",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Astrophysics",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

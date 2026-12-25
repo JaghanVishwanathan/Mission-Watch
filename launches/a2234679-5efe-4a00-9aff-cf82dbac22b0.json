@@ -3,6 +3,12 @@
   "id": "a2234679-5efe-4a00-9aff-cf82dbac22b0",
   "name": "H3-24 | HTV-X2",
   "provider": "Mitsubishi Heavy Industries",
+  "details": {
+    "vehicle": "H3-24",
+    "site": "Tanegashima Space Center, Japan",
+    "missionType": "Resupply",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

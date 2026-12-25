@@ -3,6 +3,12 @@
   "id": "846775f9-6a84-4a63-9077-660feffa4dab",
   "name": "Vega-C | CSG-4",
   "provider": "Avio S.p.A",
+  "details": {
+    "vehicle": "Vega-C",
+    "site": "Guiana Space Centre, French Guiana",
+    "missionType": "Earth Science",
+    "orbit": "SSO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

@@ -3,6 +3,12 @@
   "id": "07e945c1-2ec6-4d29-a500-1afbe920440f",
   "name": "Atlas V N22 | Starliner-1",
   "provider": "United Launch Alliance",
+  "details": {
+    "vehicle": "Atlas V N22",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Human Exploration",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

@@ -3,6 +3,12 @@
   "id": "f3763818-4d71-403d-a10d-aa549c859b5d",
   "name": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer J",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Government/Top Secret",
+    "orbit": "PO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

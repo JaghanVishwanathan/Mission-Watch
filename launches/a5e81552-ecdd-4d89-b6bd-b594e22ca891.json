@@ -3,6 +3,12 @@
   "id": "a5e81552-ecdd-4d89-b6bd-b594e22ca891",
   "name": "New Glenn | Raven-1",
   "provider": "Blue Origin",
+  "details": {
+    "vehicle": "New Glenn",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Space Situational Awareness",
+    "orbit": "GTO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

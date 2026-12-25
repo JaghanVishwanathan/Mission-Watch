@@ -3,6 +3,12 @@
   "id": "b97ec300-56b8-49b1-9a17-43b06bcae6f1",
   "name": "Starship | SpaceX HLS LEO Demo",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Starship",
+    "site": "Kennedy Space Center, FL, USA",
+    "missionType": "Human Exploration",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

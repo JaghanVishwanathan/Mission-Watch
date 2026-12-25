@@ -3,6 +3,12 @@
   "id": "0c69c87a-a253-4cdd-b83f-f434ff0f666b",
   "name": "Soyuz 2.1a | Soyuz MS-30",
   "provider": "Russian Federal Space Agency (ROSCOSMOS)",
+  "details": {
+    "vehicle": "Soyuz 2.1a",
+    "site": "Baikonur Cosmodrome, Republic of Kazakhstan",
+    "missionType": "Human Exploration",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

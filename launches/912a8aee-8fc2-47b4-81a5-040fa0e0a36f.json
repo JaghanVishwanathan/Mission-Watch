@@ -3,6 +3,12 @@
   "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
   "name": "Vega-C | IRIDE 1",
   "provider": "Avio S.p.A",
+  "details": {
+    "vehicle": "Vega-C",
+    "site": "Guiana Space Centre, French Guiana",
+    "missionType": "Earth Science",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

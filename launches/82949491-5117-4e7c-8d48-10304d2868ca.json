@@ -3,6 +3,12 @@
   "id": "82949491-5117-4e7c-8d48-10304d2868ca",
   "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
   "provider": "Russian Space Forces",
+  "details": {
+    "vehicle": "Soyuz 2.1b/Fregat",
+    "site": "Plesetsk Cosmodrome, Russian Federation",
+    "missionType": "Government/Top Secret",
+    "orbit": "Elliptical"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

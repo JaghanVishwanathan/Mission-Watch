@@ -3,6 +3,12 @@
   "id": "6b89cfc8-8880-4b5b-856c-0e547d45b639",
   "name": "SR75 | Flight 2",
   "provider": "HyImpulse",
+  "details": {
+    "vehicle": "SR75",
+    "site": "SaxaVord Spaceport",
+    "missionType": "Test Flight",
+    "orbit": "Sub"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

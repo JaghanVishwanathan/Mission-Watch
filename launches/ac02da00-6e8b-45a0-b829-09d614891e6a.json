@@ -3,6 +3,12 @@
   "id": "ac02da00-6e8b-45a0-b829-09d614891e6a",
   "name": "H3-22 | ETS-9",
   "provider": "Mitsubishi Heavy Industries",
+  "details": {
+    "vehicle": "H3-22",
+    "site": "Tanegashima Space Center, Japan",
+    "missionType": "Communications",
+    "orbit": "GTO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

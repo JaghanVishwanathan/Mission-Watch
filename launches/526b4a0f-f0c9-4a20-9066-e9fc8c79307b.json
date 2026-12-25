@@ -3,6 +3,12 @@
   "id": "526b4a0f-f0c9-4a20-9066-e9fc8c79307b",
   "name": "Ariane 62 Block 2 | PLATO",
   "provider": "Arianespace",
+  "details": {
+    "vehicle": "Ariane 62",
+    "site": "Guiana Space Centre, French Guiana",
+    "missionType": "Astrophysics",
+    "orbit": "L2"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

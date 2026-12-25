@@ -3,6 +3,12 @@
   "id": "f3a1a032-5cca-4733-9ca8-04a5a1dba222",
   "name": "Falcon 9 Block 5 | Vast-PAM-1 (Vast ISS Mission 1)",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Tourism",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

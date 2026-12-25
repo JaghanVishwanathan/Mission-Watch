@@ -3,6 +3,12 @@
   "id": "602dd99f-c8da-43cb-b984-424ce57a50de",
   "name": "Falcon 9 Block 5 | Amazon Leo (LF-06)",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Communications",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

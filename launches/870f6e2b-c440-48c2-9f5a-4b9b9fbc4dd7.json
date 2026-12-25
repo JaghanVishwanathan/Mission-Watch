@@ -3,6 +3,12 @@
   "id": "870f6e2b-c440-48c2-9f5a-4b9b9fbc4dd7",
   "name": "Falcon 9 Block 5 | SDA Tranche 2 Tracking Layer D",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Government/Top Secret",
+    "orbit": "PO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

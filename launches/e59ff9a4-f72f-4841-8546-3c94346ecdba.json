@@ -3,6 +3,12 @@
   "id": "e59ff9a4-f72f-4841-8546-3c94346ecdba",
   "name": "SSLV | AayulSAT-1A & others",
   "provider": "Indian Space Research Organization",
+  "details": {
+    "vehicle": "SSLV",
+    "site": "Satish Dhawan Space Centre, India",
+    "missionType": "Technology",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

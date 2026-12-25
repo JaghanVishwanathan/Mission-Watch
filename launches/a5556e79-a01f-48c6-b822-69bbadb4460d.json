@@ -3,6 +3,12 @@
   "id": "a5556e79-a01f-48c6-b822-69bbadb4460d",
   "name": "Falcon 9 Block 5 | Crew-14",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Human Exploration",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

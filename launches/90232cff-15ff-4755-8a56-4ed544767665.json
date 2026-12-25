@@ -3,6 +3,12 @@
   "id": "90232cff-15ff-4755-8a56-4ed544767665",
   "name": "PSLV-XL | EOS-10 (Oceansat-3A)",
   "provider": "Indian Space Research Organization",
+  "details": {
+    "vehicle": "PSLV-XL",
+    "site": "Satish Dhawan Space Centre, India",
+    "missionType": "Earth Science",
+    "orbit": "SSO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

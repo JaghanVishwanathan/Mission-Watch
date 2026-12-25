@@ -3,6 +3,12 @@
   "id": "dff42a2e-f047-48d7-b260-3888d3a4fe33",
   "name": "Spectrum | AT-Astra and Others (Spectrum Flight 3)",
   "provider": "Isar Aerospace",
+  "details": {
+    "vehicle": "Spectrum",
+    "site": "Andøya Spaceport",
+    "missionType": "Technology",
+    "orbit": "SSO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

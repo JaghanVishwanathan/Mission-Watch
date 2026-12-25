@@ -3,6 +3,12 @@
   "id": "cf2647a7-e99a-4cbe-acab-a206a2f2fc3a",
   "name": "Vikram-I | NILA III & SCOPE",
   "provider": "Skyroot Aerospace",
+  "details": {
+    "vehicle": "Vikram-I",
+    "site": "Satish Dhawan Space Centre, India",
+    "missionType": "Technology",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

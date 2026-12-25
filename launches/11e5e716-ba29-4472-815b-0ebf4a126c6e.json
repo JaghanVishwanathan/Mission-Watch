@@ -3,6 +3,12 @@
   "id": "11e5e716-ba29-4472-815b-0ebf4a126c6e",
   "name": "Falcon Heavy | NROL-86",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon Heavy",
+    "site": "Kennedy Space Center, FL, USA",
+    "missionType": "Government/Top Secret",
+    "orbit": "N/A"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

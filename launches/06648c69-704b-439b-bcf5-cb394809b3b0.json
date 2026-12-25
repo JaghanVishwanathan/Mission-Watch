@@ -3,6 +3,12 @@
   "id": "06648c69-704b-439b-bcf5-cb394809b3b0",
   "name": "Falcon Heavy | WGS-12 (USSF-206)",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon Heavy",
+    "site": "Kennedy Space Center, FL, USA",
+    "missionType": "Government/Top Secret",
+    "orbit": "GTO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

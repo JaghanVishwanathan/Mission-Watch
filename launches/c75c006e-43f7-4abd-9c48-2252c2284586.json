@@ -3,6 +3,12 @@
   "id": "c75c006e-43f7-4abd-9c48-2252c2284586",
   "name": "Falcon 9 Block 5 | USSF-149",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Government/Top Secret",
+    "orbit": "N/A"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

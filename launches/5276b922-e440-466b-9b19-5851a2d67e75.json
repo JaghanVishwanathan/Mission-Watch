@@ -3,6 +3,12 @@
   "id": "5276b922-e440-466b-9b19-5851a2d67e75",
   "name": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer F",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Vandenberg SFB, CA, USA",
+    "missionType": "Government/Top Secret",
+    "orbit": "PO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

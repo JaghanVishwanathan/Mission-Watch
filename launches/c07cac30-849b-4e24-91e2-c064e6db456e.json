@@ -3,6 +3,12 @@
   "id": "c07cac30-849b-4e24-91e2-c064e6db456e",
   "name": "Falcon 9 Block 5 | Arabsat 7A",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Communications",
+    "orbit": "GTO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

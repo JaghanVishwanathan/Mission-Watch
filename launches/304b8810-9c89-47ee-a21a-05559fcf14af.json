@@ -3,6 +3,12 @@
   "id": "304b8810-9c89-47ee-a21a-05559fcf14af",
   "name": "Eris-1 | Flight Two",
   "provider": "Gilmour Space Technologies",
+  "details": {
+    "vehicle": "Eris-1",
+    "site": "Bowen Orbital Spaceport",
+    "missionType": "Test Flight",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

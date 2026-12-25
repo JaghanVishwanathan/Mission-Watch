@@ -3,6 +3,12 @@
   "id": "3631c659-b638-45bc-9115-a2cb7373b9d0",
   "name": "Spectrum | Tom & Jerry",
   "provider": "Isar Aerospace",
+  "details": {
+    "vehicle": "Spectrum",
+    "site": "Andøya Spaceport",
+    "missionType": "Technology",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

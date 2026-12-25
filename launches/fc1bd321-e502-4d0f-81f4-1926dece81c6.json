@@ -3,6 +3,12 @@
   "id": "fc1bd321-e502-4d0f-81f4-1926dece81c6",
   "name": "Falcon 9 Block 5 | VICTUS SURGO",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Government/Top Secret",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

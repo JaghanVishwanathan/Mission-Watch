@@ -3,6 +3,12 @@
   "id": "0d7dd3ae-0750-49be-a6ef-db40fd6ec5a5",
   "name": "Falcon 9 Block 5 | Turkish Lunar Mission-1 (TLM-1)",
   "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Planetary Science",
+    "orbit": "LO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

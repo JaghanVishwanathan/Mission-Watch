@@ -3,6 +3,12 @@
   "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
   "name": "Electron | BlackSky Gen-3 7",
   "provider": "Rocket Lab",
+  "details": {
+    "vehicle": "Electron",
+    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+    "missionType": "Earth Science",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "5756f935-71f4-44de-a5e9-ecf1fb04ca3c",
+  "name": "Vega-C | PLATiNO 2",
+  "provider": "Avio S.p.A",
+  "details": {
+    "vehicle": "Vega-C",
+    "site": "Guiana Space Centre, French Guiana",
+    "missionType": "Earth Science",
+    "orbit": "SSO"
+  },
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-25T19:28:03Z",
+      "scheduledTime": "2027-11-30T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Month",
+      "sourceUpdatedAt": "2026-09-01T13:36:29Z"
+    }
+  ]
+}

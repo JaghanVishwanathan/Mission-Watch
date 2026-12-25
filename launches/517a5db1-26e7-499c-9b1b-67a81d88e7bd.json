@@ -3,6 +3,12 @@
   "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
   "name": "Long March 4B | Unknown Payload",
   "provider": "China Aerospace Science and Technology Corporation",
+  "details": {
+    "vehicle": "Long March 4B",
+    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
+    "missionType": "Unknown",
+    "orbit": "N/A"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

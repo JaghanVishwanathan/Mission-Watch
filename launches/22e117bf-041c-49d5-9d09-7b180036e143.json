@@ -3,6 +3,12 @@
   "id": "22e117bf-041c-49d5-9d09-7b180036e143",
   "name": "Ariane 62 | Metop-SG B1",
   "provider": "Arianespace",
+  "details": {
+    "vehicle": "Ariane 62",
+    "site": "Guiana Space Centre, French Guiana",
+    "missionType": "Earth Science",
+    "orbit": "SSO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

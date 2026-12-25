@@ -3,6 +3,12 @@
   "id": "6ef4751b-ac96-450c-8072-ac1ef368d2ec",
   "name": "Vulcan | USSF-95",
   "provider": "United Launch Alliance",
+  "details": {
+    "vehicle": "Vulcan",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Government/Top Secret",
+    "orbit": "MEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

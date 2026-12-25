@@ -3,6 +3,12 @@
   "id": "d1a3807e-f304-467c-a095-e08b86924347",
   "name": "Firefly Alpha Block 2 | QuickSounder",
   "provider": "Firefly Aerospace",
+  "details": {
+    "vehicle": "Firefly Alpha Block 2",
+    "site": "Vandenberg SFB, CA, USA",
+    "missionType": "Earth Science",
+    "orbit": "SSO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {

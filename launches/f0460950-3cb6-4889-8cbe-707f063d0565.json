@@ -3,6 +3,12 @@
   "id": "f0460950-3cb6-4889-8cbe-707f063d0565",
   "name": "New Glenn | BlueBird 17-19 (Block 2 #12-14)",
   "provider": "Blue Origin",
+  "details": {
+    "vehicle": "New Glenn",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Communications",
+    "orbit": "LEO"
+  },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
     {
