@@ -46,7 +46,7 @@ export function decodeHistory(snapshot: HistorySnapshot): DecodedHistory {
   const records: AnalyticsRecord[] = [];
   const counts = new Map<number, number>();
 
-  for (const [time, p, s, outcome] of snapshot.launches) {
+  for (const [time, p, s, outcome, v] of snapshot.launches) {
     const provider = snapshot.providers[p];
     const site = snapshot.sites[s];
     const status = OUTCOMES[outcome];
@@ -59,6 +59,7 @@ export function decodeHistory(snapshot: HistorySnapshot): DecodedHistory {
       providerAbbrev: provider[1],
       siteId: site[0],
       siteName: site[1],
+      vehicle: snapshot.vehicles?.[v],
     });
     counts.set(p, (counts.get(p) ?? 0) + 1);
   }

@@ -1,0 +1,264 @@
+<div class="page">
+  <mw-page-header
+    eyebrow="Evidence-based analytics"
+    title="Launch Intelligence"
+    subtitle="How launch dates move, how certain they are and how reliable rockets have been. Everything here was observed; nothing is a prediction."
+  />
+
+  <section class="group" aria-labelledby="schedule-title">
+    <h2 id="schedule-title">Schedule changes</h2>
+    @if (dataset.error()) {
+      <mw-error-state [message]="describeError(dataset.error())" (retry)="dataset.reload()" />
+    } @else if (dataset.isLoading()) {
+      <mw-skeleton height="104px" />
+      <mw-skeleton height="320px" />
+    } @else if (analysis(); as a) {
+      <p class="note">
+        MissionWatch began recording on {{ a.from | date: 'd MMM y' }}. Latest observation:
+        {{ a.through | date: 'd MMM y, HH:mm' }}.
+      </p>
+      <div class="tiles">
+        @for (t of tiles(); track t.label) {
+          <mw-stat-tile [label]="t.label" [value]="t.value" [hint]="t.hint" />
+        }
+      </div>
+
+      <div class="charts">
+        @if (certaintyChart(); as c) {
+          <mw-chart-panel
+            id="certainty"
+            title="How exact are coming launch dates?"
+            [subtitle]="'Most precise date the source gives, n = ' + c.total + ' coming launches'"
+            footnote="A launch shown only with a month or quarter has no real date yet."
+            [options]="c.options"
+            [height]="240"
+            [columns]="[
+              { key: 'label', label: 'Date known to' },
+              { key: 'count', label: 'Launches', numeric: true },
+            ]"
+            [rows]="c.rows"
+          />
+        }
+        @if (movesChart(); as c) {
+          <mw-chart-panel
+            id="moves"
+            title="How far do dates move?"
+            [subtitle]="'Every recorded move, n = ' + c.total"
+            footnote="Counts only moves between dates known at least to the day. Reasons are not recorded."
+            [options]="c.options"
+            [height]="240"
+            [columns]="[
+              { key: 'label', label: 'Move' },
+              { key: 'count', label: 'Changes', numeric: true },
+            ]"
+            [rows]="c.rows"
+          />
+        } @else {
+          <mw-empty-state
+            title="No date has moved yet"
+            message="This chart appears once a recorded launch date changes."
+            icon="clock"
+          />
+        }
+      </div>
+
+      <section class="panel" aria-labelledby="postponed-title">
+        <h3 id="postponed-title">Postponed within {{ windowDays }} days</h3>
+        <p class="note">
+          Each launch is followed for {{ windowDays }} days from the first time its date was known
+          to the day. It counts as postponed if it moved at least 12 hours later in that time.
+        </p>
+        <p class="result">
+          @if (a.overall.rate !== null) {
+            <strong>{{ share(a.overall) }}</strong> of {{ a.overall.cases }} launches were postponed
+            (95% interval {{ range(a.overall.interval) }}).
+          } @else {
+            <strong>Too early to say.</strong> {{ a.overall.cases }} of at least
+            {{ minCases }} launches have been followed for the full {{ windowDays }} days.
+          }
+          {{ a.results.waiting }} still being followed{{
+            a.results.unclear ? ', ' + a.results.unclear + ' unclear' : ''
+          }}.
+        </p>
+        @for (c of comparisons(); track c.heading) {
+          <div class="scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">{{ c.heading }}</th>
+                  <th scope="col" class="num">Followed</th>
+                  <th scope="col" class="num">Postponed</th>
+                  <th scope="col" class="num">Share</th>
+                  <th scope="col" class="num">95% interval</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (g of c.rows; track g.name) {
+                  <tr>
+                    <td>{{ g.name }}</td>
+                    <td class="num">{{ g.cases }}</td>
+                    <td class="num">{{ g.postponed }}</td>
+                    <td class="num">{{ share(g) }}</td>
+                    <td class="num">{{ range(g.interval) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+
+      <section class="panel" aria-labelledby="recent-title">
+        <h3 id="recent-title">Latest changes</h3>
+        @if (a.recent.length) {
+          <ul class="changes">
+            @for (r of a.recent; track r.launchId + r.to.observedAt) {
+              <li>
+                <a [routerLink]="['/launches', r.launchId]">{{ r.name }}</a>
+                <span class="shift">
+                  {{ r.shift }}
+                  @if (r.from.status !== r.to.status) {
+                    · {{ status[r.from.status].label }} → {{ status[r.to.status].label }}
+                  }
+                </span>
+                <span class="when">
+                  Now {{ formatLaunchTime(r.to.scheduledTime, r.to.timePrecision) }} · seen
+                  {{ r.to.observedAt | date: 'd MMM, HH:mm' }}
+                </span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="note">No changes recorded yet.</p>
+        }
+      </section>
+    } @else {
+      <mw-empty-state
+        title="No schedule dataset yet"
+        message="It appears after the next run of the schedule collector."
+        icon="clock"
+      />
+    }
+  </section>
+
+  <section class="group" aria-labelledby="reliability-title">
+    <h2 id="reliability-title">Rocket reliability</h2>
+    @if (history.error()) {
+      <mw-error-state [message]="describeError(history.error())" (retry)="history.reload()" />
+    } @else if (history.isLoading()) {
+      <mw-skeleton height="380px" />
+    } @else {
+      <div class="charts">
+        @if (rockets(); as c) {
+          <mw-chart-panel
+            id="rockets"
+            title="Success share by rocket"
+            [subtitle]="
+              'Dot: observed share. Bar: 95% interval. Most-flown rockets since ' + fromYear
+            "
+            [footnote]="
+              'Rockets with fewer than ' +
+              minSample +
+              ' launches are left out. Where bars overlap, the data does not show a clear difference. Partial failures count as not successful.'
+            "
+            [options]="c.options"
+            [height]="380"
+            [columns]="[
+              { key: 'name', label: 'Rocket' },
+              { key: 'launches', label: 'Launches', numeric: true },
+              { key: 'rate', label: 'Success', numeric: true },
+              { key: 'interval', label: '95% interval', numeric: true },
+            ]"
+            [rows]="c.rows"
+          />
+        }
+        @if (trend(); as c) {
+          <mw-chart-panel
+            id="trend"
+            title="Success share since 1957"
+            subtitle="All orbital launch attempts, in five-year periods"
+            footnote="The last period is still running."
+            [options]="c.options"
+            [height]="380"
+            [columns]="[
+              { key: 'label', label: 'Period' },
+              { key: 'launches', label: 'Launches', numeric: true },
+              { key: 'rate', label: 'Success', numeric: true },
+            ]"
+            [rows]="c.rows"
+          />
+        }
+      </div>
+    }
+  </section>
+
+  <section class="group" aria-labelledby="prediction-title">
+    <h2 id="prediction-title">Delay prediction</h2>
+    <section class="panel">
+      <h3>Not available</h3>
+      <p>
+        @if (enoughData()) {
+          There is now enough data to start building a model. No model has been evaluated yet, so
+          MissionWatch does not show a probability.
+        } @else {
+          MissionWatch has no prediction model. There is not enough recorded data to train one
+          fairly, so no probability is shown for any launch.
+        }
+      </p>
+      <ul class="progress">
+        @for (p of progress(); track p.label) {
+          <li>
+            <span [id]="'progress-' + $index">{{ p.label }}</span>
+            <span class="count">{{ p.value }} of {{ p.target }}</span>
+            <span
+              class="track"
+              role="progressbar"
+              [attr.aria-labelledby]="'progress-' + $index"
+              aria-valuemin="0"
+              [attr.aria-valuemax]="p.target"
+              [attr.aria-valuenow]="p.value > p.target ? p.target : p.value"
+            >
+              <span class="fill" [style.width.%]="p.percent"></span>
+            </span>
+          </li>
+        }
+      </ul>
+      <p class="note">
+        These are minimums. A model must also beat a simple baseline on later launches it has never
+        seen before anything is shown here. The full plan is in the
+        <a
+          href="https://github.com/JaghanVishwanathan/Mission-Watch/blob/main/docs/prediction-plan.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          >prediction plan</a
+        >.
+      </p>
+    </section>
+  </section>
+
+  <section class="panel note" aria-labelledby="data-title">
+    <h2 id="data-title">Data and versions</h2>
+    <ul>
+      <li>
+        Schedule changes:
+        <a
+          href="https://github.com/JaghanVishwanathan/Mission-Watch/commits/schedule-data"
+          target="_blank"
+          rel="noopener noreferrer"
+          >schedule-data branch</a
+        >, recorded from Launch Library 2 by The Space Devs. Every commit is a dataset version. It
+        covers the nearest 100 coming launches and is checked every few hours, so several changes in
+        between count as one.
+      </li>
+      <li>
+        Past launches: General Catalog of Artificial Space Objects by Jonathan C. McDowell, CC BY
+        4.0
+        @if (history.hasValue() && history.value().meta.dataTimestamp; as updated) {
+          (version {{ updated }})
+        }
+      </li>
+      <li>Prediction model: none.</li>
+      <li>Groups are compared by what happened to them. That does not explain why.</li>
+    </ul>
+  </section>
+</div>

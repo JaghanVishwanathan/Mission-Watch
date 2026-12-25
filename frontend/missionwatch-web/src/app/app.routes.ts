@@ -2,10 +2,12 @@ import { Routes, UrlMatchResult, UrlSegment } from '@angular/router';
 import { provideEchartsCore } from 'ngx-echarts';
 import { Shell } from './layout/shell';
 import { ADMIN_PATH_HASH, adminHash } from './features/admin/admin-hash';
-import { PLANNED } from './features/placeholder/planned-features';
 import { liveConfigResolver } from './features/live/live-source';
 
-const placeholder = () => import('./features/placeholder/placeholder').then((m) => m.Placeholder);
+/** ECharts (tree-shaken) is fetched only when a page with charts is visited. */
+const charts = provideEchartsCore({
+  echarts: () => import('./features/analytics/echarts-setup').then((m) => m.echarts),
+});
 
 /** Matches only the hidden admin address, compared by hash. */
 export function adminMatcher(url: UrlSegment[]): UrlMatchResult | null {
@@ -42,12 +44,7 @@ export const routes: Routes = [
       {
         path: 'analytics',
         title: 'Analytics',
-        // ECharts (tree-shaken) is fetched only when this route is visited.
-        providers: [
-          provideEchartsCore({
-            echarts: () => import('./features/analytics/echarts-setup').then((m) => m.echarts),
-          }),
-        ],
+        providers: [charts],
         loadComponent: () => import('./features/analytics/analytics').then((m) => m.Analytics),
       },
       {
@@ -66,8 +63,9 @@ export const routes: Routes = [
       {
         path: 'intelligence',
         title: 'Launch Intelligence',
-        loadComponent: placeholder,
-        data: { feature: PLANNED.intelligence },
+        providers: [charts],
+        loadComponent: () =>
+          import('./features/intelligence/intelligence').then((m) => m.Intelligence),
       },
       {
         path: 'watchlist',

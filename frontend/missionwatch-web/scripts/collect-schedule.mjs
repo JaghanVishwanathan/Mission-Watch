@@ -5,8 +5,9 @@
  * Launch Library 2 overwrites a launch's date when it moves, so earlier dates are lost unless
  * someone writes them down. This script reads the upcoming launches once and appends an
  * observation to a launch's file only when its time, status or date precision changed.
- * .github/workflows/collect-schedule.yml runs it hourly and commits the result to the
- * `schedule-data` branch, where mission pages read it.
+ * .github/workflows/collect-schedule.yml runs it on a schedule and commits the result to the
+ * `schedule-data` branch. Mission pages read the launch files; Launch Intelligence reads
+ * dataset.json, which holds every launch in one compact file.
  *
  * Usage: node scripts/collect-schedule.mjs --out <dir> [--from-file <ll2-response.json>]
  *
@@ -31,7 +32,9 @@ const toTime = (value) => {
   return Number.isNaN(ms) ? null : new Date(ms).toISOString().replace('.000Z', 'Z');
 };
 
-/** LL2 record → { id, name, provider, observation }, or null when a required field is missing. */
+const text = (value) => (typeof value === 'string' && value.trim()) || null;
+
+/** LL2 record → { id, name, provider, details, observation }, or null when a required field is missing. */
 export function toObservation(raw, observedAt) {
   const scheduledTime = toTime(raw?.net);
   if (!ID.test(raw?.id ?? '') || !raw.name || !scheduledTime) return null;
@@ -40,6 +43,13 @@ export function toObservation(raw, observedAt) {
     id: raw.id,
     name: raw.name,
     provider: raw.launch_service_provider?.name ?? null,
+    // The latest known values. Earlier ones are in the branch's commits.
+    details: {
+      vehicle: text(raw.rocket?.configuration?.name),
+      site: text(raw.pad?.location?.name),
+      missionType: text(raw.mission?.type),
+      orbit: text(raw.mission?.orbit?.abbrev),
+    },
     observation: {
       observedAt,
       scheduledTime,
@@ -52,7 +62,7 @@ export function toObservation(raw, observedAt) {
 
 /** Returns the launch's updated file content, or null when nothing changed. */
 export function appendIfChanged(existing, record) {
-  const { id, name, provider, observation } = record;
+  const { id, name, provider, details, observation } = record;
   const observations = existing?.observations ?? [];
   const last = observations.at(-1);
   const same =
@@ -60,15 +70,46 @@ export function appendIfChanged(existing, record) {
     last.scheduledTime === observation.scheduledTime &&
     last.status.id === observation.status.id &&
     last.precision === observation.precision;
-  if (same && existing.name === name && existing.provider === provider) return null;
+  const described =
+    existing?.name === name &&
+    existing.provider === provider &&
+    JSON.stringify(existing.details) === JSON.stringify(details);
+  if (same && described) return null;
   return {
     schema: 1,
     id,
     name,
     provider,
+    details,
     source: SOURCE,
     observations: same ? observations : [...observations, observation],
   };
+}
+
+/** Every launch in one file, one launch per line so the branch's diffs stay readable. */
+export function buildDataset(files) {
+  const lines = [...files]
+    .sort((a, b) => (a.id < b.id ? -1 : 1))
+    .map(({ id, name, provider, details, observations }) =>
+      JSON.stringify({
+        id,
+        name,
+        provider,
+        ...details,
+        observations: observations.map((o) => [
+          o.observedAt,
+          o.scheduledTime,
+          o.status.id,
+          o.precision,
+        ]),
+      }),
+    );
+  const head = JSON.stringify({
+    schema: 1,
+    source: SOURCE,
+    columns: ['observedAt', 'scheduledTime', 'statusId', 'precision'],
+  });
+  return `${head.slice(0, -1)},"launches":[\n${lines.join(',\n')}\n]}\n`;
 }
 
 /** The data quality report shown on the branch's front page. */
@@ -79,7 +120,8 @@ export function buildReport(files, skipped) {
   const count = (changed) => pairs.filter(([a, b]) => changed(a, b)).length;
   return `# MissionWatch schedule history
 
-Observed launch schedules, one file per launch in \`launches/\`. Written automatically by the
+Observed launch schedules, one file per launch in \`launches/\` and all of them together in
+\`dataset.json\`. Written automatically by the
 "Collect launch schedules" workflow; do not edit by hand.
 
 | | |
@@ -98,7 +140,9 @@ Observed launch schedules, one file per launch in \`launches/\`. Written automat
 - \`observedAt\` is when MissionWatch saw the value, not when the provider decided it.
 - A changed date is not always a postponement: read it together with \`precision\`.
 - Reasons for a change are not recorded and must not be inferred.
-- Coverage: the nearest 100 upcoming launches, about once an hour. Runs can be late or missed.
+- Coverage: the nearest 100 upcoming launches. GitHub decides when the scheduled job really runs,
+  often only every few hours, so several changes in between are recorded as one.
+- Rocket, site, mission type and orbit are the latest known values.
 
 Data: [Launch Library 2](https://thespacedevs.com/llapi) by The Space Devs.
 `;
@@ -127,6 +171,7 @@ export async function collect(page, outDir, observedAt) {
   if (changed) {
     const names = (await readdir(dir)).filter((n) => n.endsWith('.json'));
     const files = await Promise.all(names.map((n) => readLaunch(join(dir, n))));
+    await writeFile(join(outDir, 'dataset.json'), buildDataset(files));
     await writeFile(join(outDir, 'README.md'), buildReport(files, skipped));
   }
   return { changed, skipped, seen: records.length };

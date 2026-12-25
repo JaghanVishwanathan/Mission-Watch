@@ -1,5 +1,6 @@
 import { DatePipe, DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { fromEvent, map, of, startWith } from 'rxjs';
 import { describeError, LAUNCH_DATA, MIN_SAMPLE_FOR_RATE } from '../../core/data';
@@ -36,6 +37,7 @@ const TOP_PROVIDERS = 8;
     ErrorState,
     FreshnessIndicator,
     PageHeader,
+    RouterLink,
     Skeleton,
     StatTile,
   ],

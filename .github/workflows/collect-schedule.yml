@@ -4,7 +4,8 @@ name: Collect launch schedules
 # Launch Library 2 request per run. Scheduled runs happen only from the default branch.
 on:
   schedule:
-    - cron: "23 * * * *"
+    # GitHub delays or drops many scheduled runs, so ask twice an hour.
+    - cron: "11,41 * * * *"
   workflow_dispatch:
 
 permissions:

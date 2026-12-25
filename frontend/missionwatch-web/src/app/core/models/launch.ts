@@ -171,3 +171,16 @@ export interface DataResponse<T> {
   data: T;
   meta: DataMeta;
 }
+
+/** One launch in the recorded schedule dataset, observations oldest first. */
+export interface TrackedLaunch {
+  id: string;
+  name: string;
+  provider?: string;
+  vehicle?: string;
+  snapshots: LaunchSnapshot[];
+}
+
+export interface ScheduleDataset {
+  launches: TrackedLaunch[];
+}
