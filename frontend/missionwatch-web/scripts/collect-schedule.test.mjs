@@ -16,6 +16,9 @@ const ll2 = (overrides = {}) => ({
   status: { id: 1, abbrev: 'Go' },
   last_updated: '2026-11-30T09:00:00Z',
   launch_service_provider: { name: 'SpaceX' },
+  rocket: { configuration: { name: 'Falcon 9' } },
+  pad: { location: { name: 'Cape Canaveral' } },
+  mission: { type: 'Communications', orbit: { abbrev: 'LEO' } },
   ...overrides,
 });
 const first = () => appendIfChanged(undefined, toObservation(ll2(), T1));
@@ -55,6 +58,20 @@ test('a renamed launch updates its name without a new observation', () => {
   assert.equal(next.observations.length, 1);
 });
 
+test('adds launch details to files recorded without them, keeping the observations', () => {
+  const { details, ...old } = first();
+  assert.deepEqual(details, {
+    vehicle: 'Falcon 9',
+    site: 'Cape Canaveral',
+    missionType: 'Communications',
+    orbit: 'LEO',
+  });
+  const next = appendIfChanged(old, toObservation(ll2(), T2));
+  assert.deepEqual(next.details, details);
+  assert.deepEqual(next.observations, old.observations);
+  assert.equal(toObservation(ll2({ mission: null }), T1).details.orbit, null);
+});
+
 test('rejects incomplete records and ids that are not safe file names', () => {
   assert.equal(toObservation(null, T1), null);
   for (const bad of [{ id: '../evil' }, { net: null }, { net: 'soon' }, { status: null }]) {
@@ -70,6 +87,13 @@ test('collect: writes files and a report, reruns change nothing, damaged history
   assert.deepEqual(await collect(page, dir, T1), { changed: 2, skipped: 1, seen: 2 });
   assert.deepEqual(await readdir(join(dir, 'launches')), ['abc-1.json', 'abc-2.json']);
   assert.match(await readFile(join(dir, 'README.md'), 'utf8'), /Launches tracked \| 2 /);
+  const dataset = JSON.parse(await readFile(join(dir, 'dataset.json'), 'utf8'));
+  assert.deepEqual(
+    dataset.launches.map((l) => l.id),
+    ['abc-1', 'abc-2'],
+  );
+  assert.equal(dataset.launches[0].vehicle, 'Falcon 9');
+  assert.deepEqual(dataset.launches[0].observations, [[T1, '2027-03-14T10:00:00Z', 1, 'Minute']]);
   assert.equal((await collect(page, dir, T2)).changed, 0);
 
   const file = join(dir, 'launches', 'abc-1.json');

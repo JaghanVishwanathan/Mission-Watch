@@ -1,0 +1,152 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-4);
+
+  > h2 {
+    font-size: var(--fs-lg);
+  }
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  min-width: 0;
+
+  h2,
+  h3 {
+    font-size: var(--fs-md);
+  }
+
+  ul {
+    margin: 0;
+  }
+}
+
+.note {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+
+  ul {
+    padding-left: var(--space-5);
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.changes,
+.progress {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+
+.changes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.shift {
+  font-size: var(--fs-sm);
+  text-align: right;
+}
+
+.when {
+  grid-column: 1 / -1;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.progress {
+  gap: var(--space-3);
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-3);
+    font-size: var(--fs-sm);
+  }
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.track {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--text);
+}
+
+@media (max-width: 1000px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .changes li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shift {
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .scroll .data-table {
+    font-size: var(--fs-xs);
+
+    th,
+    td {
+      padding: var(--space-2) var(--space-1);
+      letter-spacing: 0;
+    }
+
+    // The interval stays next to its share in the wider layouts.
+    th:last-child,
+    td:last-child {
+      display: none;
+    }
+  }
+}

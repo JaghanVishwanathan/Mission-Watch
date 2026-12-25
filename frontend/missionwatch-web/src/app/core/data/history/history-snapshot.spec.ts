@@ -49,6 +49,7 @@ describe('history snapshot', () => {
       providerAbbrev: 'SpaceX',
       siteId: 'CC',
       siteName: 'Canaveral',
+      vehicle: 'Falcon 9',
     });
     expect(records.map((r) => r.status)).toEqual([
       'success',

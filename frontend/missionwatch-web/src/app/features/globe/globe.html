@@ -4,7 +4,7 @@
     <div
       #canvas
       class="canvas"
-      role="img"
+      role="group"
       aria-label="3D globe of launch sites. Use the launch cards to browse by keyboard."
     ></div>
     @if (globeState() === 'loading') {
@@ -122,11 +122,10 @@
         <div class="schedule-head">
           <h3 id="window-title">Launch window</h3>
           @if (exactTime() && padZone()) {
-            <div class="tabs" role="tablist" aria-label="Time zone">
+            <div class="tabs" role="group" aria-label="Time zone">
               <button
                 type="button"
-                role="tab"
-                [attr.aria-selected]="clock() === 'yours'"
+                [attr.aria-pressed]="clock() === 'yours'"
                 [attr.aria-label]="'Use your time, ' + offsets().yours"
                 (click)="clock.set('yours')"
               >
@@ -134,8 +133,7 @@
               </button>
               <button
                 type="button"
-                role="tab"
-                [attr.aria-selected]="clock() === 'pad'"
+                [attr.aria-pressed]="clock() === 'pad'"
                 [attr.aria-label]="'Use pad time, ' + offsets().pad"
                 (click)="clock.set('pad')"
               >
@@ -197,7 +195,7 @@
     @if (list.isLoading() && !list.hasValue()) {
       <div class="cards">
         @for (i of [1, 2, 3]; track i) {
-          <mw-skeleton class="card-skeleton" height="112px" />
+          <mw-skeleton class="card-skeleton" height="126px" />
         }
       </div>
     } @else if (listError(); as err) {
@@ -215,17 +213,17 @@
               class="card"
               [attr.data-launch-id]="l.id"
               [attr.aria-current]="l.id === selectedId() ? 'true' : null"
-              [attr.aria-label]="
-                l.missionName +
-                ', ' +
-                l.rocket.name +
-                ', ' +
-                formatLaunchTime(l.scheduledTime, l.timePrecision)
-              "
               (click)="selectLaunch(l.id)"
             >
               @if (l.thumbnailUrl) {
-                <img class="thumb" [src]="l.thumbnailUrl" alt="" loading="lazy" decoding="async" />
+                <img
+                  class="thumb"
+                  [src]="l.thumbnailUrl"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  (error)="$any($event.target).hidden = true"
+                />
               }
               <span class="card-top">
                 <span class="idx">{{ i + 1 }}</span>

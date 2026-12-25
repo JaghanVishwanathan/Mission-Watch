@@ -1,5 +1,13 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { AlertsService } from '../core/state/alerts.service';
@@ -19,8 +27,6 @@ export const PRIMARY_NAV: NavItem[] = [
   { label: 'Launches', path: '/launches' },
   { label: 'Globe', path: '/globe' },
   { label: 'Analytics', path: '/analytics' },
-  // Hidden until this feature ships; the route still exists.
-  // { label: 'Intelligence', path: '/intelligence' },
 ];
 
 @Component({
@@ -28,7 +34,7 @@ export const PRIMARY_NAV: NavItem[] = [
   imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '(document:keydown.escape)': 'menuOpen.set(false)',
+    '(document:keydown.escape)': 'closeMenu()',
     '(window:scroll)': 'onScroll()',
   },
   templateUrl: './shell.html',
@@ -44,14 +50,31 @@ export class Shell {
   protected readonly scrolled = signal(false);
   protected readonly year = new Date().getFullYear();
 
+  private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
+
   constructor() {
+    let page: string | undefined;
     const sub = inject(Router)
       .events.pipe(filter((e) => e instanceof NavigationEnd))
-      .subscribe(() => {
+      .subscribe((e) => {
         this.menuOpen.set(false);
+        // A new page starts at its content for keyboard and screen reader users. Filters that
+        // only change the query keep the focus where it is.
+        const next = e.urlAfterRedirects.split(/[?#]/)[0];
+        if (page !== undefined && page !== next) {
+          this.document.getElementById('main')?.focus({ preventScroll: true });
+        }
+        page = next;
         this.onScroll();
       });
     inject(DestroyRef).onDestroy(() => sub.unsubscribe());
+  }
+
+  /** Escape: the panel becomes inert, so the focus goes back to the button that opened it. */
+  protected closeMenu(): void {
+    if (!this.menuOpen()) return;
+    this.menuOpen.set(false);
+    this.menuButton().nativeElement.focus();
   }
 
   protected onScroll(): void {

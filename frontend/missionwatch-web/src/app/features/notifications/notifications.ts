@@ -71,7 +71,7 @@ import { PageHeader } from '../../shared/ui/page-header';
         </mw-empty-state>
       }
       <p class="note">
-        Schedules are checked about once an hour. Notifications appear while MissionWatch is open;
+        Schedules are checked every few hours. Notifications appear while MissionWatch is open;
         nothing is sent by email or to your phone.
       </p>
     </div>

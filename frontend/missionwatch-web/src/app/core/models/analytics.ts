@@ -9,6 +9,8 @@ export interface AnalyticsRecord {
   providerAbbrev?: string;
   siteId: string;
   siteName: string;
+  /** Rocket, from the historical catalogue only. */
+  vehicle?: string;
 }
 
 export interface CountBucket {

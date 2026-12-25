@@ -43,9 +43,9 @@ jobs:
       - name: Build
         run: npm run build -- --base-href /
 
-      # GitHub Pages has no SPA rewrites; serve the app shell for unknown paths.
-      - name: SPA fallback
-        run: cp dist/missionwatch-web/browser/index.html dist/missionwatch-web/browser/404.html
+      # GitHub Pages has no rewrites: write a file per page, and the app shell as 404.html.
+      - name: Static pages, sitemap and fallback
+        run: npm run pages -- dist/missionwatch-web/browser
 
       - uses: actions/upload-pages-artifact@v3
         with:

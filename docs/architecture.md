@@ -21,7 +21,7 @@ This document tracks how MissionWatch is built. The requirements live in [SRS.md
 
 Principles (SRS §3.2): separate the presentation, business-logic and data-processing layers. Keep credentials on the server. Normalise third-party data into internal models, and cache it. Keep model outputs traceable to a model version. Keep the core experience working when optional integrations fail.
 
-## Current state: Phase 5, and the browser part of Phase 7
+## Current state: Phase 6 statistics, and the browser part of Phase 7
 
 The Angular frontend and the Spring Boot API both exist. Every launch source sits behind the `LAUNCH_DATA` injection token, and a build-time environment picks one:
 
@@ -30,7 +30,7 @@ The Angular frontend and the Spring Boot API both exist. Every launch source sit
 | `environment.ts` (default, production) | `npm start`, `npm run build` | Launch Library 2, directly from the browser |
 | `environment.backend.ts` | `npm run start:backend` | The MissionWatch API at `http://localhost:8080` |
 
-The public site stays on direct LL2 until the API is hosted (Phase 8). Feature code is identical in both modes.
+The public site stays on direct LL2 unless the API is hosted. Feature code is identical in both modes.
 
 ## Frontend
 
@@ -46,7 +46,7 @@ Browser
 ```text
 frontend/missionwatch-web/
 ├── scripts/build-history.mjs   Downloads GCAT and writes public/data/launch-history.json
-├── scripts/collect-schedule.mjs   Records schedule changes (run hourly by GitHub Actions)
+├── scripts/collect-schedule.mjs   Records schedule changes (run by GitHub Actions)
 └── src/app/
     ├── core/
     │   ├── models/            Normalised domain models (mirror SRS §9 entities)
@@ -89,16 +89,23 @@ frontend/missionwatch-web/
 ### Schedule history without a server (Phase 5)
 
 ```text
-collect-schedule.yml (hourly) ──► collect-schedule.mjs ──► Launch Library 2 (one request, nearest 100 launches)
-        └── commits only changes ──► schedule-data branch: launches/<id>.json, README.md (data quality report)
+collect-schedule.yml (scheduled) ──► collect-schedule.mjs ──► Launch Library 2 (one request, nearest 100 launches)
+        └── commits only changes ──► schedule-data branch: launches/<id>.json, dataset.json (all launches), README.md (data quality report)
 ```
 
 - An observation is added only when the time, status or **date precision** changed. Existing observations are never edited, and the branch's commits are the dataset's versions.
 - Precision matters: "March" becoming "14 March, 10:00" is not a delay. `describeShift` (`core/util/schedule.ts`) shows a shift only when both dates are known at least to the day.
 - A rate limit or outage records nothing and the next run tries again. An unexpected response fails the run, so it is noticed.
 - Only the `ll2` build reads the branch (`ScheduleHistoryService`). The backend serves its own `launch_snapshot` history.
-- GitHub may delay or skip scheduled runs, and pauses them after 60 days without repository activity. Re-enable them on the workflow's page.
+- The job is scheduled twice an hour, but GitHub delays or skips many runs (at first about one every five hours), and pauses them after 60 days without repository activity. Re-enable them on the workflow's page.
 - **To do before hosting the backend:** `launch_snapshot` does not store date precision. Add it in a new migration and compare it in `SnapshotService`.
+
+### Launch Intelligence (Phase 6)
+
+- `/intelligence` computes everything in the browser from `dataset.json` and the GCAT snapshot. The rules are plain functions in `core/util/schedule-analysis.ts`, `reliability.ts` and `statistics.ts`.
+- Results are measured up to the last recorded observation, not the current time, so a stopped collector cannot make launches look punctual.
+- Shares are withheld for fewer than 10 cases and otherwise shown with a 95% Wilson interval.
+- There is no prediction model. The definition of "postponed", the minimum data and the evaluation rules are in [prediction-plan.md](prediction-plan.md).
 
 ### Live settings and the admin dashboard
 
@@ -172,13 +179,13 @@ com.jaghan.missionwatch
 | 1 | Frontend foundation | Done |
 | 2 | Real data integration (Launch Library 2, NASA media, GCAT history) | Done |
 | 3 | Interactive globe (MapLibre GL; was CesiumJS) | Done (Story Mode removed) |
-| 4 | Spring Boot backend, MySQL, Flyway | Done (hosting in Phase 8) |
+| 4 | Spring Boot backend, MySQL, Flyway | Done (runs locally, not hosted) |
 | 5 | Schedule-change history via GitHub Actions | Done (Python analysis moved to Phase 6; analytics API waits for hosting) |
-| 6 | Data science and ML (gated on data sufficiency) | Planned |
-| 7 | Launch Intelligence, watchlists, notifications | Watchlist and notifications done in the browser; accounts, email and Launch Intelligence planned |
-| 8 | Deployment and portfolio polish | Planned |
+| 6 | Data science and ML (gated on data sufficiency) | Statistics done; model waits for data ([plan](prediction-plan.md)) |
+| 7 | Launch Intelligence, watchlists, notifications | Done in the browser; accounts and email need the hosted backend |
+| 8 | Deployment and portfolio polish | Done for the frontend; the backend is not hosted, to keep the project free |
 
 ## Deployment
 
-- **Frontend:** GitHub Pages, built by `.github/workflows/deploy-pages.yml`, which first runs `npm run data:history` and then builds with `--base-href /`, since the site is served from the root of `missionwatch.jaghan.com`. It runs on every push to `main` and weekly, so the GCAT snapshot stays current. `index.html` is copied to `404.html` so nested routes still resolve on a full page load.
-- **Backend and database:** built and tested by `.github/workflows/backend-ci.yml` (including the container image), but not hosted yet. A Java-capable host and managed MySQL are chosen in Phase 8; the `Dockerfile` and `deployment/docker/compose.yaml` are the starting point. GitHub Pages can only serve static files.
+- **Frontend:** GitHub Pages, built by `.github/workflows/deploy-pages.yml`, which first runs `npm run data:history` and then builds with `--base-href /`, since the site is served from the root of `missionwatch.jaghan.com`. It runs on every push to `main` and weekly, so the GCAT snapshot stays current. `scripts/static-pages.mjs` then writes one HTML file per fixed page, so each answers with status 200 and has its own title, description and link preview, plus `sitemap.xml`, `robots.txt` and `404.html`. Mission pages are served through `404.html`: they work in the browser, but with status 404 and a general link preview. A new fixed route must be added to `PAGES` in that script (a test checks it).
+- **Backend and database:** built and tested by `.github/workflows/backend-ci.yml` (including the container image), but not hosted yet. If it is hosted later, it needs a Java-capable host and managed MySQL; the `Dockerfile` and `deployment/docker/compose.yaml` are the starting point. GitHub Pages can only serve static files.

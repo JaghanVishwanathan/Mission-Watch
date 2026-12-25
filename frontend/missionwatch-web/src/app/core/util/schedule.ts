@@ -58,6 +58,25 @@ export function describeShift(prev: LaunchSnapshot | undefined, next: LaunchSnap
   return to === from ? 'No change' : 'Date changed';
 }
 
+/**
+ * How many days the launch moved, or null when either date is not known to the day.
+ * Fractions are kept when both times are exact; otherwise whole UTC days are compared.
+ */
+export function movedDays(prev: LaunchSnapshot, next: LaunchSnapshot): number | null {
+  const a = prev.timePrecision?.toLowerCase() ?? '';
+  const b = next.timePrecision?.toLowerCase() ?? '';
+  if (!WITHIN_A_DAY.has(a) || !WITHIN_A_DAY.has(b)) return null;
+  const from = Date.parse(prev.scheduledTime);
+  const to = Date.parse(next.scheduledTime);
+  if (EXACT.has(a) && EXACT.has(b)) return (to - from) / DAY_MS;
+  return Math.floor(to / DAY_MS) - Math.floor(from / DAY_MS);
+}
+
+/** Whether the source knew this date at least to the day. */
+export function isDated(snapshot: LaunchSnapshot): boolean {
+  return WITHIN_A_DAY.has(snapshot.timePrecision?.toLowerCase() ?? '');
+}
+
 /** "+2d 4h", "-6h", "No change". */
 export function formatShift(deltaMs: number | null): string {
   if (deltaMs === null) return 'First observation';

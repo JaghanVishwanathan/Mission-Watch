@@ -954,6 +954,8 @@ Deliverables:
 
 **Acceptance criteria:** evaluation is performed on chronologically later data, leakage risks are addressed, and the model is compared with a simple baseline.
 
+> **Implementation note:** the recorded dataset was inadequate when this phase was built, so it delivered statistics on the Launch Intelligence page and the plan in [prediction-plan.md](prediction-plan.md).
+
 If the dataset is inadequate, this phase shall deliver statistical analytics and a documented data collection plan rather than an unsupported prediction model.
 
 ### Phase 7: Launch Intelligence

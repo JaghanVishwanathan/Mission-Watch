@@ -43,7 +43,7 @@ export class DataSources {
       name: 'MissionWatch schedule history',
       url: 'https://github.com/JaghanVishwanathan/Mission-Watch/tree/schedule-data',
       use: 'Schedule history on mission pages: observed changes of date, status and date precision',
-      refresh: 'Launch Library 2 is checked about once an hour',
+      refresh: 'Launch Library 2 is checked every few hours',
       status: 'Live',
       license: 'Derived from Launch Library 2 (The Space Devs)',
       limitations:

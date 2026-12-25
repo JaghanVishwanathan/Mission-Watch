@@ -44,7 +44,11 @@ export const PALETTES: Record<Theme, ChartPalette> = {
 
 const FONT = 'Barlow, system-ui, -apple-system, "Segoe UI", sans-serif';
 
-function base(p: ChartPalette, reducedMotion: boolean, description: string): EChartsCoreOption {
+export function base(
+  p: ChartPalette,
+  reducedMotion: boolean,
+  description: string,
+): EChartsCoreOption {
   return {
     animation: !reducedMotion,
     animationDuration: 400,
@@ -59,7 +63,7 @@ function base(p: ChartPalette, reducedMotion: boolean, description: string): ECh
   };
 }
 
-function categoryAxis(p: ChartPalette, data: string[], extra: object = {}) {
+export function categoryAxis(p: ChartPalette, data: string[], extra: object = {}) {
   return {
     type: 'category',
     data,
@@ -70,7 +74,7 @@ function categoryAxis(p: ChartPalette, data: string[], extra: object = {}) {
   };
 }
 
-function valueAxis(p: ChartPalette) {
+export function valueAxis(p: ChartPalette) {
   return {
     type: 'value',
     minInterval: 1,
