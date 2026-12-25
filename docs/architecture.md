@@ -30,7 +30,7 @@ The Angular frontend and the Spring Boot API both exist. Every launch source sit
 | `environment.ts` (default, production) | `npm start`, `npm run build` | Launch Library 2, directly from the browser |
 | `environment.backend.ts` | `npm run start:backend` | The MissionWatch API at `http://localhost:8080` |
 
-The public site stays on direct LL2 until the API is hosted (Phase 8). Feature code is identical in both modes.
+The public site stays on direct LL2 unless the API is hosted. Feature code is identical in both modes.
 
 ## Frontend
 
@@ -179,13 +179,13 @@ com.jaghan.missionwatch
 | 1 | Frontend foundation | Done |
 | 2 | Real data integration (Launch Library 2, NASA media, GCAT history) | Done |
 | 3 | Interactive globe (MapLibre GL; was CesiumJS) | Done (Story Mode removed) |
-| 4 | Spring Boot backend, MySQL, Flyway | Done (hosting in Phase 8) |
+| 4 | Spring Boot backend, MySQL, Flyway | Done (runs locally, not hosted) |
 | 5 | Schedule-change history via GitHub Actions | Done (Python analysis moved to Phase 6; analytics API waits for hosting) |
 | 6 | Data science and ML (gated on data sufficiency) | Statistics done; model waits for data ([plan](prediction-plan.md)) |
 | 7 | Launch Intelligence, watchlists, notifications | Done in the browser; accounts and email need the hosted backend |
-| 8 | Deployment and portfolio polish | Planned |
+| 8 | Deployment and portfolio polish | Done for the frontend; the backend is not hosted, to keep the project free |
 
 ## Deployment
 
-- **Frontend:** GitHub Pages, built by `.github/workflows/deploy-pages.yml`, which first runs `npm run data:history` and then builds with `--base-href /`, since the site is served from the root of `missionwatch.jaghan.com`. It runs on every push to `main` and weekly, so the GCAT snapshot stays current. `index.html` is copied to `404.html` so nested routes still resolve on a full page load.
-- **Backend and database:** built and tested by `.github/workflows/backend-ci.yml` (including the container image), but not hosted yet. A Java-capable host and managed MySQL are chosen in Phase 8; the `Dockerfile` and `deployment/docker/compose.yaml` are the starting point. GitHub Pages can only serve static files.
+- **Frontend:** GitHub Pages, built by `.github/workflows/deploy-pages.yml`, which first runs `npm run data:history` and then builds with `--base-href /`, since the site is served from the root of `missionwatch.jaghan.com`. It runs on every push to `main` and weekly, so the GCAT snapshot stays current. `scripts/static-pages.mjs` then writes one HTML file per fixed page, so each answers with status 200 and has its own title, description and link preview, plus `sitemap.xml`, `robots.txt` and `404.html`. Mission pages are served through `404.html`: they work in the browser, but with status 404 and a general link preview. A new fixed route must be added to `PAGES` in that script (a test checks it).
+- **Backend and database:** built and tested by `.github/workflows/backend-ci.yml` (including the container image), but not hosted yet. If it is hosted later, it needs a Java-capable host and managed MySQL; the `Dockerfile` and `deployment/docker/compose.yaml` are the starting point. GitHub Pages can only serve static files.

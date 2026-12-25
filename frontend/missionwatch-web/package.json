@@ -12,6 +12,7 @@
     "format:check": "prettier --check \"src/**/*.{ts,html,scss}\" \"public/config/*.json\"",
     "data:history": "node scripts/build-history.mjs",
     "admin:path": "node scripts/admin-path.mjs",
+    "pages": "node scripts/static-pages.mjs",
     "test:scripts": "node --test \"scripts/*.test.mjs\""
   },
   "private": true,

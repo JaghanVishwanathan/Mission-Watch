@@ -31,6 +31,7 @@
   gap: var(--space-6);
   padding: 0 var(--gutter);
   color: #fff;
+  --status-critical: #ff5c5c; // Always dark, whatever the theme.
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
   transition:
     background var(--dur) var(--ease),
@@ -170,6 +171,7 @@
   width: min(380px, 100vw);
   padding: calc(var(--topbar-h) + var(--space-6)) var(--space-7) var(--space-6);
   background: #000;
+  --status-critical: #ff5c5c;
   border-left: 1px solid rgba(255, 255, 255, 0.08);
   transform: translateX(100%);
   transition: transform var(--dur) var(--ease);

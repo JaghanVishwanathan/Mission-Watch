@@ -2,7 +2,15 @@
 
 **Space mission intelligence platform.** Explore upcoming and historical rocket launches, follow how launch schedules change over time and investigate evidence-based launch analytics.
 
-> **Status: Phase 6 delivered as statistics; a prediction model waits for enough recorded data.** Launches come live from [Launch Library 2](https://thespacedevs.com/llapi), mission imagery from the [NASA Image and Video Library](https://images.nasa.gov), and historical statistics from Jonathan McDowell's [GCAT](https://planet4589.org/space/gcat) (CC BY 4.0). The Spring Boot API stores launches and their schedule history in MySQL. A free GitHub Actions job records schedule changes for the public site, which also drive notifications for the launches you follow in your browser. The public site reads LL2 directly until the API is hosted in Phase 8.
+**[missionwatch.jaghan.com](https://missionwatch.jaghan.com)**
+
+![Mission Globe: a launch pad in 3D with the selected launch, its countdown and the launch window](docs/images/globe.png)
+
+| Mission pages | Launch Intelligence | Analytics |
+|---|---|---|
+| ![A mission page with countdown, follow and calendar buttons](docs/images/mission.png) | ![Rocket success shares with 95% intervals](docs/images/intelligence.png) | ![Launches per year](docs/images/analytics.png) |
+
+> **Status: complete as a free, serverless site.** A delay prediction model [waits for enough recorded data](docs/prediction-plan.md). Launches come live from [Launch Library 2](https://thespacedevs.com/llapi), mission imagery from the [NASA Image and Video Library](https://images.nasa.gov), and historical statistics from Jonathan McDowell's [GCAT](https://planet4589.org/space/gcat) (CC BY 4.0). The Spring Boot API stores launches and their schedule history in MySQL. A free GitHub Actions job records schedule changes for the public site, which also drive notifications for the launches you follow in your browser. The API is built and tested but not hosted, so the public site reads LL2 directly.
 
 ## Highlights
 
@@ -18,6 +26,24 @@
 - **Transparency:** source and freshness on every block of data, licence credits, a data sources page that documents how source data is interpreted, and a clear split between measured, derived and estimated values.
 - **Accessible and responsive:** keyboard navigation, a skip link, visible focus, status shown by icon and text (not colour alone), reduced-motion support, dark and light themes, and mobile layouts.
 
+## How it works
+
+```mermaid
+flowchart LR
+  LL2[Launch Library 2] --> Site
+  NASA[NASA images] --> Site
+  LL2 --> Collector[Schedule collector<br/>GitHub Actions]
+  Collector --> SD[(schedule-data branch)]
+  SD --> Site
+  GCAT[GCAT launch history] --> Build[Weekly build<br/>GitHub Actions]
+  Build --> Site[Angular site<br/>GitHub Pages]
+  Admin[Admin dashboard] --> LD[(live-data branch)]
+  LD --> Site
+  API[Spring Boot API + MySQL<br/>built, not hosted] -.optional source.-> Site
+```
+
+Everything public runs on GitHub Pages and GitHub Actions, at no cost. Details: [docs/architecture.md](docs/architecture.md).
+
 ## Tech stack
 
 | Area | Stack |
@@ -25,7 +51,7 @@
 | Frontend | Angular 22 (standalone, zoneless, signals, `rxResource`), TypeScript, RxJS, SCSS design tokens, Apache ECharts, MapLibre GL JS, Vitest |
 | Data sources | Launch Library 2 (live), NASA Image and Video Library (live), GCAT (build-time snapshot) |
 | Backend | Java 25, Spring Boot 4.1 (Web MVC, Data JPA, Security, Validation, Actuator), Flyway, MySQL 9.7 (LTS), Caffeine, OpenAPI, Testcontainers, ArchUnit |
-| Data science (Phase 6) | Python, pandas, scikit-learn, XGBoost, SHAP, FastAPI |
+| Statistics | TypeScript in the browser: Wilson intervals, postponement analysis. Python modelling is [planned](docs/prediction-plan.md) |
 | CI/CD | GitHub Actions (frontend CI, backend CI, Pages deploy, scheduled schedule collection), Docker |
 
 ## Repository layout
@@ -85,11 +111,11 @@ Setup, launch-day steps and security notes: [docs/live-streams.md](docs/live-str
 | 1 | Frontend foundation | ✅ |
 | 2 | Launch Library 2, NASA media and GCAT history | ✅ |
 | 3 | Interactive globe, now MapLibre GL (Story Mode removed; see architecture notes) | ✅ |
-| 4 | Spring Boot backend, MySQL | ✅ (hosting in Phase 8) |
+| 4 | Spring Boot backend, MySQL | ✅ Runs locally, not hosted |
 | 5 | Schedule-change history, collected by GitHub Actions | ✅ (Python analysis moved to Phase 6) |
 | 6 | Data science and ML (gated on data sufficiency) | 🔶 Statistics done; the model waits for data ([plan](docs/prediction-plan.md)) |
 | 7 | Launch Intelligence, watchlists, notifications | 🔶 Done in the browser; accounts and email need a hosted backend |
-| 8 | Deployment and portfolio polish | ⏳ |
+| 8 | Deployment and portfolio polish | ✅ Frontend; the backend stays unhosted to keep the project free |
 
 ## Disclaimer
 

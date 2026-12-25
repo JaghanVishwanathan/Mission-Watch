@@ -50,6 +50,11 @@ img {
   display: block;
 }
 
+// Component display styles must not bring hidden elements back.
+[hidden] {
+  display: none !important;
+}
+
 button,
 input,
 select {
@@ -243,4 +248,9 @@ select {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+// The top bar is see-through only over a hero image. Elsewhere its white text needs a dark bar.
+mw-shell:not(:has(.hero)) .topbar {
+  background: #000;
 }

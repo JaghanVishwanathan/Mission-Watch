@@ -15,7 +15,7 @@ How the codebase is organised, the conventions it follows, and the checks a chan
 |---|---|---|
 | Frontend | `npm run format:check` | Prettier formatting (`npm run format` fixes it) |
 | | `npm test -- --watch=false` | Unit tests, including validation of `public/config/live-missions.json` |
-| | `npm run test:scripts` | The schedule collector (`scripts/collect-schedule.mjs`) |
+| | `npm run test:scripts` | The schedule collector and the per-page files for GitHub Pages (`scripts/`) |
 | | `npm run build` | Production build and size budgets |
 | Backend | `./mvnw verify` | Spotless formatting (`./mvnw spotless:apply` fixes it), unit tests, MySQL integration tests (need Docker), ArchUnit architecture rules |
 

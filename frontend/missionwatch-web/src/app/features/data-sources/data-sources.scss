@@ -77,7 +77,8 @@
 .tag--live {
   background: color-mix(in srgb, var(--status-good) 14%, transparent);
   border-color: color-mix(in srgb, var(--status-good) 50%, transparent);
-  color: var(--status-good);
+  // Slightly darker than the status ink, for contrast on the tinted background.
+  color: color-mix(in srgb, var(--status-good) 80%, var(--text));
 }
 
 .prose ul {

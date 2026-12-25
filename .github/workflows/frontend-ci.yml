@@ -41,5 +41,8 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Static pages
+        run: npm run pages -- dist/missionwatch-web/browser
+
       - name: Dependency audit
         run: npm audit --omit=dev --audit-level=high
