@@ -29,14 +29,7 @@
           "profileUrl": "https://x.com/SpaceX"
         }
       ],
-      "events": [],
-      "timeline": {
-        "setAt": "2026-12-25T13:46:07.210Z",
-        "launchId": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-        "currentId": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7-t0",
-        "currentTitle": "GO for Prop Load",
-        "t0": "2026-12-25T14:24:07.210Z"
-      }
+      "events": []
     }
   ]
 }
