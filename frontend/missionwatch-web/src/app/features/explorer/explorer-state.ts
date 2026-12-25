@@ -25,9 +25,10 @@ export interface ExplorerFilters {
   view: ViewMode;
 }
 
+/** The page opens on upcoming launches; "All" and "Past" are written to the URL. */
 export const DEFAULT_FILTERS: ExplorerFilters = {
   text: '',
-  when: 'all',
+  when: 'upcoming',
   statuses: [],
   providerId: '',
   from: '',
@@ -52,7 +53,7 @@ export function filtersFromParams(params: Params): ExplorerFilters {
 
   return {
     text: str('q').slice(0, 100),
-    when: oneOf(params['when'], ['all', 'upcoming', 'past'], 'all'),
+    when: oneOf(params['when'], ['all', 'upcoming', 'past'], DEFAULT_FILTERS.when),
     statuses,
     providerId: str('provider'),
     from: ISO_DATE.test(str('from')) ? str('from') : '',
@@ -67,7 +68,7 @@ export function filtersFromParams(params: Params): ExplorerFilters {
 export function filtersToParams(f: ExplorerFilters): Params {
   return {
     q: f.text.trim() || null,
-    when: f.when !== 'all' ? f.when : null,
+    when: f.when !== DEFAULT_FILTERS.when ? f.when : null,
     status: f.statuses.length ? f.statuses.join(',') : null,
     provider: f.providerId || null,
     from: f.from || null,
@@ -99,7 +100,12 @@ export function toLaunchQuery(f: ExplorerFilters): LaunchQuery {
 }
 
 export function activeFilterCount(f: ExplorerFilters): number {
-  return [f.text.trim(), f.when !== 'all', f.statuses.length, f.providerId, f.from, f.to].filter(
-    Boolean,
-  ).length;
+  return [
+    f.text.trim(),
+    f.when !== DEFAULT_FILTERS.when,
+    f.statuses.length,
+    f.providerId,
+    f.from,
+    f.to,
+  ].filter(Boolean).length;
 }

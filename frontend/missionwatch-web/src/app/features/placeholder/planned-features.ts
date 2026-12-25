@@ -1,6 +1,6 @@
 import { PlannedFeature } from './placeholder';
 
-export const PLANNED: Record<'intelligence' | 'watchlist' | 'notifications', PlannedFeature> = {
+export const PLANNED: Record<'intelligence', PlannedFeature> = {
   intelligence: {
     eyebrow: 'Evidence-based analytics',
     title: 'Launch Intelligence',
@@ -15,34 +15,6 @@ export const PLANNED: Record<'intelligence' | 'watchlist' | 'notifications', Pla
       'Model evaluation on chronologically later data, compared against a simple baseline',
       'SHAP explanations that describe what the model does, not what caused a delay',
       'Delay-risk estimates, shown only after the model has passed validation',
-    ],
-  },
-  watchlist: {
-    eyebrow: 'Your missions',
-    title: 'Watchlist',
-    summary: 'Follow missions you care about and keep personal mission collections.',
-    phase: 'Phase 7',
-    requirement: 'FR-08, FR-09',
-    icon: 'star',
-    capabilities: [
-      'Save launches to a personal watchlist',
-      'Create mission collections',
-      'Remove your saved data at any time',
-      'Requires sign-in, which arrives with the backend',
-    ],
-  },
-  notifications: {
-    eyebrow: 'Stay informed',
-    title: 'Notifications',
-    summary: 'Get alerts when the missions you follow change.',
-    phase: 'Phase 7',
-    requirement: 'FR-09',
-    icon: 'bell',
-    capabilities: [
-      'Alerts for schedule and status changes',
-      'Upcoming launch reminders',
-      'Deduplicated notifications that cite their source',
-      'In-app first, with email to follow later',
     ],
   },
 };

@@ -6,6 +6,7 @@ import { describeError, LAUNCH_DATA } from '../../core/data';
 import { NasaMediaService } from '../../core/data/media/nasa-media.service';
 import { ScheduleHistoryService } from '../../core/data/schedule/schedule-history.service';
 import { Launch, UPCOMING_STATUSES } from '../../core/models';
+import { canAddToCalendar, downloadCalendar } from '../../core/util/calendar';
 import { formatLaunchTime, precisionLabel } from '../../core/util/launch-time';
 import { scheduleChanges } from '../../core/util/schedule';
 import { formatOffset } from '../../core/util/time';
@@ -13,6 +14,7 @@ import { Countdown } from '../../shared/ui/countdown';
 import { EmptyState } from '../../shared/ui/empty-state';
 import { ErrorState } from '../../shared/ui/error-state';
 import { Field } from '../../shared/ui/field';
+import { FollowButton } from '../../shared/ui/follow-button';
 import { FreshnessIndicator } from '../../shared/ui/freshness-indicator';
 import { Icon } from '../../shared/ui/icon';
 import { Skeleton } from '../../shared/ui/skeleton';
@@ -38,6 +40,7 @@ const CATEGORY_LABELS: Record<string, string> = {
     EmptyState,
     ErrorState,
     Field,
+    FollowButton,
     FreshnessIndicator,
     Icon,
     Skeleton,
@@ -133,6 +136,8 @@ export class MissionDetail {
   protected readonly formatOffset = formatOffset;
   protected readonly formatLaunchTime = formatLaunchTime;
   protected readonly describeError = describeError;
+  protected readonly canAddToCalendar = canAddToCalendar;
+  protected readonly downloadCalendar = downloadCalendar;
 
   /** Drops a gallery tile whose image fails to load instead of leaving an empty box. */
   protected hideBrokenImage(event: Event): void {

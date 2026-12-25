@@ -9,20 +9,26 @@ import {
   input,
   linkedSignal,
   signal,
+  untracked,
 } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { HttpClient } from '@angular/common/http';
+import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
-import { of, switchMap } from 'rxjs';
 import { describeError, LAUNCH_DATA } from '../../core/data';
 import { DataMeta, DataResponse, Launch } from '../../core/models';
+import { formatOffset } from '../../core/util/time';
 import { Countdown } from '../../shared/ui/countdown';
 import { FreshnessIndicator } from '../../shared/ui/freshness-indicator';
 import { Icon } from '../../shared/ui/icon';
 import { Skeleton } from '../../shared/ui/skeleton';
 import { CommunityPanel, ChatSource, XDiscussion } from './community-panel';
 import { FALLBACK_MISSION, LiveConfig } from './live-config';
+import { launchTarget, loadLaunch } from './live-launch';
+import { LIVE_POLL_MS, loadPublished } from './live-source';
 import { LiveMissionConfig, StreamStatus } from './live.models';
 import {
+  activeOverride,
+  applyOverride,
   buildTimeline,
   Coverage,
   coverageOf,
@@ -57,6 +63,12 @@ interface StreamView {
   /** Why nothing can be embedded, when no usable link is configured. */
   missing?: string;
 }
+
+/** Published settings are re-read while watching, so equal values must not trigger updates. */
+const sameJson = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/** Changes when a card must load a different video or post. */
+const mediaKey = (v: StreamView) => [v.id, v.videoId, v.broadcastId, v.postId].join('|');
 
 const COVERAGE_LABEL: Record<Coverage, string> = {
   live: 'Coverage live',
@@ -154,15 +166,18 @@ function initialStatus(v: StreamView, consented: boolean, now: number): StreamSt
 export class Live {
   private readonly data = inject(LAUNCH_DATA);
   private readonly router = inject(Router);
+  private readonly http = inject(HttpClient);
+  private readonly destroyRef = inject(DestroyRef);
 
   /** `?mission=` query parameter. */
   readonly missionParam = input<string>(undefined, { alias: 'mission' });
 
-  /** Resolved by the route from public/config/live-missions.json (see live-config.ts). */
+  /** Resolved by the route (see live-source.ts), then kept current while the page is open. */
   readonly liveConfig = input<LiveConfig>({ missions: [FALLBACK_MISSION], problems: [] });
 
-  protected readonly missions = computed(() => this.liveConfig().missions);
-  protected readonly configProblems = computed(() => this.liveConfig().problems);
+  private readonly config = linkedSignal(() => this.liveConfig(), { equal: sameJson });
+  protected readonly missions = computed(() => this.config().missions);
+  protected readonly configProblems = computed(() => this.config().problems);
   protected readonly mission = computed(
     () => this.missions().find((m) => m.id === this.missionParam()) ?? this.missions()[0],
   );
@@ -181,14 +196,36 @@ export class Live {
   }
 
   // ── Streams ──
-  protected readonly streams = computed(() => this.mission().streams.map(toView));
+  protected readonly streams = computed(() => this.mission().streams.map(toView), {
+    equal: sameJson,
+  });
+  /** Cards in page order. Changing it would reload videos, so positions are set with CSS. */
+  private readonly cardOrder = linkedSignal<string[], string[]>({
+    source: () => this.streams().map((s) => s.id),
+    computation: (ids, prev) => layoutOps.stableOrder(ids, prev?.value),
+  });
+  protected readonly cards = computed(() => {
+    const byId = new Map(this.streams().map((s) => [s.id, s]));
+    return this.cardOrder().flatMap((id) => byId.get(id) ?? []);
+  });
+  protected readonly mediaKey = mediaKey;
   protected readonly statuses = linkedSignal<
     { views: StreamView[]; consented: boolean },
     Record<string, StreamStatus>
   >({
     source: () => ({ views: this.streams(), consented: this.consented() }),
-    computation: ({ views, consented }) =>
-      Object.fromEntries(views.map((v) => [v.id, initialStatus(v, consented, Date.now())])),
+    // A player reports its state once, so cards whose video did not change keep theirs.
+    computation: ({ views, consented }, prev) => {
+      const before = new Set(
+        prev?.source.consented === consented ? prev.source.views.map(mediaKey) : [],
+      );
+      return Object.fromEntries(
+        views.map((v) => [
+          v.id,
+          (before.has(mediaKey(v)) && prev?.value[v.id]) || initialStatus(v, consented, Date.now()),
+        ]),
+      );
+    },
   });
   protected readonly coverage = computed(() =>
     coverageOf(this.streams().map((v) => this.statuses()[v.id]?.state ?? 'UNKNOWN')),
@@ -204,25 +241,32 @@ export class Live {
     this.streams().filter((v) => v.kind === 'youtube' && v.videoId),
   );
   /** 'none' keeps every controllable player muted (muted start-up, SRS §5.3). */
-  protected readonly audio = linkedSignal(() => (this.mission(), 'none'));
+  protected readonly audio = linkedSignal<{ mission: string; ids: string[] }, string>({
+    source: () => ({
+      mission: this.mission().id,
+      ids: this.audioSources().map((s) => s.id),
+    }),
+    computation: ({ mission, ids }, prev) =>
+      prev?.source.mission === mission && ids.includes(prev.value) ? prev.value : 'none',
+  });
 
   // ── Layout: focus (one main + two side tiles, floating chat) or 2×2 grid ──
   private readonly savedLayout = layoutOps.readLayout();
   protected readonly layout = signal<LayoutMode>(
     this.savedLayout.mode === 'grid' ? 'grid' : 'focus',
   );
+  /** Set once the viewer moves a tile; until then the published order is followed. */
+  private readonly arranged = signal(this.savedLayout.arranged === true);
   /** Stream IDs by position; position 0 is the main tile. */
-  protected readonly order = linkedSignal(() =>
-    layoutOps.initialOrder(
-      this.streams().map((s) => s.id),
-      new Set(
-        this.streams()
-          .filter((s) => s.videoId || s.broadcastId || s.postId)
-          .map((s) => s.id),
+  protected readonly order = linkedSignal<StreamView[], string[]>({
+    source: () => this.streams(),
+    computation: (streams, prev) =>
+      layoutOps.initialOrder(
+        streams.map((s) => s.id),
+        new Set(streams.filter((s) => s.videoId || s.broadcastId || s.postId).map((s) => s.id)),
+        untracked(this.arranged) ? (prev?.value ?? this.savedLayout.order) : undefined,
       ),
-      this.savedLayout.order,
-    ),
-  );
+  });
   /** Starts minimised so the popup never covers the side videos until the viewer opens it. */
   protected readonly chatOpen = signal(this.savedLayout.chatOpen === true);
 
@@ -233,30 +277,24 @@ export class Live {
     return this.order().indexOf(id);
   }
   protected makeMain(id: string): void {
+    this.arranged.set(true);
     this.order.update((o) => layoutOps.makeMain(o, id));
   }
   protected move(id: string, delta: -1 | 1): void {
+    this.arranged.set(true);
     this.order.update((o) => layoutOps.move(o, id, delta));
   }
 
   // ── Launch data and timeline ──
+  private readonly now = signal(Date.now());
+  /** Manual correction from the admin dashboard, if one applies. */
+  private readonly missionOverride = computed(() => activeOverride(this.mission(), this.now()));
+  private readonly target = computed(() => launchTarget(this.mission(), this.now()), {
+    equal: sameJson,
+  });
   protected readonly launch = rxResource({
-    params: () => this.mission().launch,
-    stream: ({ params }) => {
-      if (params.ll2LaunchId) return this.data.getLaunch(params.ll2LaunchId);
-      const provider = params.nextFromProvider?.trim().toLowerCase();
-      if (!provider) return of(this.configOnly());
-      return this.data.getUpcoming().pipe(
-        switchMap((res) => {
-          const next = res.data.find((l) =>
-            `${l.provider.name} ${l.provider.abbrev ?? ''}`.toLowerCase().includes(provider),
-          );
-          return next
-            ? this.data.getLaunch(next.id)
-            : of<DataResponse<Launch | null>>({ data: null, meta: res.meta });
-        }),
-      );
-    },
+    params: () => this.target(),
+    stream: ({ params }) => loadLaunch(this.data, params),
   });
 
   /** Last good response for this mission, kept while a refresh fails (SRS §4.3). */
@@ -287,25 +325,42 @@ export class Live {
   );
   protected readonly vehicle = computed(() => this.mission().vehicle || this.l()?.rocket.name);
 
-  /** T-0: live source first, configured fallback only when no data has loaded. */
+  protected readonly override = computed(() => {
+    const o = this.missionOverride();
+    const launchId = this.l()?.id;
+    return o?.launchId && launchId && o.launchId !== launchId ? undefined : o;
+  });
+
+  /** T-0: a manual correction, then the live source, then the configured fallback. */
   protected readonly t0 = computed(() => {
+    const corrected = this.override()?.t0;
+    if (corrected) return corrected;
     const fallback = this.mission().launch.fallbackT0;
     const t =
       this.l()?.scheduledTime ??
       (fallback && !Number.isNaN(Date.parse(fallback)) ? fallback : undefined);
     return t;
   });
-  protected readonly t0FromFallback = computed(() => !this.l()?.scheduledTime && !!this.t0());
+  protected readonly t0FromFallback = computed(
+    () => !this.override()?.t0 && !this.l()?.scheduledTime && !!this.t0(),
+  );
+  /** Clock reading shown instead of the countdown while the count is held. */
+  protected readonly heldAt = computed(() => {
+    const o = this.override();
+    if (!o?.hold) return undefined;
+    return o.holdOffsetSeconds === undefined ? '' : formatOffset(o.holdOffsetSeconds);
+  });
   /** Inexact NETs ("Month") get no ticking countdown, which would imply false precision. */
   protected readonly exactT0 = computed(() => {
+    if (this.override()?.t0) return true;
     const p = this.l()?.timePrecision?.toLowerCase();
     return !p || p === 'second' || p === 'minute';
   });
 
-  private readonly now = signal(Date.now());
-  protected readonly events = computed(() => {
+  private readonly timeline = computed(() => {
     const l = this.l();
-    return buildTimeline({
+    const override = this.override();
+    const events = buildTimeline({
       missionId: this.mission().id,
       t0: this.t0(),
       launchStatus: l?.status,
@@ -315,10 +370,15 @@ export class Live {
       updatedAt: this.meta()?.lastRefresh ?? new Date(this.now()).toISOString(),
       now: this.now(),
     });
+    return override ? applyOverride(events, override, this.now()) : { events };
   });
+  protected readonly events = computed(() => this.timeline().events);
+  protected readonly manual = computed(() => !!this.override());
   /** The next event still ahead of the clock, highlighted on the arc and in the list. */
   protected readonly currentEventId = computed(
-    () => this.events().find((e) => e.plannedAt && Date.parse(e.plannedAt) > this.now())?.id,
+    () =>
+      this.timeline().currentId ??
+      this.events().find((e) => e.plannedAt && Date.parse(e.plannedAt) > this.now())?.id,
   );
 
   // ── Community ──
@@ -347,16 +407,19 @@ export class Live {
   constructor() {
     const tick = setInterval(() => this.now.set(Date.now()), 1000);
     const refresh = setInterval(() => this.launch.reload(), REFRESH_MS);
+    const poll = setInterval(() => this.readPublished(), LIVE_POLL_MS);
     effect(() =>
       layoutOps.writeLayout({
         mode: this.layout(),
         order: this.order(),
+        arranged: this.arranged(),
         chatOpen: this.chatOpen(),
       }),
     );
-    inject(DestroyRef).onDestroy(() => {
+    this.destroyRef.onDestroy(() => {
       clearInterval(tick);
       clearInterval(refresh);
+      clearInterval(poll);
     });
   }
 
@@ -364,15 +427,13 @@ export class Live {
     this.router.navigate([], { queryParams: { mission: id }, queryParamsHandling: 'merge' });
   }
 
-  private configOnly(): DataResponse<Launch | null> {
-    return {
-      data: null,
-      meta: {
-        source: 'Mission configuration',
-        lastRefresh: new Date().toISOString(),
-        warnings: [],
-        isMock: false,
-      },
-    };
+  /** Picks up changes published while the page is open. Failures keep the current settings. */
+  private readPublished(): void {
+    if (document.hidden) return;
+    loadPublished(this.http)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((published) => {
+        if (published) this.config.set(published);
+      });
   }
 }

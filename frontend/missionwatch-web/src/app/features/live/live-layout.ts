@@ -5,12 +5,14 @@
 
 export type LayoutMode = 'focus' | 'grid';
 
-/** Grid area for each position; extra streams beyond these flow automatically. */
+/** Named areas are used with exactly three streams; other counts flow in position order. */
 const AREAS = ['main', 'side1', 'side2'];
 
 export interface SavedLayout {
   mode?: LayoutMode;
   order?: string[];
+  /** The viewer moved a tile. Otherwise the published order is followed. */
+  arranged?: boolean;
   chatOpen?: boolean;
 }
 
@@ -47,6 +49,15 @@ export function initialOrder(ids: string[], playable: Set<string>, saved?: strin
   return [...kept, ...rest];
 }
 
+/**
+ * Order of the cards in the page. Existing cards keep their place, because moving a card
+ * reloads its video; new ones are added at the end.
+ */
+export function stableOrder(ids: string[], previous: string[] = []): string[] {
+  const kept = previous.filter((id) => ids.includes(id));
+  return [...kept, ...ids.filter((id) => !kept.includes(id))];
+}
+
 /** Swaps the stream into position 0. */
 export function makeMain(order: string[], id: string): string[] {
   return swap(order, order.indexOf(id), 0);
@@ -59,7 +70,7 @@ export function move(order: string[], id: string, delta: -1 | 1): string[] {
 }
 
 export function areaOf(order: string[], id: string): string {
-  return AREAS[order.indexOf(id)] ?? 'auto';
+  return (order.length === AREAS.length && AREAS[order.indexOf(id)]) || 'auto';
 }
 
 function swap(order: string[], a: number, b: number): string[] {

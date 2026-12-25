@@ -7,7 +7,7 @@
   </a>
 
   <nav class="primary" aria-label="Primary">
-    @for (item of primaryNav; track item.path) {
+    @for (item of nav; track item.path) {
       <a
         [routerLink]="item.path"
         routerLinkActive="active"
@@ -23,6 +23,20 @@
   </nav>
 
   <div class="actions">
+    <a class="icon-btn" routerLink="/watchlist" routerLinkActive="active" aria-label="Watchlist">
+      <mw-icon name="star" [size]="18" />
+    </a>
+    <a
+      class="icon-btn"
+      routerLink="/notifications"
+      routerLinkActive="active"
+      [attr.aria-label]="unread() ? 'Notifications, ' + unread() + ' unread' : 'Notifications'"
+    >
+      <mw-icon name="bell" [size]="18" />
+      @if (unread()) {
+        <span class="count" aria-hidden="true">{{ unread() > 9 ? '9+' : unread() }}</span>
+      }
+    </a>
     <button
       type="button"
       class="icon-btn"
@@ -56,12 +70,11 @@
   [attr.inert]="menuOpen() ? null : ''"
 >
   <ul>
-    @for (item of menuNav; track item.path) {
+    @for (item of nav; track item.path) {
       <li>
         <a
           [routerLink]="item.path"
           routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: !!item.exact }"
           ariaCurrentWhenActive="page"
           [class.live]="item.live"
         >

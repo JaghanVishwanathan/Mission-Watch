@@ -3,16 +3,17 @@ import { RouterLink } from '@angular/router';
 import { Launch, UPCOMING_STATUSES } from '../../core/models';
 import { formatLaunchTime } from '../../core/util/launch-time';
 import { Countdown } from './countdown';
+import { FollowButton } from './follow-button';
 import { Icon } from './icon';
 import { StatusBadge } from './status-badge';
 
 /**
  * A launch as either an image tile ('grid') or a manifest line ('row').
- * The whole item is one link; the title is the accessible name.
+ * The whole item is one link (the title is its accessible name), with a follow button above it.
  */
 @Component({
   selector: 'mw-launch-card',
-  imports: [RouterLink, Countdown, Icon, StatusBadge],
+  imports: [RouterLink, Countdown, FollowButton, Icon, StatusBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class.row]': "layout() === 'row'" },
   template: `
@@ -41,6 +42,7 @@ import { StatusBadge } from './status-badge';
             <time class="when" [attr.datetime]="l.scheduledTime">{{ when() }}</time>
           }
         </div>
+        <mw-follow-button class="follow" [launch]="l" />
         <mw-icon class="chevron" name="arrow-right" [size]="18" />
       </article>
     } @else {
@@ -73,6 +75,7 @@ import { StatusBadge } from './status-badge';
             {{ l.site.name }}{{ l.site.countryCode ? ', ' + l.site.countryCode : '' }}
           </p>
         </div>
+        <mw-follow-button class="follow" [launch]="l" />
       </article>
     }
   `,
@@ -100,6 +103,21 @@ import { StatusBadge } from './status-badge';
     .stretched:focus-visible::after {
       outline: 2px solid var(--focus-ring);
       outline-offset: -2px;
+    }
+    /* Above the link that covers the whole item. */
+    .follow {
+      z-index: 1;
+    }
+    .tile .follow {
+      position: absolute;
+      top: var(--space-2);
+      right: var(--space-2);
+      border-radius: 50%;
+      color: #fff;
+      background: rgb(0 0 0 / 55%);
+    }
+    .line .follow {
+      position: relative;
     }
     .sub {
       color: var(--text-secondary);
@@ -164,11 +182,11 @@ import { StatusBadge } from './status-badge';
     .line {
       position: relative;
       display: grid;
-      grid-template-columns: 64px minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1fr) 24px;
+      grid-template-columns: 64px minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1fr) 44px 24px;
       gap: var(--space-5);
       align-items: center;
       padding: var(--space-5) var(--space-2);
-      border-bottom: 1px solid var(--border);
+      border-bottom: var(--row-border, 1px solid var(--border));
       transition: background var(--dur-fast) var(--ease);
     }
     .line:hover {
@@ -236,6 +254,14 @@ import { StatusBadge } from './status-badge';
       .site,
       .chevron {
         display: none;
+      }
+      .main {
+        padding-right: 44px;
+      }
+      .line .follow {
+        position: absolute;
+        top: var(--space-2);
+        right: 0;
       }
       .day {
         font-size: 1.6rem;

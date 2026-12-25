@@ -1,13 +1,24 @@
-import { Routes } from '@angular/router';
+import { Routes, UrlMatchResult, UrlSegment } from '@angular/router';
 import { provideEchartsCore } from 'ngx-echarts';
 import { Shell } from './layout/shell';
+import { ADMIN_PATH_HASH, adminHash } from './features/admin/admin-hash';
 import { PLANNED } from './features/placeholder/planned-features';
-import { liveConfigResolver } from './features/live/live-config';
+import { liveConfigResolver } from './features/live/live-source';
 
 const placeholder = () => import('./features/placeholder/placeholder').then((m) => m.Placeholder);
 
+/** Matches only the hidden admin address, compared by hash. */
+export function adminMatcher(url: UrlSegment[]): UrlMatchResult | null {
+  return url.length === 1 && adminHash(url[0].path) === ADMIN_PATH_HASH ? { consumed: url } : null;
+}
+
 /** Every feature is lazy-loaded so each page ships as its own chunk (NFR-01). */
 export const routes: Routes = [
+  {
+    matcher: adminMatcher,
+    title: 'Admin',
+    loadComponent: () => import('./features/admin/admin').then((m) => m.Admin),
+  },
   {
     path: '',
     component: Shell,
@@ -42,7 +53,7 @@ export const routes: Routes = [
       {
         path: 'live',
         title: 'Live Mission Control',
-        // Stream links come from public/config/live-missions.json, loaded before the page opens.
+        // Streams published from the admin dashboard, or public/config/live-missions.json.
         resolve: { liveConfig: liveConfigResolver },
         loadComponent: () => import('./features/live/live').then((m) => m.Live),
       },
@@ -61,14 +72,13 @@ export const routes: Routes = [
       {
         path: 'watchlist',
         title: 'Watchlist',
-        loadComponent: placeholder,
-        data: { feature: PLANNED.watchlist },
+        loadComponent: () => import('./features/watchlist/watchlist').then((m) => m.Watchlist),
       },
       {
         path: 'notifications',
         title: 'Notifications',
-        loadComponent: placeholder,
-        data: { feature: PLANNED.notifications },
+        loadComponent: () =>
+          import('./features/notifications/notifications').then((m) => m.Notifications),
       },
       {
         path: 'about/data-sources',

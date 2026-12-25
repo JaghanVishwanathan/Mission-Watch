@@ -1,5 +1,12 @@
 import { LaunchStatus, MissionMilestone } from '../../core/models';
-import { ConfiguredEvent, StreamState, TimelineEvent, TimelineEventStatus } from './live.models';
+import {
+  ConfiguredEvent,
+  LiveMissionConfig,
+  StreamState,
+  TimelineEvent,
+  TimelineEventStatus,
+  TimelineOverride,
+} from './live.models';
 
 const YT_ID = /^[\w-]{11}$/;
 
@@ -158,11 +165,67 @@ export function buildTimeline(input: TimelineInput): TimelineEvent[] {
     });
   }
 
-  return events.sort(
-    (a, b) =>
-      (a.plannedAt ? Date.parse(a.plannedAt) : Infinity) -
-      (b.plannedAt ? Date.parse(b.plannedAt) : Infinity),
+  return events.sort((a, b) =>
+    a.plannedAt && b.plannedAt
+      ? Date.parse(a.plannedAt) - Date.parse(b.plannedAt)
+      : a.plannedAt || b.plannedAt
+        ? Number(!a.plannedAt) - Number(!b.plannedAt)
+        : (a.offsetSeconds ?? 0) - (b.offsetSeconds ?? 0),
   );
+}
+
+/** A forgotten override ends by itself, so it cannot affect a later launch. */
+export const OVERRIDE_TTL_MS = 12 * 3_600_000;
+
+/** The mission's override while it applies: not expired, and set for the configured launch. */
+export function activeOverride(
+  mission: Pick<LiveMissionConfig, 'launch' | 'timeline'>,
+  now: number,
+): TimelineOverride | undefined {
+  const o = mission.timeline;
+  if (!o || now - Date.parse(o.setAt) >= OVERRIDE_TTL_MS) return undefined;
+  const pinned = mission.launch.ll2LaunchId;
+  return pinned && o.launchId && pinned !== o.launchId ? undefined : o;
+}
+
+/**
+ * Applies a manual correction: the chosen event is happening now, earlier ones are done and
+ * later ones are still ahead, whatever the launch data says. With a corrected T-0 the current
+ * event moves on by the clock; without one it stays until the next manual change.
+ */
+export function applyOverride(
+  events: TimelineEvent[],
+  override: TimelineOverride,
+  now: number,
+): { events: TimelineEvent[]; currentId?: string } {
+  let current = events.findIndex(
+    (e) =>
+      e.id === override.currentId && (!override.currentTitle || e.title === override.currentTitle),
+  );
+  if (current < 0 && override.currentTitle) {
+    current = events.findIndex((e) => e.title === override.currentTitle);
+  }
+  if (override.t0 && !override.hold) {
+    while (current + 1 < events.length) {
+      const next = events[current + 1].plannedAt;
+      if (!next || Date.parse(next) > now) break;
+      current++;
+    }
+  }
+  if (current < 0 && !override.hold) return { events };
+
+  const statusAt = (e: TimelineEvent, i: number): TimelineEventStatus => {
+    if (e.status === 'cancelled') return 'cancelled';
+    if (i < current) return 'completed';
+    if (i === current) return 'active';
+    if (override.hold) return 'delayed';
+    const status = timeStatus(e.plannedAt, now);
+    return status === 'unknown' ? 'planned' : status;
+  };
+  return {
+    events: events.map((e, i) => ({ ...e, status: statusAt(e, i) })),
+    currentId: events[current]?.id,
+  };
 }
 
 /** Status from time alone: past-due events are "unknown" until confirmed, not completed. */
@@ -176,6 +239,7 @@ function timeStatus(plannedAt: string | null, now: number): TimelineEventStatus 
 export const EVENT_STATUS_LABEL: Record<TimelineEventStatus, string> = {
   planned: 'Planned',
   imminent: 'Imminent',
+  active: 'Happening now',
   completed: 'Confirmed',
   delayed: 'Delayed',
   cancelled: 'Cancelled',

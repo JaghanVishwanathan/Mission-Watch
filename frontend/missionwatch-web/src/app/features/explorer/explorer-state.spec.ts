@@ -11,7 +11,7 @@ describe('explorer state', () => {
     const filters = {
       ...DEFAULT_FILTERS,
       text: 'starlink',
-      when: 'upcoming' as const,
+      when: 'all' as const,
       statuses: ['go' as const, 'hold' as const],
       providerId: 'spacex',
       from: '2026-01-01',
@@ -28,6 +28,12 @@ describe('explorer state', () => {
     expect(Object.values(filtersToParams(DEFAULT_FILTERS)).every((v) => v === null)).toBe(true);
   });
 
+  it('opens on upcoming launches and keeps "All" in the URL', () => {
+    expect(filtersFromParams({}).when).toBe('upcoming');
+    expect(filtersToParams({ ...DEFAULT_FILTERS, when: 'all' })['when']).toBe('all');
+    expect(filtersFromParams({ when: 'all' }).when).toBe('all');
+  });
+
   it('drops invalid params', () => {
     const f = filtersFromParams({
       when: 'yesterday',
@@ -36,7 +42,7 @@ describe('explorer state', () => {
       sort: 'random',
       view: 'map',
     });
-    expect(f.when).toBe('all');
+    expect(f.when).toBe('upcoming');
     expect(f.statuses).toEqual(['go']);
     expect(f.from).toBe('');
     expect(f.sort).toBe('time');
@@ -50,7 +56,7 @@ describe('explorer state', () => {
       'partial-failure',
       'failure',
     ]);
-    expect(toLaunchQuery(DEFAULT_FILTERS).statuses).toBeUndefined();
+    expect(toLaunchQuery({ ...DEFAULT_FILTERS, when: 'all' }).statuses).toBeUndefined();
   });
 
   it('ignores chosen statuses that conflict with the timeframe', () => {

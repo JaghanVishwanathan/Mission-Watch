@@ -106,7 +106,23 @@
   gap: var(--space-2);
 }
 
+.count {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: #c62828;
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
 .icon-btn {
+  position: relative;
   display: grid;
   place-items: center;
   width: 44px;
@@ -117,7 +133,8 @@
   cursor: pointer;
   opacity: 0.85;
 
-  &:hover {
+  &:hover,
+  &.active {
     opacity: 1;
   }
 }
@@ -240,6 +257,26 @@ main {
 @media (max-width: 900px) {
   .primary {
     display: none;
+  }
+}
+
+// Four buttons share the bar with the name on phones.
+@media (max-width: 520px) {
+  .topbar {
+    gap: var(--space-2);
+  }
+
+  .actions {
+    gap: 0;
+  }
+
+  .icon-btn {
+    width: 40px;
+  }
+
+  .wordmark {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
   }
 }
 

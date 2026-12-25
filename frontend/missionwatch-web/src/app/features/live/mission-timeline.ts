@@ -8,6 +8,7 @@ import { EVENT_STATUS_LABEL } from './live-util';
 const STATUS_ICON: Record<TimelineEventStatus, string> = {
   planned: 'clock',
   imminent: 'spark',
+  active: 'spark',
   completed: 'check-circle',
   delayed: 'pause',
   cancelled: 'x-circle',
@@ -55,7 +56,7 @@ const STATUS_ICON: Record<TimelineEventStatus, string> = {
             </div>
             <span class="status">
               <mw-icon [name]="icon[e.status]" [size]="13" />
-              {{ label[e.status] }}
+              {{ manual() && e.status === 'completed' ? 'Done' : label[e.status] }}
             </span>
           </li>
         }
@@ -145,6 +146,7 @@ const STATUS_ICON: Record<TimelineEventStatus, string> = {
     .ev--completed .status {
       color: var(--status-good);
     }
+    .ev--active .status,
     .ev--imminent .status {
       color: var(--signal);
     }
@@ -177,6 +179,8 @@ export class MissionTimeline {
   readonly events = input.required<TimelineEvent[]>();
   /** Next event ahead of the clock. */
   readonly currentId = input<string>();
+  /** The steps were set by hand, so earlier ones read "Done" rather than "Confirmed". */
+  readonly manual = input(false);
   protected readonly formatOffset = formatOffset;
   protected readonly label = EVENT_STATUS_LABEL;
   protected readonly icon = STATUS_ICON;

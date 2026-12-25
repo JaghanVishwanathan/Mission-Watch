@@ -72,10 +72,26 @@
           "type": "array",
           "items": { "$ref": "#/$defs/event" }
         },
+        "timeline": { "$ref": "#/$defs/timelineOverride" },
         "xDiscussionUrl": {
           "description": "Post whose replies form the X discussion. Defaults to the X stream's post.",
           "type": "string"
         }
+      }
+    },
+    "timelineOverride": {
+      "description": "Manual timeline correction, written by the admin dashboard.",
+      "type": "object",
+      "required": ["setAt"],
+      "additionalProperties": false,
+      "properties": {
+        "setAt": { "$ref": "#/$defs/isoTime" },
+        "launchId": { "type": "string" },
+        "currentId": { "type": "string" },
+        "currentTitle": { "type": "string" },
+        "t0": { "$ref": "#/$defs/isoTime" },
+        "hold": { "type": "boolean" },
+        "holdOffsetSeconds": { "type": "number" }
       }
     },
     "youtubeStream": {

@@ -50,6 +50,14 @@
               <mw-status-badge [status]="l.status" />
               <mw-freshness [meta]="meta()!" [showWarnings]="false" />
             </div>
+            <div class="hero-actions">
+              <mw-follow-button [launch]="l" [labelled]="true" />
+              @if (isUpcoming() && canAddToCalendar(l)) {
+                <button type="button" class="btn" (click)="downloadCalendar(l)">
+                  <mw-icon name="calendar" [size]="16" /> Add to calendar
+                </button>
+              }
+            </div>
           </div>
           <div class="hero-time">
             @if (isUpcoming()) {

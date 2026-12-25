@@ -20,10 +20,10 @@
 | GET | `/api/launches/{id}/risk` | Validated prediction, if available | — | Phase 6 |
 | GET | `/api/models/current` | Active model metadata | — | Phase 6 |
 | GET | `/api/models/evaluation` | Model evaluation | — | Phase 6 |
-| GET | `/api/users/me/watchlist` | User watchlist | ✔ | Phase 7 |
-| POST | `/api/users/me/watchlist` | Add to watchlist | ✔ | Phase 7 |
-| DELETE | `/api/users/me/watchlist/{id}` | Remove from watchlist | ✔ | Phase 7 |
-| GET | `/api/users/me/notifications` | Notifications | ✔ | Phase 7 |
+| GET | `/api/users/me/watchlist` | User watchlist | ✔ | With accounts (in the browser until then) |
+| POST | `/api/users/me/watchlist` | Add to watchlist | ✔ | With accounts (in the browser until then) |
+| DELETE | `/api/users/me/watchlist/{id}` | Remove from watchlist | ✔ | With accounts (in the browser until then) |
+| GET | `/api/users/me/notifications` | Notifications | ✔ | With accounts (in the browser until then) |
 
 ## Response envelope
 

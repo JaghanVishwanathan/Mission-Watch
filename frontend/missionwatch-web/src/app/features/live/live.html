@@ -38,7 +38,9 @@
 
     <div class="t0" [attr.aria-busy]="launch.isLoading() && !l()">
       @if (t0(); as target) {
-        @if (exactT0()) {
+        @if (heldAt() !== undefined) {
+          <p class="clock mono held">Hold {{ heldAt() }}</p>
+        } @else if (exactT0()) {
           <mw-countdown class="clock" [target]="target" />
         }
         <p class="t0-when">
@@ -46,6 +48,9 @@
           <time [attr.datetime]="target">{{ target | date: 'EEE d MMM y, HH:mm:ss zzzz' }}</time>
           @if (!exactT0()) {
             <span>(time not yet exact)</span>
+          }
+          @if (override()?.t0) {
+            &ngsp;<span>(corrected by MissionWatch)</span>
           }
           @if (t0FromFallback()) {
             <span class="warn">(configured fallback; live data unavailable)</span>
@@ -77,7 +82,7 @@
   }
 
   <!-- Broadcasts -->
-  <!-- Problems in public/config/live-missions.json; valid parts are still used -->
+  <!-- Problems in the live settings; valid parts are still used -->
   @if (configProblems().length) {
     <div class="warn-box config-problems" role="status">
       <p>Some stream settings could not be used:</p>
@@ -150,12 +155,17 @@
       Focus: one main tile and two side tiles; Grid: 2×2 with the community panel.
       Cards keep their DOM order (moving an iframe reloads it); grid areas place them.
     -->
-    <div [class]="'streams streams--' + layout()">
-      @for (s of streams(); track mission().id + s.id) {
+    <div
+      [class]="'streams streams--' + layout() + (streams().length === 3 ? '' : ' streams--flow')"
+      [attr.data-count]="streams().length"
+    >
+      @for (s of cards(); track mission().id + mediaKey(s)) {
         @let status = statuses()[s.id];
         @let pos = positionOf(s.id);
         <mw-stream-card
+          [class.main]="pos === 0"
           [style.grid-area]="areaOf(s.id)"
+          [style.order]="pos"
           [streamId]="s.id"
           [broadcaster]="s.broadcaster"
           [platform]="s.platform"
@@ -163,7 +173,7 @@
           [externalUrl]="s.externalUrl"
           [externalLabel]="s.externalLabel"
           [fixedRatio]="s.kind === 'youtube' || !!s.broadcastId"
-          [fill]="layout() === 'focus' && pos === 0"
+          [fill]="layout() === 'focus' && pos === 0 && streams().length === 3"
         >
           @if (streams().length > 1) {
             <div cardActions class="pos-actions">
@@ -270,10 +280,15 @@
       </p>
     }
     <p class="fine">
-      Times are shown in your local timezone. Events are confirmed only by launch data, never by
-      what a stream shows.
+      Times are shown in your local timezone.
+      @if (manual()) {
+        The current step is set by MissionWatch while following the broadcast, because the launch
+        data was behind or wrong.
+      } @else {
+        Events are confirmed only by launch data, never by what a stream shows.
+      }
     </p>
-    <mw-mission-timeline [events]="events()" [currentId]="currentEventId()" />
+    <mw-mission-timeline [events]="events()" [currentId]="currentEventId()" [manual]="manual()" />
   </section>
 
   <!-- Focus layout: community as a floating, minimisable popup -->

@@ -2,7 +2,7 @@
 
 **Space mission intelligence platform.** Explore upcoming and historical rocket launches, follow how launch schedules change over time and investigate evidence-based launch analytics.
 
-> **Status: Phase 5 (schedule history).** Launches come live from [Launch Library 2](https://thespacedevs.com/llapi), mission imagery from the [NASA Image and Video Library](https://images.nasa.gov), and historical statistics from Jonathan McDowell's [GCAT](https://planet4589.org/space/gcat) (CC BY 4.0). The Spring Boot API stores launches and their schedule history in MySQL. A free GitHub Actions job records schedule changes for the public site. The public site reads LL2 directly until the API is hosted in Phase 8.
+> **Status: Phase 5 done, Phase 7 in part (watchlist and notifications).** Launches come live from [Launch Library 2](https://thespacedevs.com/llapi), mission imagery from the [NASA Image and Video Library](https://images.nasa.gov), and historical statistics from Jonathan McDowell's [GCAT](https://planet4589.org/space/gcat) (CC BY 4.0). The Spring Boot API stores launches and their schedule history in MySQL. A free GitHub Actions job records schedule changes for the public site, which also drive notifications for the launches you follow in your browser. The public site reads LL2 directly until the API is hosted in Phase 8.
 
 ## Highlights
 
@@ -63,13 +63,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for conventions, checks and the branch wo
 
 ## Updating Live Mission Control for a launch
 
-Every stream link is in one JSON file: [`frontend/missionwatch-web/public/config/live-missions.json`](frontend/missionwatch-web/public/config/live-missions.json). Before a launch:
+Streams, the mission and timeline corrections are edited in an admin dashboard, which saves to the `live-data` branch through GitHub's API. Nothing is redeployed, and visitors see a change within about 3 minutes. Until something is published, the page uses [`live-missions.json`](frontend/missionwatch-web/public/config/live-missions.json).
 
-1. For each YouTube broadcaster, paste the livestream URL or video ID into `video`.
-2. Paste the SpaceX broadcast (`https://x.com/i/broadcasts/…`) into `broadcastUrl`.
-3. Optionally set `launch.ll2LaunchId` to pin a launch. Otherwise the page follows the next SpaceX launch.
-
-Push to `main` and the Pages workflow redeploys. Full guide: [docs/live-streams.md](docs/live-streams.md).
+Setup, launch-day steps and security notes: [docs/live-streams.md](docs/live-streams.md).
 
 ## Documentation
 
@@ -77,7 +73,7 @@ Push to `main` and the Pages workflow redeploys. Full guide: [docs/live-streams.
 - [Live Mission Control SRS](docs/live-mission-control-srs.md)
 - [Architecture and roadmap](docs/architecture.md)
 - [API](docs/api.md)
-- [Updating stream links](docs/live-streams.md)
+- [Running Live Mission Control (admin guide)](docs/live-streams.md)
 - [Backend module](backend/missionwatch-api/README.md)
 
 ## Roadmap
@@ -90,7 +86,7 @@ Push to `main` and the Pages workflow redeploys. Full guide: [docs/live-streams.
 | 4 | Spring Boot backend, MySQL | ✅ (hosting in Phase 8) |
 | 5 | Schedule-change history, collected by GitHub Actions | ✅ (Python analysis moved to Phase 6) |
 | 6 | Data science and ML (gated on data sufficiency) | ⏳ |
-| 7 | Launch Intelligence, watchlists, notifications | ⏳ |
+| 7 | Launch Intelligence, watchlists, notifications | 🔶 Watchlist and notifications done, in the browser |
 | 8 | Deployment and portfolio polish | ⏳ |
 
 ## Disclaimer

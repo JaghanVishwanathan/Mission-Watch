@@ -11,8 +11,8 @@
 | Route | `/live` |
 | Hosting | GitHub Pages |
 
-> **Per-launch configuration:** all stream and embed links live in
-> `frontend/missionwatch-web/public/config/live-missions.json` (guide: [live-streams.md](live-streams.md)).
+> **Per-launch configuration:** streams, the mission and timeline corrections are published from the
+> admin dashboard (guide: [live-streams.md](live-streams.md)).
 
 ## 1. Introduction
 

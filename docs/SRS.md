@@ -426,6 +426,8 @@ The notification system shall support relevant events such as:
 
 The initial implementation may support in-application notifications, with email notifications introduced later.
 
+> **Implementation note:** the watchlist and in-app notifications work without accounts and are stored in the visitor's browser. Sign-in, sync between devices and email need the hosted backend. See [architecture.md](architecture.md#watchlist-and-notifications-without-accounts).
+
 Notifications shall be deduplicated and shall include source information when available.
 
 ### FR-10: Launch Intelligence Analytics

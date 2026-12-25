@@ -1,4 +1,4 @@
-import { areaOf, initialOrder, makeMain, move } from './live-layout';
+import { areaOf, initialOrder, makeMain, move, stableOrder } from './live-layout';
 
 describe('live layout', () => {
   const ids = ['ea', 'nsf', 'spacex'];
@@ -30,5 +30,11 @@ describe('live layout', () => {
   it('maps positions to grid areas', () => {
     expect(ids.map((id) => areaOf(ids, id))).toEqual(['main', 'side1', 'side2']);
     expect(areaOf([...ids, 'extra'], 'extra')).toBe('auto');
+    expect(areaOf([...ids, 'extra'], 'ea')).toBe('auto');
+    expect(areaOf(['ea'], 'ea')).toBe('auto');
+  });
+
+  it('keeps existing cards in place when the published list changes', () => {
+    expect(stableOrder(['new', 'spacex', 'ea'], ids)).toEqual(['ea', 'spacex', 'new']);
   });
 });
