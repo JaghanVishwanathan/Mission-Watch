@@ -2,32 +2,26 @@
   "missions": [
     {
       "id": "next-spacex",
+      "vehicle": "Falcon 9 Block 5",
       "launch": {
         "ll2LaunchId": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
         "nextFromProvider": "SpaceX"
       },
       "streams": [
         {
-          "platform": "youtube",
-          "id": "spaceflight-now",
-          "broadcaster": "Spaceflight Now",
-          "video": "",
-          "channelUrl": "https://www.youtube.com/@SpaceflightNowVideo/live"
-        },
-        {
-          "platform": "youtube",
-          "id": "nasaspaceflight",
-          "broadcaster": "NASASpaceflight",
-          "video": "",
-          "channelUrl": "https://www.youtube.com/@NASASpaceflight/live"
-        },
-        {
           "platform": "x",
           "id": "spacex",
           "broadcaster": "SpaceX",
           "postUrl": "",
-          "broadcastUrl": "",
+          "broadcastUrl": "<blockquote class=\"twitter-broadcast\" data-broadcast-id=\"2LPEklXbaRzaPX\"><a href=\"https://x.com/i/broadcasts/2LPEklXbaRzaPX\">Broadcast</a></blockquote> <script async src=\"https://platform.x.com/widgets.js\" charset=\"utf-8\"></script>",
           "profileUrl": "https://x.com/SpaceX"
+        },
+        {
+          "platform": "youtube",
+          "id": "spaceflight-now",
+          "broadcaster": "NASASpaceflight",
+          "video": "",
+          "channelUrl": "https://www.youtube.com/@NASASpaceflight/live"
         }
       ],
       "events": []
