@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "d88a9bd5-76c4-4c55-b2eb-8cd3e071b02c",
+  "name": "Falcon 9 Block 5 | JPSS 4 (Joint Polar Satellite System spacecraft No. 4)",
+  "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Vandenberg SFB, CA, USA",
+    "missionType": "Earth Science",
+    "orbit": "SSO"
+  },
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-26T20:25:53Z",
+      "scheduledTime": "2027-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Month",
+      "sourceUpdatedAt": "2024-07-23T07:00:38Z"
+    }
+  ]
+}

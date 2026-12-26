@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "c5ebc8b1-ae7f-4e8d-8619-99bbe0d8025a",
+  "name": "New Glenn | Blue Moon Pathfinder Mission 2 & VIPER",
+  "provider": "Blue Origin",
+  "details": {
+    "vehicle": "New Glenn",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Robotic Exploration",
+    "orbit": "LEO"
+  },
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-26T20:25:53Z",
+      "scheduledTime": "2027-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Quarter 4",
+      "sourceUpdatedAt": "2025-12-17T22:04:02Z"
+    }
+  ]
+}

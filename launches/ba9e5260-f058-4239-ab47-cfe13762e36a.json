@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "ba9e5260-f058-4239-ab47-cfe13762e36a",
+  "name": "H3 | Mid-Inclination Rideshare",
+  "provider": "Mitsubishi Heavy Industries",
+  "details": {
+    "vehicle": "H3",
+    "site": "Tanegashima Space Center, Japan",
+    "missionType": "Dedicated Rideshare",
+    "orbit": "LEO"
+  },
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-26T20:25:53Z",
+      "scheduledTime": "2027-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Quarter 4",
+      "sourceUpdatedAt": "2026-12-02T23:24:00Z"
+    }
+  ]
+}

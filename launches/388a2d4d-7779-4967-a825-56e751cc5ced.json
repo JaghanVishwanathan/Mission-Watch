@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "388a2d4d-7779-4967-a825-56e751cc5ced",
+  "name": "Falcon 9 Block 5 | MUSE (Multi-slit Solar Explorer)",
+  "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Vandenberg SFB, CA, USA",
+    "missionType": "Heliophysics",
+    "orbit": "SSO"
+  },
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-26T20:25:53Z",
+      "scheduledTime": "2027-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Quarter 4",
+      "sourceUpdatedAt": "2026-12-16T19:32:17Z"
+    }
+  ]
+}
