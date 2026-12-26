@@ -20,6 +20,16 @@
       },
       "precision": "Month",
       "sourceUpdatedAt": "2026-12-07T06:01:51Z"
+    },
+    {
+      "observedAt": "2026-12-26T16:38:06Z",
+      "scheduledTime": "2027-02-28T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Month",
+      "sourceUpdatedAt": "2026-12-26T11:41:59Z"
     }
   ]
 }

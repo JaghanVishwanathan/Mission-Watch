@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
-  "name": "Long March 4B | Unknown Payload",
+  "name": "Long March 4B | Yaogan 56-04 to 09",
   "provider": "China Aerospace Science and Technology Corporation",
   "details": {
     "vehicle": "Long March 4B",
     "site": "Jiuquan Satellite Launch Center, People's Republic of China",
-    "missionType": "Unknown",
-    "orbit": "N/A"
+    "missionType": "Government/Top Secret",
+    "orbit": "LEO"
   },
   "source": "Launch Library 2 (The Space Devs)",
   "observations": [
@@ -20,6 +20,16 @@
       },
       "precision": "Hour",
       "sourceUpdatedAt": "2026-12-19T10:26:05Z"
+    },
+    {
+      "observedAt": "2026-12-26T16:38:06Z",
+      "scheduledTime": "2026-12-26T11:40:00Z",
+      "status": {
+        "id": 3,
+        "abbrev": "Success"
+      },
+      "precision": "Minute",
+      "sourceUpdatedAt": "2026-12-26T12:31:36Z"
     }
   ]
 }
