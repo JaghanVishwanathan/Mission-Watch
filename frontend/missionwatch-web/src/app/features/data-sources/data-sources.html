@@ -55,42 +55,15 @@
 
   <section class="section" aria-labelledby="providers-title">
     <h2 id="providers-title" class="section-title">External providers</h2>
-    <div class="table-wrap panel">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th scope="col">Source</th>
-            <th scope="col">Used for</th>
-            <th scope="col">Refresh</th>
-            <th scope="col">Status</th>
-            <th scope="col">Licence and attribution</th>
-            <th scope="col">Known limitations</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (s of sources; track s.name) {
-            <tr>
-              <td>
-                <a [href]="s.url" target="_blank" rel="noopener noreferrer">
-                  {{ s.name }} <span class="visually-hidden">(opens in a new tab)</span>
-                </a>
-              </td>
-              <td>{{ s.use }}</td>
-              <td>{{ s.refresh }}</td>
-              <td>
-                <span
-                  class="tag"
-                  [class.tag--live]="s.status === 'Live' || s.status === 'Snapshot'"
-                  >{{ s.status }}</span
-                >
-              </td>
-              <td>{{ s.license }}</td>
-              <td>{{ s.limitations }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+    <ul class="panel providers">
+      @for (p of providers; track p.name) {
+        <li>
+          <a [href]="p.url" target="_blank" rel="noopener noreferrer">
+            {{ p.name }} <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </li>
+      }
+    </ul>
   </section>
 
   <section class="section" aria-labelledby="mapping-title">
