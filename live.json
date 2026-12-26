@@ -3,6 +3,7 @@
     {
       "id": "next-spacex",
       "launch": {
+        "ll2LaunchId": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
         "nextFromProvider": "SpaceX"
       },
       "streams": [
@@ -10,14 +11,14 @@
           "platform": "youtube",
           "id": "spaceflight-now",
           "broadcaster": "Spaceflight Now",
-          "video": "https://www.youtube.com/embed/qYXjwonSquQ",
+          "video": "",
           "channelUrl": "https://www.youtube.com/@SpaceflightNowVideo/live"
         },
         {
           "platform": "youtube",
           "id": "nasaspaceflight",
           "broadcaster": "NASASpaceflight",
-          "video": "https://www.youtube.com/embed/_gdbS1AAkq0",
+          "video": "",
           "channelUrl": "https://www.youtube.com/@NASASpaceflight/live"
         },
         {
@@ -25,7 +26,7 @@
           "id": "spacex",
           "broadcaster": "SpaceX",
           "postUrl": "",
-          "broadcastUrl": "https://x.com/i/broadcasts/1aJbdEzoAvYKX",
+          "broadcastUrl": "",
           "profileUrl": "https://x.com/SpaceX"
         }
       ],
