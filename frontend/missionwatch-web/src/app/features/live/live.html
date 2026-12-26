@@ -160,7 +160,7 @@
       [attr.data-count]="streams().length"
     >
       @for (s of cards(); track mission().id + mediaKey(s)) {
-        @let status = statuses()[s.id];
+        @let status = shownStatuses()[s.id];
         @let pos = positionOf(s.id);
         <mw-stream-card
           [class.main]="pos === 0"

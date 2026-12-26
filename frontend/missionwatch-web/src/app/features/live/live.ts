@@ -32,6 +32,7 @@ import {
   buildTimeline,
   Coverage,
   coverageOf,
+  xBroadcastStatus,
   parseXBroadcastId,
   parseXPostId,
   parseYoutubeId,
@@ -73,7 +74,7 @@ const mediaKey = (v: StreamView) => [v.id, v.videoId, v.broadcastId, v.postId].j
 const COVERAGE_LABEL: Record<Coverage, string> = {
   live: 'Coverage live',
   scheduled: 'Coverage scheduled',
-  unverified: 'Coverage status unverified',
+  unverified: 'Coverage available',
   none: 'No coverage available',
 };
 
@@ -227,8 +228,21 @@ export class Live {
       );
     },
   });
+  /** What the players report, plus what the launch time says about X broadcasts. */
+  protected readonly shownStatuses = computed(
+    () => {
+      const reported = this.statuses();
+      return Object.fromEntries(
+        this.streams().map((v) => [
+          v.id,
+          v.broadcastId ? xBroadcastStatus(reported[v.id], this.t0(), this.now()) : reported[v.id],
+        ]),
+      );
+    },
+    { equal: sameJson },
+  );
   protected readonly coverage = computed(() =>
-    coverageOf(this.streams().map((v) => this.statuses()[v.id]?.state ?? 'UNKNOWN')),
+    coverageOf(this.streams().map((v) => this.shownStatuses()[v.id]?.state ?? 'UNKNOWN')),
   );
   protected readonly coverageLabel = computed(() => COVERAGE_LABEL[this.coverage()]);
 
@@ -389,7 +403,7 @@ export class Live {
         id: v.id,
         broadcaster: v.broadcaster,
         videoId: v.videoId,
-        state: this.statuses()[v.id]?.state ?? 'UNKNOWN',
+        state: this.shownStatuses()[v.id]?.state ?? 'UNKNOWN',
         watchUrl: v.externalUrl ?? 'https://www.youtube.com',
       })),
   );

@@ -3,6 +3,7 @@ import {
   ConfiguredEvent,
   LiveMissionConfig,
   StreamState,
+  StreamStatus,
   TimelineEvent,
   TimelineEventStatus,
   TimelineOverride,
@@ -248,6 +249,24 @@ export const EVENT_STATUS_LABEL: Record<TimelineEventStatus, string> = {
 
 export type Coverage = 'live' | 'scheduled' | 'unverified' | 'none';
 
+/** Launch broadcasts on X start within the last hour before liftoff. */
+export const X_BROADCAST_LEAD_MS = 60 * 60_000;
+
+/**
+ * X never tells embeds whether a broadcast is live. Well before liftoff it cannot have started,
+ * so it is shown as scheduled. Closer to liftoff the state stays UNKNOWN and is never LIVE.
+ */
+export function xBroadcastStatus(
+  status: StreamStatus,
+  t0: string | undefined,
+  now: number,
+): StreamStatus {
+  if (status.state !== 'UNKNOWN' || !t0 || !(Date.parse(t0) - now > X_BROADCAST_LEAD_MS)) {
+    return status;
+  }
+  return { state: 'SCHEDULED', detail: 'Launch broadcasts usually start in the last hour.' };
+}
+
 /** Overall coverage for the header, from the individual stream states. */
 export function coverageOf(states: StreamState[]): Coverage {
   if (states.includes('LIVE')) return 'live';
@@ -262,5 +281,5 @@ export const STREAM_STATE_LABEL: Record<StreamState, string> = {
   SCHEDULED: 'Scheduled',
   OFFLINE: 'Offline',
   UNAVAILABLE: 'Unavailable',
-  UNKNOWN: 'Status unverified',
+  UNKNOWN: 'Stream available',
 };
