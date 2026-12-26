@@ -19,9 +19,9 @@
         {
           "platform": "youtube",
           "id": "spaceflight-now",
-          "broadcaster": "NASASpaceflight",
-          "video": "",
-          "channelUrl": "https://www.youtube.com/@NASASpaceflight/live"
+          "broadcaster": "Spaceflight Now",
+          "video": "https://www.youtube.com/watch?v=YQo5e6UHRyY",
+          "channelUrl": "https://www.youtube.com/@SpaceflightNowVideo/live"
         }
       ],
       "events": []
