@@ -50,6 +50,16 @@
       },
       "precision": "Second",
       "sourceUpdatedAt": "2026-12-26T20:24:33Z"
+    },
+    {
+      "observedAt": "2026-12-26T23:59:05Z",
+      "scheduledTime": "2026-12-26T22:28:02Z",
+      "status": {
+        "id": 3,
+        "abbrev": "Success"
+      },
+      "precision": "Second",
+      "sourceUpdatedAt": "2026-12-26T23:58:59Z"
     }
   ]
 }
