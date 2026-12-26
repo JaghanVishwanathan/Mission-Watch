@@ -22,6 +22,7 @@ npm run admin:path -- <new-secret-path>
 1. **Streams:** choose how many (1 to 6). For each, pick YouTube or X, the channel name and paste the link. Known channel names fill in their page. The first stream is the main video.
    - YouTube: any video or live link, the video ID, or the embed code.
    - X: the broadcast link `https://x.com/i/broadcasts/…`. A post link is optional.
+   - X does not tell other sites whether a broadcast is live. The panel shows "Scheduled" until an hour before liftoff, then "Stream available". YouTube streams show "Live" when YouTube confirms it.
    - Leave a link empty if it is not announced yet. The panel then links to the channel.
 2. **Mission** (optional): follow the next launch of a provider, or pick a specific launch.
 3. Press **Publish**. "Discard changes" returns to what is published.

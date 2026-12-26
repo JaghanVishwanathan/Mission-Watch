@@ -5,6 +5,7 @@ import {
   parseXPostId,
   parseYoutubeId,
   safeHttpsUrl,
+  xBroadcastStatus,
 } from './live-util';
 
 describe('parseYoutubeId', () => {
@@ -139,6 +140,24 @@ describe('buildTimeline', () => {
     const [liftoff] = buildTimeline({ ...base, t0: undefined, now: 0 });
     expect(liftoff.plannedAt).toBeNull();
     expect(liftoff.status).toBe('unknown');
+  });
+});
+
+describe('xBroadcastStatus', () => {
+  const t0 = '2026-12-26T20:00:00Z';
+  const at = (time: string) => Date.parse(`2026-12-26T${time}:00Z`);
+  const unknown = { state: 'UNKNOWN' } as const;
+
+  it('is scheduled until an hour before liftoff, then unknown but never live', () => {
+    expect(xBroadcastStatus(unknown, t0, at('13:00')).state).toBe('SCHEDULED');
+    expect(xBroadcastStatus(unknown, t0, at('19:00'))).toBe(unknown);
+    expect(xBroadcastStatus(unknown, t0, at('20:30'))).toBe(unknown);
+  });
+
+  it('keeps other states, and claims nothing without a launch time', () => {
+    const missing = { state: 'UNAVAILABLE' } as const;
+    expect(xBroadcastStatus(missing, t0, at('13:00'))).toBe(missing);
+    expect(xBroadcastStatus(unknown, undefined, at('13:00'))).toBe(unknown);
   });
 });
 
