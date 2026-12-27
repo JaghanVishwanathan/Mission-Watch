@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
-  "name": "Electron | BlackSky Gen-3 7",
+  "name": "Electron | The Fast And The Curious (BlackSky Gen-3 7)",
   "provider": "Rocket Lab",
   "details": {
     "vehicle": "Electron",
@@ -30,6 +30,16 @@
       },
       "precision": "Hour",
       "sourceUpdatedAt": "2026-12-27T11:33:36Z"
+    },
+    {
+      "observedAt": "2026-12-27T17:59:37Z",
+      "scheduledTime": "2026-12-27T13:56:00Z",
+      "status": {
+        "id": 3,
+        "abbrev": "Success"
+      },
+      "precision": "Minute",
+      "sourceUpdatedAt": "2026-12-27T15:29:28Z"
     }
   ]
 }
