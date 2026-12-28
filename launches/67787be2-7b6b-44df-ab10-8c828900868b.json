@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "67787be2-7b6b-44df-ab10-8c828900868b",
+  "name": "Falcon 9 Block 5 | GEO-KOMPSAT-3",
+  "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Communications",
+    "orbit": "GTO"
+  },
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-28T02:05:06Z",
+      "scheduledTime": "2027-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Year Half 2",
+      "sourceUpdatedAt": "2024-08-20T08:07:23Z"
+    }
+  ]
+}

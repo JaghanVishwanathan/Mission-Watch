@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "01642f58-d8a9-4322-87b9-f051591ee165",
+  "name": "Falcon 9 Block 5 | Nova-C IM-4 & 2 Lunar Data Relay Satellites",
+  "provider": "SpaceX",
+  "details": {
+    "vehicle": "Falcon 9",
+    "site": "Cape Canaveral SFS, FL, USA",
+    "missionType": "Lunar Exploration",
+    "orbit": "LO"
+  },
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-28T02:05:06Z",
+      "scheduledTime": "2027-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Year Half 2",
+      "sourceUpdatedAt": "2025-08-07T12:00:33Z"
+    }
+  ]
+}
