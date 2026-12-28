@@ -2,7 +2,6 @@
   "missions": [
     {
       "id": "next-spacex",
-      "vehicle": "Falcon 9 Block 5",
       "launch": {
         "ll2LaunchId": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
         "nextFromProvider": "SpaceX"
