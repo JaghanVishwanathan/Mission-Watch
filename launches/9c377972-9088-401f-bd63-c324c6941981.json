@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "9c377972-9088-401f-bd63-c324c6941981",
+  "name": "PSLV | TRISHNA",
+  "provider": "Indian Space Research Organization",
+  "details": {
+    "vehicle": "PSLV",
+    "site": "Satish Dhawan Space Centre, India",
+    "missionType": "Earth Science",
+    "orbit": "SSO"
+  },
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2026-12-29T03:37:32Z",
+      "scheduledTime": "2027-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Month",
+      "sourceUpdatedAt": "2026-12-29T03:05:32Z"
+    }
+  ]
+}
