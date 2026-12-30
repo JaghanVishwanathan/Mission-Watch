@@ -7,13 +7,13 @@ Observed launch schedules, one file per launch in `launches/` and all of them to
 | | |
 |---|---|
 | Launches tracked | 117 |
-| Observations | 133 |
-| Launches with at least one change | 10 |
-| Scheduled time changes | 13 |
-| Status changes | 7 |
-| Date precision changes | 8 |
+| Observations | 134 |
+| Launches with at least one change | 11 |
+| Scheduled time changes | 14 |
+| Status changes | 8 |
+| Date precision changes | 9 |
 | First observation | 2026-12-24T19:34:55Z |
-| Latest change recorded | 2026-12-30T00:27:27Z |
+| Latest change recorded | 2026-12-30T07:11:00Z |
 | Invalid records skipped in the latest changed run | 0 |
 
 - An observation is added only when the time, status or date precision differs from the last one.
