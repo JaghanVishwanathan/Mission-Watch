@@ -30,6 +30,16 @@
       },
       "precision": "Second",
       "sourceUpdatedAt": "2026-12-29T16:54:25Z"
+    },
+    {
+      "observedAt": "2026-12-30T00:27:27Z",
+      "scheduledTime": "2027-01-04T00:11:00Z",
+      "status": {
+        "id": 1,
+        "abbrev": "Go"
+      },
+      "precision": "Minute",
+      "sourceUpdatedAt": "2026-12-30T00:22:36Z"
     }
   ]
 }
