@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "ca680864-788f-4096-93e2-c09f1b2193c9",
+  "name": "LVM-3 | Gaganyaan G2",
+  "provider": "Indian Space Research Organization",
+  "details": {
+    "vehicle": "LVM-3 (GSLV Mk III)",
+    "site": "Satish Dhawan Space Centre, India",
+    "missionType": "Test Flight",
+    "orbit": "LEO"
+  },
+  "source": "Launch Library 2 (The Space Devs)",
+  "observations": [
+    {
+      "observedAt": "2027-01-01T20:28:58Z",
+      "scheduledTime": "2027-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "abbrev": "TBD"
+      },
+      "precision": "Quarter 4",
+      "sourceUpdatedAt": "2027-01-01T18:26:14Z"
+    }
+  ]
+}
